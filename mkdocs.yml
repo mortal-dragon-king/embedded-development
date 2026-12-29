@@ -1,0 +1,117 @@
+site_name: Embedded Development
+site_url: https://mortal-dragon-king.github.io/embedded-development/
+site_description: 电子信息与嵌入式系统工程知识库：电路分析、模电、数电、信号与系统、嵌入式 C、51/STM32/ESP32、RTOS 与排错档案
+repo_url: https://github.com/mortal-dragon-king/embedded-development
+repo_name: mortal-dragon-king/embedded-development
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: zh
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到亮色模式
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/extra.css
+  - https://unpkg.com/katex@0/dist/katex.min.css
+
+extra_javascript:
+  - https://unpkg.com/katex@0/dist/katex.min.js
+  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
+  - javascripts/katex.js
+  - javascripts/tech-ui.js
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+exclude_docs: |
+  assets/README.md
+
+nav:
+  - 首页: index.md
+  - 电子与信号:
+      - 00-foundations/index.md
+      - 电路分析:
+          - 00-foundations/circuit-analysis/index.md
+      - 模拟电子技术:
+          - 00-foundations/analog-electronics/index.md
+      - 数字电子技术:
+          - 00-foundations/digital-electronics/index.md
+      - 信号与线性系统:
+          - 00-foundations/signals-and-systems/index.md
+  - 嵌入式 C:
+      - 01-embedded-c/index.md
+  - 单片机与嵌入式:
+      - 02-mcu/index.md
+      - 51 单片机系列:
+          - 02-mcu/c51/index.md
+      - STM32 系列:
+          - 02-mcu/stm32/index.md
+      - ESP32 系列:
+          - 02-mcu/esp32/index.md
+      - RTOS 实时系统:
+          - 02-mcu/rtos/index.md
+      - 嵌入式 Linux:
+          - 02-mcu/embedded-linux/index.md
+  - 外设与总线:
+      - 02-peripherals/index.md
+  - 综合项目:
+      - 03-project/index.md
+  - 踩坑日志:
+      - troubleshooting/index.md

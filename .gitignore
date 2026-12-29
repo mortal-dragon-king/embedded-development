@@ -1,0 +1,106 @@
+# ==============================================================================
+# Embedded C / STM32 / ESP32 Build Artifacts
+# ==============================================================================
+*.o
+*.obj
+*.d
+*.a
+*.lib
+*.axf
+*.elf
+*.hex
+*.bin
+*.s19
+*.srec
+*.map
+*.lst
+*.crf
+*.dep
+*.lnp
+*.htm
+*.iex
+*.fed
+*.tra
+*.su
+*.cyclo
+*.list
+*.out
+*.sym
+*.lss
+*.eep
+
+# Build output directories (GCC / CMake / ESP-IDF / STM32CubeIDE / Keil)
+build/
+Build/
+Debug/
+Release/
+Objects/
+Listings/
+DebugConfig/
+cmake-build-*/
+out/
+
+# Keil MDK (ARM uVision)
+*.uvguix.*
+*.uvopt
+*.uvoptx
+*.scvd
+*.build_log.htm
+*.dbgconf
+*.bak
+JLinkLog.txt
+EventRecorderStub.scvd
+
+# STM32CubeIDE / Eclipse
+.metadata/
+.settings/
+*.launch
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# ESP-IDF
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# ==============================================================================
+# Python & Host Tools
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+dist/
+*.log
+
+# ==============================================================================
+# MkDocs Build Output
+# ==============================================================================
+site/
+
+# ==============================================================================
+# Editors, IDEs & OS Junk
+# ==============================================================================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
