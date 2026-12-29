@@ -89,6 +89,22 @@ nav:
       - 00-foundations/index.md
       - 电路分析:
           - 00-foundations/circuit-analysis/index.md
+          - 第1章 电路的基本概念与电路定律: 00-foundations/circuit-analysis/01-basic-concepts-laws.md
+          - 第2章 电阻电路的等效变换: 00-foundations/circuit-analysis/02-resistive-equivalence.md
+          - 第3章 电阻电路的一般分析方法: 00-foundations/circuit-analysis/03-general-analysis-methods.md
+          - 第4章 电路定理: 00-foundations/circuit-analysis/04-circuit-theorems.md
+          - 第5章 含有运算放大器的电阻电路: 00-foundations/circuit-analysis/05-opamp-resistive-circuits.md
+          - 第6章 简单非线性电阻电路分析: 00-foundations/circuit-analysis/06-nonlinear-resistive-circuits.md
+          - 第7章 储能元件: 00-foundations/circuit-analysis/07-energy-storage-elements.md
+          - 第8章 动态电路的时域分析: 00-foundations/circuit-analysis/08-time-domain-dynamic-analysis.md
+          - 第9章 正弦量与相量: 00-foundations/circuit-analysis/09-sinusoids-and-phasors.md
+          - 第10章 正弦稳态电路分析: 00-foundations/circuit-analysis/10-sinusoidal-steady-state.md
+          - 第11章 含有磁耦合元件的正弦稳态电路分析: 00-foundations/circuit-analysis/11-magnetically-coupled-circuits.md
+          - 第12章 三相电路分析: 00-foundations/circuit-analysis/12-three-phase-circuits.md
+          - 第13章 非正弦周期信号激励下的稳态电路分析: 00-foundations/circuit-analysis/13-nonsinusoidal-periodic-steady-state.md
+          - 第14章 正弦交流电路的频率特性: 00-foundations/circuit-analysis/14-frequency-characteristics.md
+          - 第15章 电路的复频域分析: 00-foundations/circuit-analysis/15-complex-frequency-laplace.md
+          - 第16章 二端口网络分析: 00-foundations/circuit-analysis/16-two-port-networks.md
       - 模拟电子技术:
           - 00-foundations/analog-electronics/index.md
       - 数字电子技术:
