@@ -8,6 +8,12 @@
 
     **知识演进主线**：对称三相电源与 Y/$\triangle$ 接法（线量与相量间的 $\sqrt{3}$ 倍及 $\pm 30^\circ$ 关系）$\rightarrow$ 对称三相电路的单相等效计算（化三相为一相）$\rightarrow$ 不对称三相电路与中线作用（中性点位移电压）$\rightarrow$ 三相功率计算与二瓦计法测量。
 
+
+<figure class="ed-figure" markdown="span">
+  ![图 12-1 对称三相 Y0/Y0 联结单相等效与正序线相电压相量关系](../../assets/circuits/ch12-three-phase-yd.svg)
+  <figcaption>图 12-1 对称三相 Y0/Y0 联结单相等效与正序线相电压相量关系</figcaption>
+</figure>
+
 ---
 
 ## 12.1 三相电路的基本概念

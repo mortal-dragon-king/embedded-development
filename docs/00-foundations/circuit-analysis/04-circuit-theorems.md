@@ -8,6 +8,12 @@
     - **单口化简与匹配**：替代定理 + 叠加定理 $\Longrightarrow$ 戴维宁/诺顿定理 $\Longrightarrow$ 最大功率传输定理
     - **拓扑与对称规律**：特勒根定理（仅由 KCL/KVL 决定） $\Longrightarrow$ 互易定理（线性纯电阻无源网络）与对偶原理
 
+
+<figure class="ed-figure" markdown="span">
+  ![图 4-1 戴维南/诺顿等效变换与最大功率传输/效率特性曲线](../../assets/circuits/ch04-thevenin-norton-mpt.svg)
+  <figcaption>图 4-1 戴维南/诺顿等效变换与最大功率传输/效率特性曲线</figcaption>
+</figure>
+
 ---
 
 ## 4.1 叠加定理与齐性定理

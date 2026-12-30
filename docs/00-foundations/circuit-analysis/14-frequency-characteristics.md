@@ -7,6 +7,12 @@
 
     *注：本地《电路分析（第 2 版）》PDF 缺失原书 p.346（14.1.1 网络函数的定义），本笔记已按标准电路教材体系对其进行无缝补全，并与 `ch14.txt` 中的 14.1.2–14.3 正文内容保持完全一致的符号与逻辑衔接。*
 
+
+<figure class="ed-figure" markdown="span">
+  ![图 14-1 RLC 串联谐振选频曲线（品质因数 Q/带宽）与一阶滤波器波特图](../../assets/circuits/ch14-resonance-bode.svg)
+  <figcaption>图 14-1 RLC 串联谐振选频曲线（品质因数 Q/带宽）与一阶滤波器波特图</figcaption>
+</figure>
+
 ---
 
 ## 14.1 网络函数

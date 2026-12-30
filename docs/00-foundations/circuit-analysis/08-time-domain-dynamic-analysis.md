@@ -6,6 +6,12 @@
     - **核心主线**：动态微分方程与换路定则（求 $0_+$ 初值） $\rightarrow$ 一阶零输入 / 零状态 / 全响应 $\rightarrow$ 时间常数 $\tau$ 与**三要素法** $\rightarrow$ 奇异函数（阶跃响应 $s(t)$、冲激响应 $h(t)$） $\rightarrow$ 正弦激励暂态与合闸角 $\rightarrow$ 二阶 RLC 过阻尼 / 临界阻尼 / 欠阻尼分析。
     - **工程与后续衔接**：三要素法与时间常数 $\tau$ 是硬件复位电路、RC 滤波、PWM 响应估算的日常工具；阶跃与冲激响应是《信号与系统》卷积积分与拉普拉斯 $s$ 域分析（第15章）的直接前导；正弦暂态的繁琐推导引出了第9章**相量法**。
 
+
+<figure class="ed-figure" markdown="span">
+  ![图 8-1 一阶电路指数响应时间常数 τ 与二阶 RLC 三种阻尼响应对比](../../assets/circuits/ch08-transient-responses.svg)
+  <figcaption>图 8-1 一阶电路指数响应时间常数 τ 与二阶 RLC 三种阻尼响应对比</figcaption>
+</figure>
+
 ---
 
 ## 8.1 动态电路的方程及其初始条件

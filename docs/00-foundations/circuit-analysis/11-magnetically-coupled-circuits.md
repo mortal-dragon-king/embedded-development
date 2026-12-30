@@ -5,6 +5,12 @@
 
     **知识演进主线**：磁耦合与同名端（建立元件伏安关系）$\rightarrow$ 耦合电感串并联与等效去耦（化有互感为无互感）$\rightarrow$ 空心变压器（引入/反射阻抗与单侧等效）$\rightarrow$ 理想变压器（全耦合无损耗极限下的变压、变流与阻抗变换）。
 
+
+<figure class="ed-figure" markdown="span">
+  ![图 11-1 耦合电感 T 形去耦等效电路与理想变压器阻抗变换](../../assets/circuits/ch11-coupled-t-transformer.svg)
+  <figcaption>图 11-1 耦合电感 T 形去耦等效电路与理想变压器阻抗变换</figcaption>
+</figure>
+
 ---
 
 ## 11.1 磁耦合

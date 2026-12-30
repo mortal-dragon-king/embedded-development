@@ -6,6 +6,12 @@
     全章遵循**"降维减方程"**的主线演进：
     **网络图论（拓扑与独立性） $\rightarrow$ $2b$ 法（$2b$ 个方程） $\rightarrow$ $b$ 法（$b$ 个方程） $\rightarrow$ 网孔/回路电流法（$b-n+1$ 个方程）与节点电压法（$n-1$ 个方程）**。掌握各类方法在**无伴电源**与**受控源**存在时的修正规则，是本章的实战核心。
 
+
+<figure class="ed-figure" markdown="span">
+  ![图 3-1 电路有向拓扑图（树支/连支）与网孔电流法、节点电压法对比](../../assets/circuits/ch03-graph-tree-mesh.svg)
+  <figcaption>图 3-1 电路有向拓扑图（树支/连支）与网孔电流法、节点电压法对比</figcaption>
+</figure>
+
 ---
 
 ## 3.1 电路的图（网络图论基础）
