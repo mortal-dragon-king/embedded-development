@@ -107,6 +107,17 @@ nav:
           - 第16章 二端口网络分析: 00-foundations/circuit-analysis/16-two-port-networks.md
       - 模拟电子技术:
           - 00-foundations/analog-electronics/index.md
+          - 第1章 绪论: 00-foundations/analog-electronics/01-introduction.md
+          - 第2章 运算放大器: 00-foundations/analog-electronics/02-operational-amplifiers.md
+          - 第3章 二极管及其基本电路: 00-foundations/analog-electronics/03-diodes-and-circuits.md
+          - 第4章 场效应三极管及其放大电路: 00-foundations/analog-electronics/04-mosfet-amplifiers.md
+          - 第5章 双极结型三极管及其放大电路: 00-foundations/analog-electronics/05-bjt-amplifiers.md
+          - 第6章 频率响应: 00-foundations/analog-electronics/06-frequency-response.md
+          - 第7章 模拟集成电路: 00-foundations/analog-electronics/07-analog-ic.md
+          - 第8章 反馈放大电路: 00-foundations/analog-electronics/08-feedback-amplifiers.md
+          - 第9章 功率放大电路: 00-foundations/analog-electronics/09-power-amplifiers.md
+          - 第10章 信号处理与信号产生电路: 00-foundations/analog-electronics/10-signal-processing-generation.md
+          - 第11章 直流稳压电源: 00-foundations/analog-electronics/11-dc-power-supplies.md
       - 数字电子技术:
           - 00-foundations/digital-electronics/index.md
       - 信号与线性系统:
