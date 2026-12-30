@@ -53,6 +53,11 @@ $$
 
 ### 7.1.3 典型电流源性能对比
 
+<figure class="ed-figure" markdown="span">
+  ![图 7-1 模拟集成电路常用偏置电流源：微电流源（Widlar）、威尔逊（Wilson）与 MOSFET 镜像](../../assets/analog/a07-current-sources.svg)
+  <figcaption>图 7-1 模拟集成电路常用偏置电流源：微电流源（Widlar）、威尔逊（Wilson）与 MOSFET 镜像</figcaption>
+</figure>
+
 | 电流源类型 | 理想电流关系 | 动态输出电阻 $R_o$ | 核心特点与适用场景 |
 | :--- | :--- | :--- | :--- |
 | **基本镜像源（MOS / BJT）** | $I_O = I_{\text{REF}}\frac{(W/L)_2}{(W/L)_1}$ / $\frac{\beta}{\beta+2}I_{\text{REF}}$ | $r_{ds2}$ / $r_{ce2}$ | 结构最简，最低输出压降小；受 $\lambda$ 或 $\beta$ 误差影响 |
@@ -65,8 +70,8 @@ $$
 ## 7.2 差分式放大电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 7-1 BJT 镜像电流源与带恒流源的长尾差分式放大电路](../../assets/analog/a07-diff-mirror.svg)
-  <figcaption>图 7-1 BJT 镜像电流源与带恒流源的长尾差分式放大电路</figcaption>
+  ![图 7-2 BJT 镜像电流源与带恒流源的长尾差分式放大电路](../../assets/analog/a07-diff-mirror.svg)
+  <figcaption>图 7-2 BJT 镜像电流源与带恒流源的长尾差分式放大电路</figcaption>
 </figure>
 
 集成运放级间采用**直接耦合**，温度变化或电源波动引起的静态工作点偏移会逐级放大形成**零点漂移（温漂）**。差分放大电路依靠**对称结构**和**公共射极/源极负反馈**，放大差模信号、强烈抑制共模信号与温漂。
@@ -103,6 +108,11 @@ $$
 
 ### 7.2.4 大信号传输特性
 
+<figure class="ed-figure" markdown="span">
+  ![图 7-3 BJT 差分对大信号 tanh 传输特性与运放转换速率 SR 限制失真](../../assets/analog/a07-diff-transfer-slew.svg)
+  <figcaption>图 7-3 BJT 差分对大信号 tanh 传输特性与运放转换速率 SR 限制失真</figcaption>
+</figure>
+
 - **BJT 差分对**（恒流源尾电流 $I_{EE}$）：
 
 $$
@@ -137,6 +147,11 @@ $$
 ---
 
 ## 7.4 集成运算放大器内部架构简介
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-4 经典两级 CMOS 集成运放内部架构（有源负载差分级 + 共源级 + 密勒补偿）](../../assets/analog/a07-active-load-cmos-opamp.svg)
+  <figcaption>图 7-4 经典两级 CMOS 集成运放内部架构（有源负载差分级 + 共源级 + 密勒补偿）</figcaption>
+</figure>
 
 通用集成运放通常由四部分组成：**输入级**（差分对，高 $R_i$、高 $K_{\text{CMR}}$、低失调）$\rightarrow$ **中间级**（共射/共源有源负载，提供主要电压增益）$\rightarrow$ **输出级**（甲乙类互补跟随器，低 $R_o$、大输出电流）+ **偏置电路**（多路电流源）。
 

@@ -9,6 +9,11 @@
 
 ### 4.1.1 结构分类与导电沟道机制
 
+<figure class="ed-figure" markdown="span">
+  ![图 4-1 各类场效应三极管（增强/耗尽型 MOSFET 与 JFET）标准符号与特征对比](../../assets/analog/a04-mosfet-symbols-types.svg)
+  <figcaption>图 4-1 各类场效应三极管（增强/耗尽型 MOSFET 与 JFET）标准符号与特征对比</figcaption>
+</figure>
+
 MOSFET 有栅极（$\text{G}$）、漏极（$\text{D}$）、源极（$\text{S}$）和衬底（$\text{B}$，通常与源极短接或接芯片最低/最高电位）四个电极，栅极与衬底间由极薄的 $\text{SiO}_2$ 绝缘层隔离，故直流栅极电流 $I_G \approx 0$。
 
 - **增强型（Enhancement-mode）**：$v_{GS} = 0$ 时不存在导电沟道；需施加超过开启电压（阈值电压 $V_{TN} > 0$ 或 $V_{TP} < 0$）的栅源电压，在硅表面感生反型层形成导电沟道。
@@ -17,8 +22,8 @@ MOSFET 有栅极（$\text{G}$）、漏极（$\text{D}$）、源极（$\text{S}$�
 ### 4.1.2 N 沟道增强型 MOSFET 的三个工作区方程
 
 <figure class="ed-figure" markdown="span">
-  ![图 4-1 N 沟道增强型 MOSFET 转移特性与输出特性曲线族](../../assets/analog/a04-mosfet-curves.svg)
-  <figcaption>图 4-1 N 沟道增强型 MOSFET 转移特性与输出特性曲线族</figcaption>
+  ![图 4-2 N 沟道增强型 MOSFET 转移特性与输出特性曲线族](../../assets/analog/a04-mosfet-curves.svg)
+  <figcaption>图 4-2 N 沟道增强型 MOSFET 转移特性与输出特性曲线族</figcaption>
 </figure>
 
 设导电参数 $K_n = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}$（单位 $\text{A/V}^2$ 或 $\text{mA/V}^2$），$V_{TN} > 0$ 为开启电压，过驱动电压定义为 $V_{OV} = v_{GS} - V_{TN}$：
@@ -108,8 +113,8 @@ $$
 ### 4.4.1 低频小信号微变等效模型
 
 <figure class="ed-figure" markdown="span">
-  ![图 4-2 NMOS 基本共源极放大电路及其低频小信号等效模型](../../assets/analog/a04-mosfet-cs-model.svg)
-  <figcaption>图 4-2 NMOS 基本共源极放大电路及其低频小信号等效模型</figcaption>
+  ![图 4-3 NMOS 基本共源极放大电路及其低频小信号等效模型](../../assets/analog/a04-mosfet-cs-model.svg)
+  <figcaption>图 4-3 NMOS 基本共源极放大电路及其低频小信号等效模型</figcaption>
 </figure>
 
 在饱和区静态工作点 $Q(V_{GSQ}, I_{DQ}, V_{DSQ})$ 附近施加微小交流信号（满足小信号线性化条件 $\lvert v_{gs} \rvert \ll 2(V_{GSQ} - V_{TN})$），MOSFET 等效为：栅-源间**开路**，漏-源间为**压控电流源 $g_m v_{gs}$ 并联输出电阻 $r_{ds}$**。
@@ -187,6 +192,11 @@ $$
 > **核心用途**：电流缓冲器（电流增益 $A_i \approx 1$）、高频/宽带放大（无密勒效应）、与共源级组合构成 Cascode 电路。
 
 ### 4.5.3 三种单管基本组态性能对比
+
+<figure class="ed-figure" markdown="span">
+  ![图 4-4 共漏极（源极跟随器）、共栅极及共源-共栅（Cascode）放大电路](../../assets/analog/a04-mosfet-cd-cg-cascode.svg)
+  <figcaption>图 4-4 共漏极（源极跟随器）、共栅极及共源-共栅（Cascode）放大电路</figcaption>
+</figure>
 
 | 性能指标 | 共源极（CS） | 共漏极（CD / 源极跟随器） | 共栅极（CG） |
 | :--- | :--- | :--- | :--- |

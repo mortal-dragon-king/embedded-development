@@ -174,6 +174,11 @@ $$
 
 ### 2. 单电源甲乙类互补对称电路（OTL）
 
+<figure class="ed-figure" markdown="span">
+  ![图 9-3 单电源甲乙类 OTL 互补对称功放与丁类（D 类）PWM 开关功放原理](../../assets/analog/a09-otl-vbe-classd.svg)
+  <figcaption>图 9-3 单电源甲乙类 OTL 互补对称功放与丁类（D 类）PWM 开关功放原理</figcaption>
+</figure>
+
 OTL（Output Transformer-Less，无输出变压器）仅用单电源 $+V_{CC}$ 供电，在互补射极中点 $K$ 与负载 $R_L$ 之间串联大容量电解电容 $C_o$。
 
 - **工作原理**：

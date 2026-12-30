@@ -69,6 +69,11 @@ $$
 
 ### 1.4.1 四种受控源模型的物理意义与信号源耦合
 
+<figure class="ed-figure" markdown="span">
+  ![图 1-2 四种线性放大电路受控源模型（电压/电流/互阻/互导放大）](../../assets/analog/a01-four-amp-models.svg)
+  <figcaption>图 1-2 四种线性放大电路受控源模型（电压/电流/互阻/互导放大）</figcaption>
+</figure>
+
 同一放大电路的四种模型本质等价，可通过输入端欧姆定律（$v_i = i_i R_i$）与输出端戴维南-诺顿互换推导：
 
 $$

@@ -30,6 +30,11 @@ $$
 
 ### 5.1.3 输入输出特性曲线与工作区划分
 
+<figure class="ed-figure" markdown="span">
+  ![图 5-1 BJT 共射输入特性曲线与输出特性曲线（截止/放大/饱和三区）](../../assets/analog/a05-bjt-iv.svg)
+  <figcaption>图 5-1 BJT 共射输入特性曲线与输出特性曲线（截止/放大/饱和三区）</figcaption>
+</figure>
+
 1. **输入特性曲线** $i_B = f(v_{BE})\big|_{v_{CE}=\text{常数}}$：形状与二极管正向伏安特性类似，存在死区电压（硅管约 $0.5\text{ V}$）与导通压降（硅管约 $0.6\text{--}0.7\text{ V}$）。当 $v_{CE}$ 从 $0\text{ V}$ 增至 $1\text{ V}$ 以上时，集电结反偏增强导致基区有效宽度变窄（基区宽度调制效应），曲线略微右移；$v_{CE} \ge 1\text{ V}$ 后曲线基本重合。
 2. **输出特性曲线** $i_C = f(v_{CE})\big|_{i_B=\text{常数}}$：划分为三个典型工作区域：
 
@@ -74,8 +79,8 @@ $$
 ### 5.2.2 图解分析法与非线性失真
 
 <figure class="ed-figure" markdown="span">
-  ![图 5-1 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解](../../assets/analog/a05-bjt-distortion.svg)
-  <figcaption>图 5-1 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解</figcaption>
+  ![图 5-2 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解](../../assets/analog/a05-bjt-distortion.svg)
+  <figcaption>图 5-2 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解</figcaption>
 </figure>
 
 在输出特性曲线上同时作出两条负载线，可直观判断 $Q$ 点合理性与最大动态范围：
@@ -126,8 +131,8 @@ $$
 ### 5.2.4 分压式射极稳定偏置共射极放大电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 5-2 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型](../../assets/analog/a05-bjt-ce-model.svg)
-  <figcaption>图 5-2 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型</figcaption>
+  ![图 5-3 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型](../../assets/analog/a05-bjt-ce-model.svg)
+  <figcaption>图 5-3 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型</figcaption>
 </figure>
 
 采用 $R_{b1}, R_{b2}$ 分压提供基极电位 $V_{BQ}$，并在发射极串入 $R_e$（可并联射极旁路电容 $C_e$）。
@@ -157,6 +162,11 @@ $$
 可见去掉 $C_e$ 会使 $\lvert A_v \rvert$ 下降，但大幅提高输入电阻 $R_i$、稳定增益并展宽频带、减小非线性失真。
 
 ### 5.2.5 共集电极（CC）与共基极（CB）放大电路及三组态对比
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-4 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路](../../assets/analog/a05-bjt-cc-cb-darlington.svg)
+  <figcaption>图 5-4 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路</figcaption>
+</figure>
 
 - **共集电极放大电路（射极跟随器）**：信号从基极输入、发射极输出（集电极交流接地）。令 $R_L' = R_e \parallel R_L$：
 

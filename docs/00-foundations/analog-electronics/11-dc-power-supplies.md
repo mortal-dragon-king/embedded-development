@@ -146,6 +146,11 @@ $$
 
 ### 3. 三端集成稳压器与低压差稳压器（LDO）
 
+<figure class="ed-figure" markdown="span">
+  ![图 11-3 三端可调稳压器 LM317 典型应用与 Buck-Boost 反相升降压拓扑](../../assets/analog/a11-78xx-ldo-buckboost.svg)
+  <figcaption>图 11-3 三端可调稳压器 LM317 典型应用与 Buck-Boost 反相升降压拓扑</figcaption>
+</figure>
+
 将串联稳压电路的四大环节与过流、过热、安全工作区保护全部集成于单芯片，仅引出输入、输出与公共/调整三个引脚，即构成三端集成稳压器：
 
 1. **固定输出三端稳压器（78xx / 79xx 系列）**：
@@ -172,6 +177,11 @@ $$
 
 ### 1. PWM 开关稳压基本原理
 
+<figure class="ed-figure" markdown="span">
+  ![图 11-5 Buck 开关电源 PWM 驱动信号与电感电流 CCM / DCM 工作波形](../../assets/analog/a11-buck-waveforms.svg)
+  <figcaption>图 11-5 Buck 开关电源 PWM 驱动信号与电感电流 CCM / DCM 工作波形</figcaption>
+</figure>
+
 功率开关管（MOSFET 或 IGBT）在高频脉冲（开关频率 $f_s = 1/T$，通常几十 $\text{kHz}$ 至数 $\text{MHz}$）驱动下周期性切换于**导通**（压降极小、电流大）与**截止**（电压高、电流为零）两种状态，理想情况下导通与截止期功耗均趋近于零。
 
 - **占空比 $D$**：定义为单个开关周期 $T$ 内开关管导通时间 $t_{\text{on}}$ 所占比例：
@@ -185,8 +195,8 @@ $$
 ### 2. 无变压器非隔离型 DC-DC 变换器与伏秒平衡推导
 
 <figure class="ed-figure" markdown="span">
-  ![图 11-3 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路](../../assets/analog/a11-buck-boost.svg)
-  <figcaption>图 11-3 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路</figcaption>
+  ![图 11-4 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路](../../assets/analog/a11-buck-boost.svg)
+  <figcaption>图 11-4 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路</figcaption>
 </figure>
 
 分析所有开关变换器稳态电压传输比的最核心法则是**电感伏秒平衡原理（Volt-Second Balance）**：稳态下电感电流在一个开关周期内始末相等（$\Delta i_L(T) = 0$），由 $v_L = L\,\mathrm{d}i_L/\mathrm{d}t$ 积分必有电感电压在一个周期内的平均值为零：

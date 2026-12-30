@@ -42,6 +42,11 @@ $$
 
 ### 3.2.1 载流子的两种运动与 PN 结的形成
 
+<figure class="ed-figure" markdown="span">
+  ![图 3-1 热平衡 PN 结内建电场/耗尽层及正偏变窄、反偏变宽物理机制](../../assets/analog/a03-pn-junction.svg)
+  <figcaption>图 3-1 热平衡 PN 结内建电场/耗尽层及正偏变窄、反偏变宽物理机制</figcaption>
+</figure>
+
 1. **扩散运动**：由载流子**浓度梯度**引起，从高浓度区向低浓度区运动（多子主导）。
 2. **漂移运动**：由**电场力**驱动，电子逆电场方向、空穴顺电场方向运动（内建电场下少子主导）。
 3. **PN 结（空间电荷区 / 耗尽层 / 势垒区）形成**：
@@ -127,8 +132,8 @@ $$
 ### 3.4.2 四种简化模型分析法
 
 <figure class="ed-figure" markdown="span">
-  ![图 3-1 PN 结二极管完整 I-V 特性曲线与四种正向简化模型对比](../../assets/analog/a03-diode-iv.svg)
-  <figcaption>图 3-1 PN 结二极管完整 I-V 特性曲线与四种正向简化模型对比</figcaption>
+  ![图 3-2 PN 结二极管完整 I-V 特性曲线与四种正向简化模型对比](../../assets/analog/a03-diode-iv.svg)
+  <figcaption>图 3-2 PN 结二极管完整 I-V 特性曲线与四种正向简化模型对比</figcaption>
 </figure>
 
 工程上通常依据电源电压量级与信号幅度选择以下四种线性/分段线性模型：
@@ -164,8 +169,8 @@ $$
 ### 3.5.1 齐纳二极管（稳压管）
 
 <figure class="ed-figure" markdown="span">
-  ![图 3-2 二极管正向限幅电路与齐纳稳压管并联稳压电路](../../assets/analog/a03-diode-clip-zener.svg)
-  <figcaption>图 3-2 二极管正向限幅电路与齐纳稳压管并联稳压电路</figcaption>
+  ![图 3-3 二极管正向限幅电路与齐纳稳压管并联稳压电路](../../assets/analog/a03-diode-clip-zener.svg)
+  <figcaption>图 3-3 二极管正向限幅电路与齐纳稳压管并联稳压电路</figcaption>
 </figure>
 
 - **工作原理**：工作在**反向击穿区**。只要反向电流 $I_Z$ 处于稳定范围 $[I_{Z\min},\, I_{Z\max}]$ 内，其两端电压基本稳定在标称稳定电压 $V_Z$，动态内阻 $r_z = \frac{\Delta V_Z}{\Delta I_Z}$ 很小（数欧至数十欧）。

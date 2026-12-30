@@ -26,6 +26,11 @@
 
 ### 8.1.3 四大负反馈组态判别与对比
 
+<figure class="ed-figure" markdown="span">
+  ![图 8-1 四大负反馈组态（电压串联/电压并联/电流串联/电流并联）典型电路与瞬时极性](../../assets/analog/a08-four-feedback-circuits.svg)
+  <figcaption>图 8-1 四大负反馈组态（电压串联/电压并联/电流串联/电流并联）典型电路与瞬时极性</figcaption>
+</figure>
+
 - **输出端取样（电压 vs 电流）**：采用**输出短路法**——令交流输出电压 $v_o = 0$（负载短路），若反馈信号 $x_f$ 随之消失，则为**电压反馈**；若 $x_f$ 依然存在，则为**电流反馈**。
 - **输入端比较（串联 vs 并联）**：输入信号与反馈信号分别加在输入级两个不同端点（以电压相减 $v_d = v_i - v_f$）为**串联反馈**；加在同一个输入节点（以电流相减 $i_d = i_i - i_f$）为**并联反馈**。
 
@@ -41,8 +46,8 @@
 ## 8.2 负反馈放大电路增益的一般表达式
 
 <figure class="ed-figure" markdown="span">
-  ![图 8-1 负反馈放大电路通用方框图与四大组态对输入/输出电阻影响总览](../../assets/analog/a08-feedback-4topos.svg)
-  <figcaption>图 8-1 负反馈放大电路通用方框图与四大组态对输入/输出电阻影响总览</figcaption>
+  ![图 8-2 负反馈放大电路通用方框图与四大组态对输入/输出电阻影响总览](../../assets/analog/a08-feedback-4topos.svg)
+  <figcaption>图 8-2 负反馈放大电路通用方框图与四大组态对输入/输出电阻影响总览</figcaption>
 </figure>
 
 在理想单向化反馈方框图中，前向基本放大电路增益 $A = \frac{x_o}{x_d}$，反馈网络传输系数 $F = \frac{x_f}{x_o}$，输入比较满足 $x_d = x_i - x_f$，由此导出**闭环增益通用公式**：
@@ -163,8 +168,8 @@ $$
 ### 8.6.2 稳定性量化指标：相位裕度（PM）与增益裕度（GM）
 
 <figure class="ed-figure" markdown="span">
-  ![图 8-2 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据](../../assets/analog/a08-feedback-stability.svg)
-  <figcaption>图 8-2 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据</figcaption>
+  ![图 8-3 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据](../../assets/analog/a08-feedback-stability.svg)
+  <figcaption>图 8-3 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据</figcaption>
 </figure>
 
 在环路增益 $\dot{A}\dot{F}(j\omega)$ 的波特图上定义两个关键特征频率与稳定裕度：
@@ -187,6 +192,11 @@ $$
   - **波特图斜率速判法**（$F$ 为纯实常数时）：在开环幅频特性 $20\lg\lvert \dot{A}\rvert$ 上作水平线 $20\lg\lvert 1/F\rvert$（近似闭环增益线），交点即 $f_c$。若交点处 $\lvert \dot{A}\rvert$ 曲线以 **$-20\text{ dB/dec}$** 穿越水平线，则稳定；以 **$-40\text{ dB/dec}$** 穿越时 $PM$ 过小易振铃；以 **$-60\text{ dB/dec}$** 穿越则必自激。显然，**反馈越深（$20\lg\lvert 1/F\rvert$ 越低，如单位增益跟随器 $F=1$），$f_c$ 越高，电路越容易自激！**
 
 ### 8.6.3 常用频率补偿技术
+
+<figure class="ed-figure" markdown="span">
+  ![图 8-4 频率补偿效果对比：未补偿、简单主极点滞后补偿与密勒极点分裂补偿](../../assets/analog/a08-freq-comp.svg)
+  <figcaption>图 8-4 频率补偿效果对比：未补偿、简单主极点滞后补偿与密勒极点分裂补偿</figcaption>
+</figure>
 
 频率补偿的核心思想是**破坏自激条件**——在 $\varphi_{AF}$ 到达 $-180^\circ$ 之前强制将 $\lvert \dot{A}\dot{F}\rvert$ 压低到 $1$（$0\text{ dB}$）以下。
 

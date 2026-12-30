@@ -15,6 +15,11 @@
 
 ### 2.1.2 电压传输特性
 
+<figure class="ed-figure" markdown="span">
+  ![图 2-1 集成运算放大器电压传输特性：线性放大区与正负饱和区](../../assets/analog/a02-opamp-vtc.svg)
+  <figcaption>图 2-1 集成运算放大器电压传输特性：线性放大区与正负饱和区</figcaption>
+</figure>
+
 实际运放输出电压受电源轨限制，最大正/负饱和输出电压记为 $+V_{OM}$ 与 $-V_{OM}$（一般比电源轨低 $1 \sim 2\,\text{V}$，轨到轨运放可接近电源电压），其电压传输特性 $v_o = f(v_+ - v_-)$ 分为两个区域：
 
 | 工作区域 | 差模输入条件 | 输出表达式 | 典型电路组态与用途 |
@@ -144,6 +149,11 @@ $$
 
 ### 2.4.3 仪用放大器
 
+<figure class="ed-figure" markdown="span">
+  ![图 2-2 反相求和电路与经典三运放仪用放大器（INA）](../../assets/analog/a02-opamp-sum-sub-ina.svg)
+  <figcaption>图 2-2 反相求和电路与经典三运放仪用放大器（INA）</figcaption>
+</figure>
+
 为克服单运放求差电路的缺陷，传感器前置调理普遍采用**三运放仪用放大器（Instrumentation Amplifier）**：
 
 - **第一级（双同相缓冲差分放大级）**：运放 $A_1, A_2$ 分别以同相端接收 $v_{i1}, v_{i2}$，反馈电阻均为 $R_2$，两反相端之间跨接单只增益设定电阻 $R_1$。由虚短得 $R_1$ 两端电压为 $v_{i1} - v_{i2}$，电流 $i = \frac{v_{i1} - v_{i2}}{R_1}$ 全部流经两只 $R_2$，故第一级差分输出为：
@@ -164,8 +174,8 @@ $$
 ### 2.4.4 积分和微分电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 2-1 理想运算放大器反相积分电路与反相微分电路](../../assets/analog/a02-opamp-int-diff.svg)
-  <figcaption>图 2-1 理想运算放大器反相积分电路与反相微分电路</figcaption>
+  ![图 2-3 理想运算放大器反相积分电路与反相微分电路](../../assets/analog/a02-opamp-int-diff.svg)
+  <figcaption>图 2-3 理想运算放大器反相积分电路与反相微分电路</figcaption>
 </figure>
 
 将反相放大电路中的电阻替换为电容，即可实现微积分运算（同相端接地或接平衡电阻）：
