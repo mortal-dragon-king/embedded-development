@@ -151,8 +151,8 @@ $$
 ### 1. 消除交越失真的偏置技术（双电源甲乙类 OCL）
 
 <figure class="ed-figure" markdown="span">
-  ![图 9-2 采用二极管偏置消除交越失真的甲乙类双电源互补对称 OCL 功放](../../assets/analog/a09-ocl-classab.svg)
-  <figcaption>图 9-2 采用二极管偏置消除交越失真的甲乙类双电源互补对称 OCL 功放</figcaption>
+  ![图 9-2 甲类射极输出功放与甲乙类双电源互补对称 OCL 功放（二极管偏置与 VBE 倍增偏置）](../../assets/analog/ch09/c09-01-classa-classab-ocl.png)
+  <figcaption>图 9-2 甲类射极输出器功放（左）与甲乙类双电源 OCL 功放：二极管偏置（中）与 $V_{BE}$ 倍增偏置（右）</figcaption>
 </figure>
 
 核心思想：在两管基极之间引入适当静态直流偏压 $V_{BB}$，使静态时两管均处于**微导通**状态（$V_{BEQ1} \approx V_{BE(\text{on})}$，$I_{CQ}$ 仅数毫安至数十毫安），导通角略大于 $180^\circ$，信号过零时两管平滑交接。
@@ -175,8 +175,8 @@ $$
 ### 2. 单电源甲乙类互补对称电路（OTL）
 
 <figure class="ed-figure" markdown="span">
-  ![图 9-3 单电源甲乙类 OTL 互补对称功放与丁类（D 类）PWM 开关功放原理](../../assets/analog/a09-otl-vbe-classd.svg)
-  <figcaption>图 9-3 单电源甲乙类 OTL 互补对称功放与丁类（D 类）PWM 开关功放原理</figcaption>
+  ![图 9-3 单电源 OTL、桥式推挽 BTL 与丁类（D 类）PWM 开关功放完整原理图](../../assets/analog/ch09/c09-02-otl-btl-classd.png)
+  <figcaption>图 9-3 单电源甲乙类 OTL 功放（左）、四管桥式推挽 BTL 功放（中）与丁类（D 类）PWM 开关功放（右）</figcaption>
 </figure>
 
 OTL（Output Transformer-Less，无输出变压器）仅用单电源 $+V_{CC}$ 供电，在互补射极中点 $K$ 与负载 $R_L$ 之间串联大容量电解电容 $C_o$。

@@ -400,7 +400,7 @@
   }
 
   function initFigureLightbox() {
-    const imgs = document.querySelectorAll(".md-typeset .ed-figure img");
+    const imgs = document.querySelectorAll(".md-typeset .ed-figure img, .md-typeset table img");
     if (!imgs.length) return;
     const lb = ensureLightbox();
     imgs.forEach((img) => {

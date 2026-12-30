@@ -1,307 +1,343 @@
-# 第5章 双极结型三极管（BJT）及其放大电路
+# 第 5 章 双极结型三极管（BJT）及其放大电路
 
-!!! abstract "本章定位与核心脉络"
-    双极结型三极管（BJT）是电流控制型（或 $v_{BE}$ 指数控制 $i_C$）有源器件，具有跨导 $g_m$ 高、驱动能力强等显著优势。本章遵循“**器件物理与模型 $\rightarrow$ 直流静态工作点（Q 点）与图解失真分析 $\rightarrow$ 混合 $\pi$ 小信号微变等效 $\rightarrow$ 三大基本组态（CE/CC/CB）$\rightarrow$ 与 FET 的系统对标 $\rightarrow$ 组合多级电路与光电器件**”的主线，为后续第 6 章频率响应、第 7 章模拟集成电路与第 8 章反馈放大电路奠定分析基础。
+!!! info "本章学习目标（严格对齐康华光第 7 版 & WUT 模电课件）"
+    1. 彻底理解 **BJT（NPN/PNP）的内部结构特征、放大条件、载流子传输与电流分配方程**（$\alpha, \beta, I_{CBO}, I_{CEO}$）、三大工作区判别及温度影响。
+    2. 熟练掌握 **基本共射极放大电路** 的元件作用、直流通路、交流通路、阻容耦合与直接耦合实用电路，以及 **图解分析法**（输入/直流/交流负载线、截止失真与饱和失真及消除措施）。
+    3. 彻底掌握 **BJT 的 H 参数推导、完整与简化小信号等效模型**（$r_{be} = r_{bb'} + (1+\beta)\dfrac{V_T}{I_{EQ}}$），熟练完成“求 $Q$ 点 → 画交流通路 → 画微变等效电路 → 求 $A_v, A_{vs}, R_i, R_o$”四步法。
+    4. 全面掌握 **基极分压式射极稳定偏置电路**（含双电源阻容/直耦及恒流源偏置）、**共集电极（射极输出器）**、**共基极** 三组态性能对比，以及 **FET 与 BJT 深度对比** 和 **多级组合电路（CE-CC、CE-CB、CC-CC 达林顿与 BiCMOS）**。
 
 ---
 
 ## 5.1 双极结型三极管（BJT）
 
-### 5.1.1 结构特征与放大条件
+### 5.1.1 结构特征、符号与放大条件
 
-BJT 由两个背靠背的 PN 结（发射结、集电结）构成，按掺杂类型分为 **NPN 型**与 **PNP 型**。要实现电流放大，器件制造和外部偏置必须同时满足以下条件：
+双极结型三极管（Bipolar Junction Transistor，**BJT**）内部包含三个半导体区、两个背靠背的 PN 结（**发射结 $J_E$**、**集电结 $J_C$**）和三个电极（发射极 $e$、基极 $b$、集电极 $c$），因同时存在**自由电子和空穴两种载流子**参与导电而得名。
 
-- **内部工艺条件**：发射区**高掺杂**（提供大量多子注入）；基区**极薄且低掺杂**（极大降低少子在基区的复合比例）；集电区**面积大且低掺杂**（便于收集载流子并承受较高反向电压）。因此发射极与集电极不可互换使用。
-- **外部偏置条件（放大区）**：**发射结正偏**（硅管 NPN 约 $V_{BE} \approx 0.7\text{ V}$）、**集电结反偏**（$V_{CB} > 0$，即 $V_{CE} > V_{BE}$）。
+- **制造工艺三大结构特征（实现放大的内部条件）**：
+  1. **发射区高掺杂**：多子浓度最高，负责向基区高效注入载流子；
+  2. **基区极薄且低掺杂**：厚度仅微米级、多子浓度最低，使注入载流子在基区复合极少，绝大部分顺利扩散至集电结边缘；
+  3. **集电区面积大**：利于收集从基区扩散过来的非平衡少子，并利于散热。（正因发射区与集电区掺杂浓度和面积严重不对称，**$e$ 与 $c$ 不可互换使用**！）
+- **实现电流放大的外部条件**：**发射结正向偏置，集电结反向偏置**（对 NPN 管：$v_{BE} > V_{\mathrm{on}}$ 且 $v_{CB} \ge 0$，即 $V_C \ge V_B > V_E$；对 PNP 管：$V_E > V_B \ge V_C$）。符号中发射极箭头方向表示**发射结正偏时的实际电流方向**（NPN 箭头向外，PNP 箭头向内）。
 
-### 5.1.2 载流子传输与电流分配关系
+### 5.1.2 放大状态下的载流子传输过程与电流分配关系
 
-以 NPN 管放大区为例：发射区自由电子注入基区形成 $I_{EN}$，极小部分在基区复合形成 $I_{BN}$，绝大多数扩散至集电结边缘被反偏电场扫入集电区形成 $I_{CN}$，另有集电结反向饱和电流 $I_{CBO}$。各极电流严格满足基尔霍夫定律与分配关系：
-
-$$
-I_E = I_B + I_C
-$$
-
-$$
-I_C = \bar{\alpha} I_E + I_{CBO} = \bar{\beta} I_B + (1 + \bar{\beta}) I_{CBO} = \bar{\beta} I_B + I_{CEO}
-$$
-
-其中直流电流放大系数 $\bar{\beta} = \dfrac{\bar{\alpha}}{1 - \bar{\alpha}}$，穿透电流 $I_{CEO} = (1 + \bar{\beta}) I_{CBO}$。在交流小信号条件下定义交流电流放大系数 $\beta = \left.\dfrac{\Delta i_C}{\Delta i_B}\right|_{v_{CE}=\text{常数}}$；通常工程上不严格区分 $\bar{\beta}$ 与 $\beta$，且在忽略 $I_{CEO}$ 时有 $i_C \approx \beta i_B$、$i_E = (1+\beta) i_B$。
-
-### 5.1.3 输入输出特性曲线与工作区划分
+以 NPN 管为例，发射结正偏、集电结反偏时内部存在三大运动：
+1. **扩散形成发射极电流 $I_E$**：发射区大量电子扩散进入基区形成 $I_{EN}$（基区空穴反扩散极微弱 $I_{EP}\ll I_{EN}$，故 $I_E \approx I_{EN}$）。
+2. **复合形成基极电流 $I_B$**：极少数电子在极薄基区与空穴复合形成 $I_{BN}$，由基极电源补充空穴维持电中性。
+3. **漂移形成集电极电流 $I_C$**：绝大部分电子到达反偏的集电结边缘，被强内电场拉入集电区形成收集电流 $I_{CN}$，再叠加集电结本身的反向饱和电流 $I_{CBO}$，即 $I_C = I_{CN} + I_{CBO}$。
 
 <figure class="ed-figure" markdown="span">
-  ![图 5-1 BJT 共射输入特性曲线与输出特性曲线（截止/放大/饱和三区）](../../assets/analog/a05-bjt-iv.svg)
-  <figcaption>图 5-1 BJT 共射输入特性曲线与输出特性曲线（截止/放大/饱和三区）</figcaption>
+  ![图 5-1 NPN 型 BJT 结构特征与放大状态下载流子传输过程](../../assets/analog/ch05/c05-01-bjt-struct-carriers.png)
+  <figcaption>图 5-1 NPN 型 BJT 结构特征（左）与放大状态下载流子扩散、复合、漂移传输过程（右）</figcaption>
 </figure>
 
-1. **输入特性曲线** $i_B = f(v_{BE})\big|_{v_{CE}=\text{常数}}$：形状与二极管正向伏安特性类似，存在死区电压（硅管约 $0.5\text{ V}$）与导通压降（硅管约 $0.6\text{--}0.7\text{ V}$）。当 $v_{CE}$ 从 $0\text{ V}$ 增至 $1\text{ V}$ 以上时，集电结反偏增强导致基区有效宽度变窄（基区宽度调制效应），曲线略微右移；$v_{CE} \ge 1\text{ V}$ 后曲线基本重合。
-2. **输出特性曲线** $i_C = f(v_{CE})\big|_{i_B=\text{常数}}$：划分为三个典型工作区域：
-
-| 工作区 | 发射结偏置 | 集电结偏置 | 电压电流特征（硅 NPN） | 典型应用 |
-| :--- | :--- | :--- | :--- | :--- |
-| **截止区** | 反偏或零偏 | 反偏 | $v_{BE} < 0.5\text{ V}$，$i_B \approx 0$，$i_C \approx I_{CEO} \approx 0$ | 电子开关“断开” |
-| **放大区** | 正偏 | 反偏 | $v_{BE} \approx 0.7\text{ V}$，$v_{CE} \ge 1\text{ V}$，$i_C = \beta i_B$ | 线性信号放大 |
-| **饱和区** | 正偏 | 正偏 | $v_{BE} \approx 0.7\text{ V}$，$v_{CE} \le V_{CES} \approx 0.2\text{--}0.3\text{ V}$，$i_C < \beta i_B$ | 电子开关“闭合” |
-
-> **厄利效应（Early Effect）**：放大区内，随着 $v_{CE}$ 增大，集电结耗尽层变宽、基区有效宽度减小，引起 $i_C$ 略微上升（输出曲线略向上倾斜）。将各条放大区直线反向延长，近似交于负横轴一点 $-V_A$（$V_A$ 为厄利电压，通常 $50\text{--}200\text{ V}$）：
->
-> $$
-> i_C = I_S e^{v_{BE}/V_T} \left(1 + \frac{v_{CE}}{V_A}\right)
-> $$
-
-### 5.1.4 主要参数与温度影响
-
-- **放大与模型参数**：$\beta$（典型 $20\text{--}300$）、$\alpha = \dfrac{\beta}{1+\beta}$（接近 $1$）、厄利电压 $V_A$、特征频率 $f_T$。
-- **漏电流参数**：$I_{CBO}$ 与 $I_{CEO}=(1+\bar{\beta})I_{CBO}$（硅管极小，但对温度极敏感）。
-- **极限参数（安全工作区边界）**：最大集电极电流 $I_{CM}$（超过后 $\beta$ 明显下降）、最大集电极耗散功率 $P_{CM} = i_C v_{CE}$（双曲线边界）、基极开路时集-射反向击穿电压 $V_{(BR)CEO}$。
-- **温度敏感性规律**（温度每升高 $1\ ^\circ\text{C}$）：
-  - $v_{BE}$ 减小约 $2\text{--}2.5\text{ mV}$（负温度系数）；
-  - $\beta$ 增大约 $0.5\%\text{--}1\%$；
-  - $I_{CBO}$ 每升高 $10\ ^\circ\text{C}$ 约翻倍。三者叠加均促使 $I_C$ 增大，引发热失控风险，故必须引入直流负反馈稳定 $Q$ 点。
+**必须熟记的电流分配核心方程**（不论何种组态均严格成立）：
+$$I_E = I_B + I_C$$
+$$I_C = \alpha I_E + I_{CBO} \qquad \left(\alpha = \frac{I_{CN}}{I_E} \approx 0.90\text{--}0.998\text{，共基电流放大系数}\right)$$
+$$I_C = \beta I_B + I_{CEO} \approx \beta I_B, \qquad I_E = (1+\beta)I_B + I_{CEO} \approx (1+\beta)I_B$$
+其中共射电流放大系数 $\beta$ 与穿透电流 $I_{CEO}$ 满足：
+$$\beta = \frac{\alpha}{1 - \alpha} \quad (\text{典型值 } 20\text{--}300), \qquad I_{CEO} = (1 + \beta)I_{CBO}$$
 
 ---
 
-## 5.2 BJT 放大电路
+### 5.1.3 三种接法（组态）与 $I\text{-}V$ 特性曲线
 
-### 5.2.1 基本共射极（CE）放大电路与直交流通路
+以哪个电极作为输入、输出回路的公共端，BJT 有 **共基（CB）、共射（CE）、共集（CC）** 三种接法。其中共射接法最具代表性：
 
-<figure class="ed-figure" markdown="span">
-  ![图 5-2 基本固定偏置共射极放大电路与共源-共基（CS-CB BiCMOS Cascode）电路](../../assets/analog/a05-bjt-basic-ce-cascode.svg)
-  <figcaption>图 5-2 基本固定偏置共射极放大电路与共源-共基（CS-CB BiCMOS Cascode）电路</figcaption>
-</figure>
+1. **共射输入特性曲线** $i_B = f(v_{BE})\big|_{v_{CE}=\text{const}}$：
+   - $v_{CE} = 0\,\mathrm{V}$ 时相当于发射结正向伏安特性（死区 → 非线性区 → 近似线性区；硅管开启电压 $V_{\mathrm{on}}\approx 0.5\,\mathrm{V}$，导通压降 $V_{BE(\mathrm{on})}\approx 0.6\text{--}0.7\,\mathrm{V}$）。
+   - $v_{CE} \ge 1\,\mathrm{V}$ 后集电结进入反偏，收集能力增强使基区复合减少，同等 $v_{BE}$ 下 $i_B$ 减小，曲线**明显右移**；$v_{CE}$ 再增大时收集能力趋于饱和，曲线几乎重合。
+2. **共射输出特性曲线** $i_C = f(v_{CE})\big|_{i_B=\text{const}}$ 及三大工作区判别：
 
-基本共射电路由电源 $V_{CC}$、基极偏置电阻 $R_b$、集电极电阻 $R_c$ 及耦合电容 $C_1, C_2$ 组成。采用**先静态、后动态**的叠加分析原则：
-
-- **直流通路**（电容开路、交流信号源置零）：估算静态工作点 $Q(I_{BQ}, I_{CQ}, V_{CEQ})$：
-
-$$
-I_{BQ} = \frac{V_{CC} - V_{BEQ}}{R_b}, \quad I_{CQ} = \beta I_{BQ}, \quad V_{CEQ} = V_{CC} - I_{CQ} R_c
-$$
-
-- **交流通路**（大电容短路、直流电源 $V_{CC}$ 交流接地）：输出端有效交流负载为 $R_L' = R_c \parallel R_L$。
-
-### 5.2.2 图解分析法与非线性失真
-
-<figure class="ed-figure" markdown="span">
-  ![图 5-3 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解](../../assets/analog/a05-bjt-distortion.svg)
-  <figcaption>图 5-3 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解</figcaption>
-</figure>
-
-在输出特性曲线上同时作出两条负载线，可直观判断 $Q$ 点合理性与最大动态范围：
-
-1. **直流负载线**：方程 $v_{CE} = V_{CC} - i_C R_c$，过 $(V_{CC}, 0)$ 与 $(0, V_{CC}/R_c)$，与对应 $i_B = I_{BQ}$ 曲线的交点即为静态工作点 $Q$。
-2. **交流负载线**：必过 $Q$ 点，斜率为 $-1/R_L'$（因 $R_L' = R_c \parallel R_L < R_c$，故比直流负载线更陡），方程为 $v_{ce} = -i_c R_L'$。
-3. **两类非线性失真与消除措施**（以 NPN 共射电路输出电压 $v_o$ 观察）：
-
-| 失真类型 | $Q$ 点位置 | 物理成因 | 输出电压 $v_o$ 波形特征 | 消除措施 |
-| :--- | :--- | :--- | :--- | :--- |
-| **截止失真** | 偏低（靠截止区） | 信号负半周使 $v_{BE}$ 进入死区，$i_B, i_C$ 底部削平 | **顶部削平**（CE 反相放大） | 减小 $R_b$ 以增大 $I_{BQ}$ |
-| **饱和失真** | 偏高（靠饱和区） | 信号正半周使 $v_{CE} \le V_{CES}$，$i_C$ 顶部削平 | **底部削平**（CE 反相放大） | 增大 $R_b$、减小 $R_c$ 或换用较小 $\beta$ 的管子 |
-
-4. **最大不失真输出电压峰值** $V_{om}$：由 $Q$ 点到饱和区与截止区的较短距离决定：
-
-$$
-V_{om} = \min\left(V_{CEQ} - V_{CES},\; I_{CQ} R_L'\right)
-$$
-
-当交流负载线上 $Q$ 点居中，即 $V_{CEQ} - V_{CES} = I_{CQ} R_L'$ 时，动态范围最大。
-
-### 5.2.3 小信号模型分析法（混合 $\pi$ 模型）
-
-在低频小信号条件下，BJT 可线性化为**混合 $\pi$ 模型**（低频时忽略结电容，简化为 $r_{be}$ 与受控源 $\beta i_b$ 或 $g_m v_{b'e}$，并可并联输出电阻 $r_{ce}$）：
-
-- **输入电阻 $r_{be}$**：由基区体电阻 $r_{bb'}$（典型 $50\text{--}300\ \Omega$）与发射结动态电阻 $r_{b'e} = (1+\beta)\dfrac{V_T}{I_{EQ}}$ 串联而成（室温 $300\text{ K}$ 时热电压 $V_T = \dfrac{kT}{q} \approx 26\text{ mV}$）：
-
-$$
-r_{be} = r_{bb'} + (1 + \beta) \frac{V_T}{I_{EQ}} \approx r_{bb'} + \beta \frac{V_T}{I_{CQ}}
-$$
-
-- **跨导 $g_m$** 与 **输出电阻 $r_{ce}$**：
-
-$$
-g_m = \left.\frac{\partial i_C}{\partial v_{BE}}\right|_Q = \frac{I_{CQ}}{V_T} \approx \frac{\beta}{r_{b'e}}, \qquad r_{ce} = \left.\frac{\partial v_{CE}}{\partial i_C}\right|_Q \approx \frac{V_A}{I_{CQ}}
-$$
-
-> 当电路仅需估算且 $r_{bb'} \ll r_{b'e}$ 时，常简化 $g_m r_{be} \approx \beta$；当 $r_{ce} \gg R_c$ 时可忽略 $r_{ce}$。
-
-对基本共射放大电路（忽略 $r_{ce}$），其交流动态指标为：
-
-$$
-A_v = \frac{v_o}{v_i} = -\frac{\beta R_L'}{r_{be}} \approx -g_m R_L', \qquad R_i = R_b \parallel r_{be}, \qquad R_o = R_c \parallel r_{ce} \approx R_c
-$$
-
-若考虑信号源内阻 $R_s$，源电压增益为 $A_{vs} = \dfrac{R_i}{R_s + R_i} A_v$。
-
-### 5.2.4 分压式射极稳定偏置共射极放大电路
-
-<figure class="ed-figure" markdown="span">
-  ![图 5-4 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型](../../assets/analog/a05-bjt-ce-model.svg)
-  <figcaption>图 5-4 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型</figcaption>
-</figure>
-
-采用 $R_{b1}, R_{b2}$ 分压提供基极电位 $V_{BQ}$，并在发射极串入 $R_e$（可并联射极旁路电容 $C_e$）。
-
-1. **稳 Q 物理机制**（直流电流串联负反馈）：
-
-$$
-T \uparrow \;\Rightarrow\; I_C \uparrow \;\Rightarrow\; V_E = I_E R_e \uparrow \;\xrightarrow{V_B \approx \text{恒定}}\; V_{BE} = V_B - V_E \downarrow \;\Rightarrow\; I_B \downarrow \;\Rightarrow\; I_C \downarrow
-$$
-
-当满足工程设计条件 $I_1 \gg I_{BQ}$（通常 $I_1 \approx (5\text{--}10)I_{BQ}$）且 $V_{BQ} \gg V_{BEQ}$（通常 $V_{BQ} \approx 2\text{--}5\text{ V}$）时，可用戴维南等效快速估算 $Q$ 点：
-
-$$
-V_{BQ} \approx \frac{R_{b2}}{R_{b1} + R_{b2}} V_{CC}, \qquad I_{CQ} \approx I_{EQ} = \frac{V_{BQ} - V_{BEQ}}{R_e}, \qquad V_{CEQ} \approx V_{CC} - I_{CQ}(R_c + R_e)
-$$
-
-若条件 $I_1 \gg I_{BQ}$ 不充分，应精确使用基极戴维南等效 $V_{BB} = \dfrac{R_{b2}}{R_{b1}+R_{b2}}V_{CC}$、$R_b = R_{b1} \parallel R_{b2}$，得 $I_{BQ} = \dfrac{V_{BB} - V_{BEQ}}{R_b + (1+\beta)R_e}$。
-
-2. **有无射极旁路电容 $C_e$ 的动态指标对比**（令 $R_b = R_{b1} \parallel R_{b2}$，$R_L' = R_c \parallel R_L$）：
-   - **有 $C_e$（$R_e$ 被交流短路）**：$A_v = -\dfrac{\beta R_L'}{r_{be}}$，$R_i = R_b \parallel r_{be}$，$R_o \approx R_c$（兼顾静态稳定与高增益）。
-   - **无 $C_e$（保留射极交流负反馈电阻 $R_e$）**：
-
-$$
-A_v = -\frac{\beta R_L'}{r_{be} + (1 + \beta) R_e} \approx -\frac{R_L'}{R_e}, \qquad R_i = R_b \parallel \big[r_{be} + (1 + \beta) R_e\big], \qquad R_o \approx R_c
-$$
-
-可见去掉 $C_e$ 会使 $\lvert A_v \rvert$ 下降，但大幅提高输入电阻 $R_i$、稳定增益并展宽频带、减小非线性失真。
-
-### 5.2.5 共集电极（CC）与共基极（CB）放大电路及三组态对比
-
-<figure class="ed-figure" markdown="span">
-  ![图 5-5 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路](../../assets/analog/a05-bjt-cc-cb-darlington.svg)
-  <figcaption>图 5-5 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路</figcaption>
-</figure>
-
-- **共集电极放大电路（射极跟随器）**：信号从基极输入、发射极输出（集电极交流接地）。令 $R_L' = R_e \parallel R_L$：
-
-$$
-A_v = \frac{(1 + \beta) R_L'}{r_{be} + (1 + \beta) R_L'} \approx 1\;\;(\text{同相，略小于 }1)
-$$
-
-$$
-R_i = R_b \parallel \big[r_{be} + (1 + \beta) R_L'\big], \qquad R_o = R_e \parallel \frac{r_{be} + R_s'}{1 + \beta} \quad (R_s' = R_s \parallel R_b)
-$$
-
-  射极跟随器具有**高输入电阻、低输出电阻、电压跟随、电流放大**特点，常作多级放大器的输入级、输出级或级间缓冲隔离级。
-
-- **共基极放大电路（CB）**：信号从发射极输入、集电极输出（基极经电容交流接地）。令 $R_L' = R_c \parallel R_L$：
-
-$$
-A_v = \frac{\beta R_L'}{r_{be}} \approx g_m R_L'\;\;(\text{同相}), \qquad R_i = R_e \parallel \frac{r_{be}}{1 + \beta} \approx R_e \parallel \frac{1}{g_m}, \qquad R_o \approx R_c
-$$
-
-  共基极具有**低输入电阻、高输出电阻、同相电压放大、电流增益 $\alpha \approx 1$、高频响应极佳（无密勒倍增效应）**特点，常用于高频放大器与共源-共基（Cascode）结构。
-
-#### BJT 三种基本放大组态核心性能对比表
-
-| 性能指标 | 共射极（CE，有 $C_e$） | 共集电极（CC，射极跟随器） | 共基极（CB） |
+| 工作状态 | 两个 PN 结偏置 | 硅 NPN 管电压/电流判据 | 物理本质 |
 | :--- | :--- | :--- | :--- |
-| **电压增益 $A_v$** | $-\dfrac{\beta R_L'}{r_{be}}$（大，**反相**） | $\dfrac{(1+\beta)R_L'}{r_{be}+(1+\beta)R_L'} \approx 1$（**同相**） | $+\dfrac{\beta R_L'}{r_{be}}$（大，**同相**） |
-| **电流增益 $A_i$** | 大（约 $\beta$） | 大（约 $1+\beta$） | 略小于 $1$（约 $\alpha$） |
-| **输入电阻 $R_i$** | 中等（$R_b \parallel r_{be}$，约 $\text{k}\Omega$ 级） | **高**（含 $(1+\beta)R_L'$，可达数十 $\text{k}\Omega$） | **很低**（约 $\dfrac{r_{be}}{1+\beta}$，几十 $\Omega$） |
-| **输出电阻 $R_o$** | 较高（约 $R_c$） | **很低**（含 $\dfrac{r_{be}+R_s'}{1+\beta}$，几十 $\Omega$） | 很高（约 $R_c$） |
-| **频带宽度** | 较窄（受 $C_{b'c}$ 密勒效应限制） | 较宽 | **最宽**（几乎无密勒效应） |
-| **典型应用** | 中间电压放大级 | 输入缓冲级、输出功率/驱动级 | 高频/宽带放大级、Cascode 上管 |
+| **截止区** | 发射结反偏（或零偏），集电结反偏 | $v_{BE} < V_{\mathrm{on}}$，$i_B \approx 0$，$i_C = I_{CEO} \approx 0$，$v_{CE} \approx V_{CC}$ | 位于 $i_B=0$ 曲线下方，等效开关“断开” |
+| **放大区**（线性区） | 发射结正偏，集电结反偏 | $v_{BE} \approx 0.7\,\mathrm{V}$，$v_{CE} \ge v_{BE}$（$V_C > V_B > V_E$），$i_C = \beta i_B$ | 曲线基本水平等距，$i_C$ 仅受控于 $i_B$，**信号放大必工作于此区** |
+| **饱和区** | 发射结正偏，集电结正偏 | $v_{BE} \approx 0.7\,\mathrm{V}$，$v_{CE} = V_{CES} \approx 0.2\text{--}0.3\,\mathrm{V} < v_{BE}$，$i_C < \beta i_B$ | 失去线性控制关系（$i_C$ 不再随 $i_B$ 增大），等效开关“闭合” |
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-2 BJT 三种组态及共射输入、输出特性曲线与三区划分](../../assets/analog/ch05/c05-02-bjt-3configs-iv.png)
+  <figcaption>图 5-2 BJT 三种基本接法（上）及共射测试电路、输入特性曲线与输出特性曲线三区划分（下）</figcaption>
+</figure>
 
 ---
 
-## 5.3 FET 和 BJT 及其基本放大电路性能比较
+### 5.1.4 BJT 的主要参数与温度影响
 
-BJT 与 MOSFET（FET）分别代表双极与单极器件，在集成电路与分立电路中呈高度互补关系：
+1. **直流/交流电流放大系数**：$\bar{\beta} = \dfrac{I_C - I_{CEO}}{I_B} \approx \dfrac{I_C}{I_B}$，$\beta = \left.\dfrac{\Delta i_C}{\Delta i_B}\right|_{v_{CE}=\text{const}}$（工程中一般不严格区分 $\bar{\beta}$ 与 $\beta$）。
+2. **极间反向电流**：$I_{CBO}$（发射极开路集电结反偏漏流）与穿透电流 $I_{CEO} = (1+\beta)I_{CBO}$。选用管子时 $I_{CEO}$ 越小，热稳定性越好。
+3. **极限参数与安全工作区（SOA）**：
+   - 集电极最大允许电流 $I_{CM}$、集电极最大允许耗散功率 $P_{CM} = I_C V_{CE}$、反向击穿电压 $V_{(BR)CEO} < V_{(BR)CBO}$ 及 $V_{(BR)EBO}$（发射结耐压最低，仅约 $5\text{--}6\,\mathrm{V}$）。
+4. **温度对 BJT 参数及特性曲线的影响（极易引发热失控！）**：
+   - 温度每升高 $10\,^\circ\mathrm{C}$，$I_{CBO}$ 约**增加一倍**；
+   - 温度每升高 $1\,^\circ\mathrm{C}$，$\beta$ 约增大 $0.5\%\text{--}1\%$，且发射结导通压降 $V_{BE}$ 下降约 $2\text{--}2.5\,\mathrm{mV/^\circ C}$（输入特性左移）；
+   - 综合结果：**输出特性曲线整体上移且间距拉大**，在固定偏置电路中导致 $I_{CQ}$ 急剧上升 → 管耗上升 → 结温进一步升高（正反馈热崩溃）！
 
-| 对比维度 | BJT（双极结型三极管） | MOSFET（金属-氧化物-半导体场效应管） |
+<figure class="ed-figure" markdown="span">
+  ![图 5-3 BJT 安全工作区（SOA）与温度升高对输出特性曲线的影响](../../assets/analog/ch05/c05-03-bjt-soa-temp.png)
+  <figcaption>图 5-3 BJT 安全工作区限制边界（左：$I_{CM}, P_{CM}, V_{(BR)CEO}$）与温度升高导致输出特性曲线上移（右）</figcaption>
+</figure>
+
+| 典型型号（原书表 5.1.1） | 管型 | $V_{(BR)CBO}$ | $V_{(BR)CEO}$ | $V_{(BR)EBO}$ | $I_{CM}$ | $P_{CM}$ | $h_{fe}(\beta)$ | $V_{CES}$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **2N3904** | 硅 NPN | $60\,\mathrm{V}$ | $40\,\mathrm{V}$ | $6\,\mathrm{V}$ | $200\,\mathrm{mA}$ | $1.5\,\mathrm{W}$ | $100\text{--}400$ | $<0.3\,\mathrm{V}$ |
+| **2N3906** | 硅 PNP | $-40\,\mathrm{V}$ | $-40\,\mathrm{V}$ | $-6\,\mathrm{V}$ | $-200\,\mathrm{mA}$ | $0.5\,\mathrm{W}$ | $100\text{--}300$ | $\lvert V_{CES}\rvert<0.2\,\mathrm{V}$ |
+| **9013** | 硅 NPN | $45\,\mathrm{V}$ | $25\,\mathrm{V}$ | $5\,\mathrm{V}$ | $500\,\mathrm{mA}$ | $0.625\,\mathrm{W}$ | $64\text{--}300$ | $<0.6\,\mathrm{V}$ |
+| **9018** | 硅 NPN（高频） | $30\,\mathrm{V}$ | $15\,\mathrm{V}$ | $5\,\mathrm{V}$ | $50\,\mathrm{mA}$ | $0.4\,\mathrm{W}$ | $28\text{--}198$ | $<0.5\,\mathrm{V}$ |
+
+---
+
+## 5.2 基本共射极（CE）放大电路与工作原理
+
+1. **电路组成与元件作用**：
+   - **$V_{BB}, R_b$**：保证发射结正偏（$V_{BEQ} > V_{\mathrm{on}}$）并提供合适的静态基极偏流 $I_{BQ}$；
+   - **$V_{CC}$**：保证集电结反偏（$V_{CEQ} \ge V_{BEQ}$）并作为输出信号的能量来源；
+   - **$R_c$**：集电极负载电阻，将受控变化的 $\Delta i_C$ 转换成输出电压 $\Delta v_{CE}(v_o) = -\Delta i_C R_c$（反相电压放大）。
+2. **静态估算（直流通路）**：
+   $$I_{BQ} = \frac{V_{BB} - V_{BEQ}}{R_b}, \qquad I_{CQ} = \beta I_{BQ} + I_{CEO} \approx \beta I_{BQ}, \qquad V_{CEQ} = V_{CC} - I_{CQ}R_c$$
+   （实用单电源阻容耦合固定偏置电路中 $V_{BB}$ 由 $V_{CC}$ 替代，故 $I_{BQ} = \dfrac{V_{CC}-V_{BEQ}}{R_b}$；耦合电容 $C_1, C_2$ 起**隔直通交**作用，静态时两端分别充有直流电压 $V_{BEQ}$ 与 $V_{CEQ}$，使输入信号驮载于静态偏置之上，且负载 $R_L$ 上仅获纯交流输出。）
+3. **判断任意 BJT 电路能否正常放大的两条黄金准则**：
+   - **看直流通路**：能否建立合适静态工作点（发射结正偏、集电结反偏）；
+   - **看交流通路**：输入交流信号能否顺利加到发射结，输出信号能否顺利传送至负载且不被直流源/旁路电容短地。
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-4 基本共射极放大电路、直流通路、交流通路及实用阻容耦合共射电路](../../assets/analog/ch05/c05-04-basic-ce-dc-ac.png)
+  <figcaption>图 5-4 基本共射放大电路（左一）、直流通路（左二）、交流通路（左三）与实用单电源阻容耦合共射电路（右）</figcaption>
+</figure>
+
+---
+
+## 5.3 BJT 放大电路的分析方法
+
+### 5.3.1 图解分析法（静态、动态、失真与交流负载线）
+
+1. **静态与动态图解**：
+   - **输入回路负载线**：$v_{BE} = V_{BB} - i_B R_b$，与输入特性交得静态 $(V_{BEQ}, I_{BQ})$；
+   - **输出回路直流负载线**：$v_{CE} = V_{CC} - i_C R_c$，与 $i_B = I_{BQ}$ 曲线交得静态 $Q(V_{CEQ}, I_{CQ})$；
+   - 动态加入正弦信号 $v_s = V_{sm}\sin\omega t$，输入负载线平行移动 $\pm V_{sm}$ 产生 $i_b$，进而在输出特性上沿直流负载线扫出反相放大的 $v_{ce}$ 波形。
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-5 基本共射放大电路静态输入/输出图解与动态工作情况图解分析](../../assets/analog/ch05/c05-05-graphical-q-dyn.png)
+  <figcaption>图 5-5 共射极放大电路图解分析：输入回路静图解（左）、输出回路直流负载线（中）与动态波形传递（右）</figcaption>
+</figure>
+
+2. **非线性失真对比与交流负载线**：
+   - **饱和失真**（$Q$ 点过高，输出 $v_{ce}$ **负半周切底**）：由 $v_{CE}$ 跌入饱和区 $V_{CES}$ 引起。**消除方法**：增大 $R_b$ 或减小 $R_c$（或提高 $V_{CC}$）以降低 $Q$ 点。
+   - **截止失真**（$Q$ 点过低，输出 $v_{ce}$ **正半周切顶**）：**首先在输入回路产生失真**（$v_{BE}$ 跌破死区电压导致 $i_B$ 削底）。**消除方法**：增大 $V_{BB}$（向上平移输入负载线）或减小 $R_b$（单电源固定偏置时）。
+   - **阻容耦合交流负载线**：接入外接负载 $R_L$ 后，动态工作点沿**过 $Q$ 点、斜率为 $-\dfrac{1}{R_L'}$**（$R_L' = R_c \parallel R_L$）的直线运动，最大不失真输出电压幅度为：
+     $$V_{om} = \min\Big(V_{CEQ} - V_{CES},\quad I_{CQ} R_L'\Big)$$
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-6 共射放大电路饱和失真、截止失真波形与阻容耦合交流负载线](../../assets/analog/ch05/c05-06-distortion-acline.png)
+  <figcaption>图 5-6 饱和失真（左上）、截止失真（右上）与阻容耦合共射放大电路交流负载线（下，斜率 $-1/(R_c\parallel R_L)$）</figcaption>
+</figure>
+
+---
+
+### 5.3.2 BJT 的 H 参数小信号模型分析法
+
+#### 1. H 参数全微分推导与物理意义
+
+将共射组态下的 BJT 视为双口网络：$v_{BE} = f_1(i_B, v_{CE})$，$i_C = f_2(i_B, v_{CE})$。在静态工作点 $Q$ 处作小信号全微分：
+$$\begin{cases}
+v_{be} = \left.\dfrac{\partial v_{BE}}{\partial i_B}\right|_{v_{CE}} i_b + \left.\dfrac{\partial v_{BE}}{\partial v_{CE}}\right|_{i_B} v_{ce} = h_{ie} i_b + h_{re} v_{ce} \\[8pt]
+i_c = \left.\dfrac{\partial i_C}{\partial i_B}\right|_{v_{CE}} i_b + \left.\dfrac{\partial i_C}{\partial v_{CE}}\right|_{i_B} v_{ce} = h_{fe} i_b + h_{oe} v_{ce}
+\end{cases}$$
+
+因四个参数量纲各不相同，称为**混合参数（H 参数）**：
+- **$h_{ie} = r_{be}$**（电阻量纲，$\sim \mathrm{k\Omega}$）：共射输入电阻；
+- **$h_{re}$**（无量纲，$\sim 10^{-4}$）：反向电压传输比，极小，通常忽略（$h_{re}\approx 0$）；
+- **$h_{fe} = \beta$**（无量纲，$\sim 10^2$）：共射交流电流放大系数；
+- **$h_{oe} = 1/r_{ce}$**（电导量纲，$r_{ce}\sim 10^4\text{--}10^5\,\Omega$）：共射输出电导，常规负载 $R_c \ll r_{ce}$ 时可忽略（但在精确求含 $R_e$ 输出电阻或恒流源有源负载时必须保留 $r_{ce} \approx V_A / I_{CQ}$！）。
+
+#### 2. 简化低频小信号模型与 $r_{be}$ 工程估算公式
+
+忽略 $h_{re}$ 和 $h_{oe}$ 后，BJT 简化为经典**输入电阻 $r_{be}$ + 受控电流源 $\beta i_b$**（注意方向约束：$i_b$ 流入 $b$ 极时，$\beta i_b$ 必由 $c \to e$；PNP 管小信号模型结构与 NPN 完全一致！）：
+$$r_{be} = r_{bb'} + (1 + \beta)r_{b'e'} = r_{bb'} + (1 + \beta)\frac{V_T}{I_{EQ}} \approx 200\,\Omega + (1 + \beta)\frac{26\,\mathrm{mV}}{I_{EQ}\,(\mathrm{mA})}$$
+可见：**静态工作点 $I_{EQ}$ 越高，$r_{be}$ 越小**。
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-7 BJT 完整 H 参数模型向简化低频小信号模型的演变及 rbe 内部电阻组成](../../assets/analog/ch05/c05-07-hparam-model.png)
+  <figcaption>图 5-7 BJT 完整 H 参数模型 → 简化微变等效电路演变（左）及 $r_{be} = r_{bb'}+(1+\beta)r_{b'e'}$ 内部构成（右）</figcaption>
+</figure>
+
+#### 3. 基本共射极放大电路四步分析法
+
+1. **求 $Q$ 点算 $r_{be}$**：由直流通路求 $I_{BQ}, I_{CQ}, I_{EQ}, V_{CEQ}$，计算 $r_{be}$；
+2. **画交流通路** → **画微变等效电路**（用 $r_{be}$ 与 $\beta i_b$ 替代 BJT）；
+3. **定量求解动态指标**（设 $R_L' = R_c \parallel R_L$）：
+   $$A_v = \frac{\dot{V}_o}{\dot{V}_i} = -\frac{\beta R_L'}{r_{be}} = -\frac{\beta(R_c \parallel R_L)}{r_{be}}, \qquad R_i = R_b \parallel r_{be} \approx r_{be}, \qquad R_o = R_c$$
+   $$A_{vs} = \frac{\dot{V}_o}{\dot{V}_s} = \frac{R_i}{R_s + R_i} A_v$$
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-8 基本共射放大电路原电路、直流通路、交流通路与微变等效电路四步流程](../../assets/analog/ch05/c05-08-basic-ce-4steps.png)
+  <figcaption>图 5-8 基本共射极放大电路分析标准四步法：原电路 → 直流通路 → 交流通路 → 微变等效电路</figcaption>
+</figure>
+
+---
+
+## 5.4 BJT 放大电路静态工作点的稳定问题
+
+固定偏置电路中 $I_{BQ}$ 恒定，一旦温度升高导致 $\beta\uparrow、I_{CEO}\uparrow、V_{BE}\downarrow$，就会引起 $I_{CQ}$ 剧烈上漂。稳定 $Q$ 点的核心思想是：**利用射极电阻 $R_e$ 引入直流电流负反馈，使温升时自动减小 $I_{BQ}$**。
+
+### 5.4.1 基极分压式射极稳定偏置共射放大电路（最经典电路！）
+
+1. **温度自稳定反馈机理**：
+   $$T\uparrow \;\longrightarrow\; I_{CQ}\uparrow \;\longrightarrow\; I_{EQ}\uparrow \;\longrightarrow\; V_E = I_{EQ}R_e \uparrow \;\xrightarrow{V_B \text{ 基本恒定}}\; V_{BEQ} = V_B - V_E \downarrow \;\longrightarrow\; I_{BQ}\downarrow \;\longrightarrow\; I_{CQ}\downarrow$$
+   **稳定条件（$V_B$ 与温度无关）**：流过分压电阻的电流 $I_1 \gg I_{BQ}$（工程取 $I_1 = (5\text{--}10)I_{BQ}$），且 $V_B \gg V_{BEQ}$（工程取 $V_B = 3\text{--}5\,\mathrm{V}$）。
+2. **静态工作点估算（直流通路）**：
+   $$V_{BQ} \approx \frac{R_{b2}}{R_{b1}+R_{b2}}V_{CC}, \qquad I_{CQ} \approx I_{EQ} = \frac{V_{BQ} - V_{BEQ}}{R_e}, \qquad I_{BQ} = \frac{I_{CQ}}{\beta}, \qquad V_{CEQ} \approx V_{CC} - I_{CQ}(R_c + R_e)$$
+3. **动态指标完整推导（射极电阻 $R_e$ 无旁路电容时）**：
+   - 输入回路 $v_i = i_b r_{be} + i_e R_e = i_b\big[r_{be} + (1+\beta)R_e\big]$，输出 $v_o = -\beta i_b (R_c \parallel R_L)$：
+     $$A_v = -\frac{\beta(R_c \parallel R_L)}{r_{be} + (1+\beta)R_e} \approx -\frac{R_c \parallel R_L}{R_e} \quad \big((1+\beta)R_e \gg r_{be}\text{ 时，增益稳定与 }\beta\text{ 无关！}\big)$$
+   - **输入电阻显著提高**（发射极电阻折合到基极放大了 $1+\beta$ 倍！）：
+     $$R_i = R_{b1} \parallel R_{b2} \parallel \big[r_{be} + (1+\beta)R_e\big]$$
+   - **输出电阻（计及 $r_{ce}$ 的精确公式）**：设 $R_s' = R_s \parallel R_{b1} \parallel R_{b2}$，从集电极看入管子的输出电阻 $R_o'$ 为：
+     $$R_o' = r_{ce}\left(1 + \frac{\beta R_e}{r_{be} + R_s' + R_e}\right) \gg R_c \quad \Longrightarrow \quad R_o = R_c \parallel R_o' \approx R_c$$
+   - **若并联射极旁路电容 $C_e$**：对直流开路保留稳压功能，对交流短路使 $R_e$ 退出交流通路，增益恢复至 $A_v = -\dfrac{\beta(R_c\parallel R_L)}{r_{be}}$，输入电阻退回 $R_i = R_{b1}\parallel R_{b2}\parallel r_{be}$。
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-9 基极分压式射极稳定偏置共射电路、直流通路、小信号模型与含 rce 输出电阻电路](../../assets/analog/ch05/c05-09-divider-ce-full.png)
+  <figcaption>图 5-9 基极分压式射极偏置共射放大电路：原电路与直流通路（上）、小信号模型与含 $r_{ce}$ 求 $R_o$ 等效电路（下）</figcaption>
+</figure>
+
+### 5.4.2 其他三种实用射极偏置拓扑
+
+工程与集成电路中还常用**双电源阻容耦合**（$R_{e1}$ 不旁路控增益、$R_{e2}$ 并联 $C_e$ 稳静态）、**双电源直接耦合**（可放大直流/极低频信号）以及**恒流源射极偏置**（恒流源 $I_0$ 交流开路、$C_e$ 交流接地）：
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-10 双电源阻容耦合、双电源直接耦合与恒流源射极偏置共射电路](../../assets/analog/ch05/c05-10-dual-supply-isrc-ce.png)
+  <figcaption>图 5-10 射极偏置共射扩展拓扑：双电源阻容耦合（左）、双电源直接耦合（中）与恒流源射极偏置（右）</figcaption>
+</figure>
+
+---
+
+## 5.5 共集电极（CC）与共基极（CB）放大电路及三种组态比较
+
+### 5.5.1 共集电极放大电路（射极输出器 / 射极跟随器）
+
+信号从基极输入、发射极输出，集电极直连 $+V_{CC}$ 为交流公共端：
+1. **静态分析**：$I_{BQ} = \dfrac{V_{CC}-V_{BEQ}}{R_b + (1+\beta)R_e}$，$I_{EQ} = (1+\beta)I_{BQ}$，$V_{CEQ} = V_{CC} - I_{EQ}R_e$。
+2. **动态指标**（设 $R_L' = R_e \parallel R_L$，$R_s' = R_s \parallel R_b$）：
+   - **电压增益**（同相，小于 1 但极其接近 1）：
+     $$A_v = \frac{(1+\beta)R_L'}{r_{be} + (1+\beta)R_L'} \approx 1 \quad (A_v < 1)$$
+   - **输入电阻极大**（将负载 $R_L'$ 放大 $1+\beta$ 倍反射至输入端）：
+     $$R_i = R_b \parallel \big[r_{be} + (1+\beta)R_L'\big]$$
+   - **输出电阻极小**（加压求流法：将基极回路的 $r_{be}+R_s'$ 缩小 $1+\beta$ 倍折合到发射极！）：
+     $$R_o = R_e \parallel \frac{r_{be} + R_s'}{1 + \beta}, \qquad R_s' = R_s \parallel R_b$$
+   - **核心价值（常考概念题）**：虽无电压放大（$A_v \lesssim 1$），但具有强大的**电流放大（$A_i \approx 1+\beta$）、功率放大和阻抗变换能力**——作输入级可减少对高内阻信号源的衰减，作输出级可强力驱动小阻值负载。
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-11 共集电极（射极输出器）原电路、直流通路、小信号模型与求 Ro 等效电路](../../assets/analog/ch05/c05-11-cc-follower.png)
+  <figcaption>图 5-11 共集电极放大电路（射极输出器）：原电路与直流通路（上）、小信号模型与求 $R_o$ 等效电路（下）</figcaption>
+</figure>
+
+---
+
+### 5.5.2 共基极放大电路（CB）
+
+信号从发射极输入、集电极输出，基极经大电容 $C_b$ 交流接地为公共端（直流通路与分压射极偏置共射完全相同）：
+1. **电压增益**（高增益且**同相**！$v_i = -i_b r_{be}$，$v_o = -\beta i_b R_L'$）：
+   $$A_v = \frac{v_o}{v_i} = \frac{\beta R_L'}{r_{be}} = \frac{\beta(R_c \parallel R_L)}{r_{be}} > 0$$
+2. **输入电阻极小**（电流跟随特性 $A_i = \alpha \approx 1$，适合放大**电流信号源**）：
+   $$R_i = R_e \parallel \frac{r_{be}}{1 + \beta} \approx \frac{r_{be}}{1 + \beta}$$
+3. **输出电阻**：$R_o \approx R_c$（与共射相同，高频无密勒效应，宽带特性极佳）。
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-12 共基极放大电路原电路、直流通路、交流通路与小信号等效电路](../../assets/analog/ch05/c05-12-cb-amplifier.png)
+  <figcaption>图 5-12 共基极（CB）放大电路：原电路与直流通路（上）、交流通路与小信号等效电路（下）</figcaption>
+</figure>
+
+---
+
+### 5.5.3 BJT 放大电路三种组态全面对比（原书表 5.2.1）
+
+| 性能指标 | 共射极放大电路（CE） | 共集电极放大电路（CC） | 共基极放大电路（CB） |
+| :--- | :---: | :---: | :---: |
+| **原书电路图** | ![CE](../../assets/analog/ch05/img_521_ce.png) | ![CC](../../assets/analog/ch05/img_521_cc.png) | ![CB](../../assets/analog/ch05/img_521_cb.png) |
+| **电压增益 $A_v$** | $-\dfrac{\beta R_L'}{r_{be}+(1+\beta)R_e}$（$R_L'=R_c\parallel R_L$） | $\dfrac{(1+\beta)R_L'}{r_{be}+(1+\beta)R_L'} \lesssim 1$（$R_L'=R_e\parallel R_L$） | $\dfrac{\beta R_L'}{r_{be}}$（$R_L'=R_c\parallel R_L$） |
+| **相位关系** | **反相** | **同相** | **同相** |
+| **最大电流增益 $A_i$** | $A_i \approx \beta$ | $A_i \approx 1+\beta$ | $A_i \approx \alpha < 1$ |
+| **输入电阻 $R_i$** | $R_{b1}\parallel R_{b2}\parallel [r_{be}+(1+\beta)R_e]$（居中） | $R_b\parallel [r_{be}+(1+\beta)R_L']$（**最大**） | $R_e\parallel \dfrac{r_{be}}{1+\beta}$（**最小**） |
+| **输出电阻 $R_o$** | $R_o \approx R_c$ | $\dfrac{r_{be}+R_s'}{1+\beta}\parallel R_e$（**最小**） | $R_o \approx R_c$ |
+| **典型用途** | 多级放大电路的**中间级** | **输入级、输出级、缓冲级** | **高频或宽频带电路** |
+
+---
+
+## 5.6 FET 与 BJT 及其基本放大电路性能全面对比（原书表 5.3.1 & 5.3.2）
+
+### 5.6.1 增强型 NMOS 与 NPN 型 BJT 核心特性对照（表 5.3.1）
+
+| 比较项目 | 增强型 NMOS 管 | NPN 型 BJT |
 | :--- | :--- | :--- |
-| **导电载流子** | 电子与空穴（双极型，存在少子存储效应） | 仅多数载流子（单极型，无少子存储） |
-| **控制物理量** | 电流控制 $i_C = \beta i_B$（本质为 $v_{BE}$ 指数控制） | 电压控制 $i_D = K_n(v_{GS} - V_{TN})^2$（平方律） |
-| **栅/基极直流电流** | 需基极电流 $I_B \ne 0$ | $I_G \approx 0$（几乎不索取信号源电流） |
-| **低频输入电阻** | $r_{be}$ 仅数百 $\Omega$ 至数 $\text{k}\Omega$ | $R_i$ 极高（仅受偏置电阻 $R_g$ 限制，可达 $\text{M}\Omega\text{--G}\Omega$） |
-| **相同偏置电流下跨导 $g_m$** | **大**：$g_m = \dfrac{I_{CQ}}{V_T}$（$1\text{ mA}$ 时约 $38.5\text{ mS}$） | **较小**：$g_m = \dfrac{2I_{DQ}}{V_{GSQ}-V_{TN}}$（同样 $1\text{ mA}$ 下约 $1\text{--}5\text{ mS}$） |
-| **热稳定性与失控风险** | 易发生正反馈热失控（$V_{BE}$ 负温漂、$\beta$ 正温漂） | 大电流区具负温度系数，不易热击穿，易于并联 |
-| **噪声与线性度** | 低频闪烁（$1/f$）噪声较低，大信号呈指数非线性 | 热噪声与 $1/f$ 噪声较高，平方律谐波成分更简单 |
-| **制造工艺与集成度** | 面积较大、功耗偏高，常用于高速模拟/精密前端 | 工艺简单、尺寸极小、静态功耗极低，VLSI 绝对主力 |
-| **基本放大组态对应** | 共射（CE）/ 共集（CC）/ 共基（CB） | 共源（CS）/ 共漏（CD）/ 共栅（CG） |
+| **国标符号** | ![NMOS](../../assets/analog/ch05/img_531_mos.png) | ![BJT](../../assets/analog/ch05/img_531_bjt.png) |
+| **放大区条件** | ① $v_{GS} \ge V_{TN}$；② $v_{DS} \ge v_{GS}-V_{TN}$ | ① 发射结正偏 $v_{BE} \ge V_{\mathrm{on}}$；② 集电结反偏 $v_{BC}\le 0$ |
+| **控制机理与大信号方程** | 电压控制电流（平方律）：$i_D = K_n(v_{GS}-V_{TN})^2(1+\lambda v_{DS})$，$i_G=0$ | 电流控制电流（指数律，跨导更大）：$i_E \approx I_{ES}e^{v_{BE}/V_T}$，$i_C=\beta i_B$ |
+| **简化低频小信号模型** | ![MOS模型](../../assets/analog/ch05/img_531_mosmodel.png) | ![BJT模型](../../assets/analog/ch05/img_531_bjtmodel.png) |
+| **跨导 $g_m$** | $g_m = 2K_n(V_{GSQ}-V_{TN}) = 2\sqrt{K_n I_{DQ}}$（与宽长比 $W/L$ 有关） | $g_m = \dfrac{I_{CQ}}{V_T} \approx \dfrac{I_{CQ}\,(\mathrm{mA})}{26\,\mathrm{mV}}$（仅与 $I_{CQ}$ 有关，同电流下显著大于 MOS） |
+| **输入电阻** | $r_{gs} \to \infty$ | $r_{be} = r_{bb'} + (1+\beta)\dfrac{26\,\mathrm{mV}}{I_{EQ}} \approx \dfrac{\beta}{g_m}$ |
+| **输出电阻** | $r_{ds} \approx \dfrac{1}{\lambda I_{DQ}} = \dfrac{V_A}{I_{DQ}}$ | $r_{ce} \approx \dfrac{V_A}{I_{CQ}}$（BJT 的 $V_A$ 通常大于 MOS，故 $r_{ce}$ 更大） |
 
-> **组态公式统一视角**：将 BJT 模型中的 $r_{be} \to \infty$、$g_m$ 替换为 MOSFET 跨导、$r_{ce}$ 替换为 $r_{ds}$，则 CE/CC/CB 的全部小信号电压增益与输出电阻公式可直接退化为 CS/CD/CG 公式。
+### 5.6.2 通用三大放大组态统一视角（表 5.3.2）
 
----
-
-## 5.4 多级放大电路
-
-单级放大电路难以同时满足高输入电阻、大电压增益、宽频带与强带载能力，实际电路通常通过**阻容耦合**（各级 Q 点独立，但低频受限且难集成）、**直接耦合**（可放大直流与缓变信号、利于集成，但存在零点漂移与各级 Q 点互相牵制）或**变压器耦合**构成多级放大电路。
-
-多级放大电路总电压增益为各级在考虑后级输入电阻作为本级负载后的乘积：
-
-$$
-A_v = \prod_{k=1}^{n} A_{vk}, \qquad R_i = R_{i1}, \qquad R_o = R_{on}
-$$
-
-### 5.4.1 共源-共基（CS-CB，BiCMOS Cascode）组合放大电路
-
-下管采用 MOSFET 共源极（CS）作为输入级，上管采用 BJT 共基极（CB）作为输出级，利用各自优势互补：
-
-- **高输入电阻**：由 MOSFET 栅极决定，$R_i$ 极高；
-- **大增益与高输出电阻**：CS 级产生信号电流 $i_d = g_{m1} v_i$ 几乎无损注入 CB 管发射极，$A_v \approx -g_{m1} R_L'$；
-- **极宽的上限频率 $f_H$**：CS 级漏极负载为 CB 管极低的输入电阻 $r_{ie2} \approx \dfrac{1}{g_{m2}}$，故第一级电压增益 $\lvert A_{v1} \rvert = \dfrac{g_{m1}}{g_{m2}}$ 很小，彻底抑制了下管 $C_{gd}$ 的密勒倍增效应。
-
-### 5.4.2 共集-共集（CC-CC，达林顿复合管）
-
-将两只 BJT（可为 NPN+NPN、PNP+PNP 或异型复合）的集电极相连、前级发射极直接接后级基极，组成**达林顿管（Darlington Pair）**：
-
-- **等效电流放大系数**：$\beta \approx \beta_1 \beta_2$（精确为 $\beta_1 + \beta_2 + \beta_1 \beta_2$）；
-- **等效输入电阻**：$r_{be} = r_{be1} + (1 + \beta_1) r_{be2}$（大幅提高，可达数百 $\text{k}\Omega$）；
-- **等效导通压降**：$V_{BE} = V_{BE1} + V_{BE2} \approx 1.4\text{ V}$（同型两只硅管）；
-- **管型判定原则**：**以输入管（前级管）的类型为准**（如前 NPN 后 PNP 复合管整体等效为 NPN 管，但 $V_{BE}$ 仅约 $0.7\text{ V}$）；
-- **缺点与改进**：前级穿透电流会被后级放大，且 $I_{C1} = I_{B2}$ 很小导致前级 $\beta_1$ 偏低、关断速度变慢；工程中常在后级 b-e 间并联泄放电阻 $R$ 以分流漏电流并提升前级偏置电流。
+| 通用组态 | 反相电压放大电路 | 电压跟随器 | 电流跟随器 |
+| :--- | :---: | :---: | :---: |
+| **通用示意图** | ![反相](../../assets/analog/ch05/img_532_inv.png) | ![电压跟随](../../assets/analog/ch05/img_532_vf.png) | ![电流跟随](../../assets/analog/ch05/img_532_cf.png) |
+| **对应电路** | 共源极（CS）/ 共射极（CE） | 共漏极（CD）/ 共集电极（CC） | 共栅极（CG）/ 共基极（CB） |
+| **本质特征** | 反相、$\lvert A_v\rvert \gg 1$ | 同相、$A_v \approx 1$、高 $R_i$ 低 $R_o$ | 同相、$i_o \approx i_i$、低 $R_i$ 宽频带 |
 
 ---
 
-## 5.5 光电三极管
+## 5.7 多级放大与组合放大电路
 
-光电三极管（光敏三极管）是兼具光电转换与内部电流放大功能的光电器件：
+### 5.7.1 经典两级阻容耦合（CE + CC）阻抗匹配实例
 
-- **结构与原理**：一般不引出基极（或基极悬空/经大电阻接地），集电结面积大并设有透光窗口。当入射光照在集电结上时，产生的光生电流 $I_\lambda$ 充当基极电流，经三极管内部放大后输出集电极光电流：
+如下两级电路（$\beta_1=\beta_2=40,\ r_{be1}=1.4\,\mathrm{k\Omega},\ r_{be2}=0.9\,\mathrm{k\Omega}$），对比负载 $R_L=1\,\mathrm{k\Omega}$ 接在 A 点（单级共射直接带载）与接在 B 点（经射极跟随器带载）：
+- **直接接 A 点**：$R_{L1}' = R_{c1}\parallel R_L = 10\parallel 1 = 0.91\,\mathrm{k\Omega}$，总增益仅为 $A_v = -\dfrac{40\times 0.91}{1.4 + 41\times 0.39} \approx \mathbf{-2.09}$；
+- **接在 B 点（加入 CC 级）**：后级输入电阻 $R_{i2} = R_{b2}\parallel [r_{be2}+(1+\beta_2)(R_{e2}\parallel R_L)]$ 大幅减轻前级负载效应，使 $R_{L1}' = 7.8\,\mathrm{k\Omega}$、$A_{v1} = -18$、$A_{v2} = 0.97$，总增益暴增至 $A_v = A_{v1}A_{v2} = \mathbf{-17.5}$（提升 **8.4 倍**！）。
 
-$$
-I_C = (1 + \bar{\beta})(I_{CBO} + I_\lambda) \approx \bar{\beta} I_\lambda
-$$
+<figure class="ed-figure" markdown="span">
+  ![图 5-13 两级阻容耦合共射-共集（CE-CC）阻抗匹配经典例题电路](../../assets/analog/ch05/c05-13-multistage-ce-cc.png)
+  <figcaption>图 5-13 两级阻容耦合共射-共集（CE-CC）电路：对比负载接 A 点（增益 -2.09）与接 B 点（增益 -17.5）的阻抗变换效果</figcaption>
+</figure>
 
-- **特性对比**：灵敏度比光电二极管高 $2\text{--}3$ 个数量级，但暗电流较大、结电容较大导致高频响应较慢、线性度略差。
-- **典型应用**：与发光二极管（LED）封装构成**光电耦合器（光耦）**，实现高低压/强弱电之间的电气隔离与信号传输。
+### 5.7.2 共射—共基（CE-CB，Cascode）组合放大电路
 
----
+第一级 $T_1$ 为共射，负载为第二级 $T_2$（共基）极低的输入电阻 $R_{L1}' = \dfrac{r_{be2}}{1+\beta_2}$，故：
+$$A_{v1} = -\frac{\beta_1 R_{L1}'}{r_{be1}} = -\frac{\beta_1 r_{be2}}{(1+\beta_2)r_{be1}} \approx -1, \qquad A_{v2} = \frac{\beta_2(R_{c2}\parallel R_L)}{r_{be2}}$$
+$$A_v = A_{v1}A_{v2} \approx -\frac{\beta_1(R_{c2}\parallel R_L)}{r_{be1}}, \qquad R_i = R_{b11}\parallel R_{b21}\parallel r_{be1}, \qquad R_o \approx R_{c2}$$
+兼具**共射的高电压增益**与**共基的极佳高频响应**（$A_{v1}\approx -1$ 彻底消除密勒电容倍增）。若将 $T_1$ 换为 MOSFET（共源）、$T_2$ 保持 BJT（共基），即构成 **CS-CB BiCMOS Cascode**，同时拥有高输入阻抗与高跨导宽带优势。
 
-## 典型解题思路与分析步骤
+<figure class="ed-figure" markdown="span">
+  ![图 5-14 共射-共基（CE-CB）组合放大电路原电路与交流通路](../../assets/analog/ch05/c05-14-ce-cb-cascode.png)
+  <figcaption>图 5-14 共射-共基（CE-CB Cascode）组合放大电路原电路（左）与交流通路（右）</figcaption>
+</figure>
 
-1. **静态分析（求 Q 点与验工作区）**：
-   - 画直流通路（电容全开路、交流源置零），先假设 BJT 工作在放大区（硅管 $V_{BEQ} = 0.7\text{ V}$），求出 $I_{BQ}$、$I_{CQ} = \beta I_{BQ}$、$V_{CEQ}$。
-   - **必验放大区条件**：检查 $I_{BQ} > 0$ 且 $V_{CEQ} > V_{BEQ}$（至少 $V_{CEQ} > V_{CES} \approx 0.3\text{ V}$）。若算得 $V_{CEQ} \le V_{CES}$，说明管子实际进入饱和区，此时 $I_{CQ} = \dfrac{V_{CC} - V_{CES}}{R_c}$（不再满足 $I_C = \beta I_B$）。
-2. **动态分析（微变等效电路法）**：
-   - 画交流通路（大电容与直流电压源均短路接地）$\rightarrow$ 计算模型参数 $r_{be} = r_{bb'} + (1+\beta)\dfrac{26\text{ mV}}{I_{EQ}}$（或 $g_m = \dfrac{I_{CQ}}{26\text{ mV}}$）$\rightarrow$ 画出完整小信号等效电路。
-   - **求 $A_v$**：写出 $v_o$ 与 $v_i$ 关于 $i_b$（或 $v_{b'e}$）的表达式并作比，特别注意 $R_L' = R_c \parallel R_L$ 以及有无旁路电容 $C_e$。
-   - **求 $R_i$**：从输入端看入，注意射极电阻折合到基极要乘以 $(1+\beta)$。
-   - **求 $R_o$**：令独立输入源置零（$v_s = 0$，保留 $R_s$），在输出端外加测试电源 $v_t$ 求 $v_t/i_t$（**切忌忽略基极侧 $R_s'$ 经发射极折合回来的项**）。
-3. **动态范围与失真分析**：
-   - 根据 $Q$ 点和 $R_L'$ 计算 $V_{om} = \min(V_{CEQ} - V_{CES},\; I_{CQ}R_L')$；由输出端削顶/削底结合组态是否反相（CE 反相、CC/CB 同相）准确反推截止或饱和失真。
+### 5.7.3 共集—共集（CC-CC，达林顿复合管）与四种复合管接法
 
-!!! warning "高频易错点"
-    1. **误把 $R_c$ 当作交流负载**：计算电压增益 $A_v$ 和交流负载线斜率时，输出端必须使用并联后的 $R_L' = R_c \parallel R_L$，而非单独的 $R_c$；但计算输出电阻 $R_o$ 时**不包含负载 $R_L$**。
-    2. **求射极跟随器 $R_o$ 时忘含信号源内阻 $R_s$**：CC 组态的输出电阻 $R_o = R_e \parallel \dfrac{r_{be} + (R_s \parallel R_b)}{1+\beta}$ 与前级内阻 $R_s$ 强相关；同理 $R_i$ 与负载 $R_L$ 强相关，不可遗漏。
-    3. **截止失真与饱和失真的削波方向记反**：CE 电路反相放大，故**输出波形顶部削平是截止失真、底部削平是饱和失真**；而在 CC（射极跟随器）或 PNP 管共射电路中削波方向需按电流方向重新判断，切勿死记口诀。
-    4. **混淆 $r_{be}$ 计算中的 $I_{EQ}$ 单位与近似条件**：公式 $r_{be} = r_{bb'} + (1+\beta)\dfrac{26\text{ mV}}{I_{EQ}}$ 中若分子取 $26$，分母 $I_{EQ}$ 必须用 **$\text{mA}$**，结果单位为 **$\Omega$**；当题目未给 $r_{bb'}$ 时一般按标准取值 $200\ \Omega$ 或 $300\ \Omega$（康华光第 7 版常用 $200\ \Omega$，应以题干为准）。
-    5. **忽略有源负载/射极电阻对 $r_{ce}$ 的影响**：若电路集电极采用恒流源负载（$R_c \to \infty$）或带较大 $R_e$ 讨论精确输出电阻时，不可再忽略 $r_{ce} \approx V_A / I_{CQ}$。
+将两只 BJT 复合连接可构成等效高 $\beta$ 复合管（总管型由**前级管 $T_1$ 的类型**决定！）：
+- **等效电流放大系数**：$\beta_{\mathrm{eq}} = \beta_1 + \beta_2 + \beta_1\beta_2 \approx \beta_1\beta_2$（可达数千至上万！）；
+- **等效输入电阻**：$r_{be\mathrm{eq}} = r_{be1} + (1+\beta_1)r_{be2}$；
+- **同型复合（NPN+NPN 或 PNP+PNP）**：导通压降翻倍 $V_{BE\mathrm{eq}} = V_{BE1}+V_{BE2}\approx 1.4\,\mathrm{V}$；
+- **异型复合（PNP+NPN 或 NPN+PNP，即 Sziklai 互补复合管）**：导通压降仅需单管压降 $V_{BE\mathrm{eq}} \approx 0.7\,\mathrm{V}$，极常用于互补对称功放输出级！
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-15 达林顿（CC-CC）放大电路及四种复合管接法全图](../../assets/analog/ch05/c05-15-darlington-4types.png)
+  <figcaption>图 5-15 共集-共集（CC-CC）达林顿放大电路（上）及同型/异型四种复合管等效接法（下）</figcaption>
+</figure>
 
 ---
 
 ## 本章核心公式速查
 
-| 类别 | 公式 | 适用条件 / 说明 |
+| 物理量 / 指标 | 核心公式 | 关键要点 |
 | :--- | :--- | :--- |
-| **电流分配** | $I_E = I_B + I_C,\quad I_C = \bar{\beta}I_B + (1+\bar{\beta})I_{CBO}$ | BJT 放大区；$\bar{\beta} = \dfrac{\bar{\alpha}}{1-\bar{\alpha}}$ |
-| **小信号参数** | $r_{be} = r_{bb'} + (1+\beta)\dfrac{V_T}{I_{EQ}},\quad g_m = \dfrac{I_{CQ}}{V_T},\quad r_{ce} \approx \dfrac{V_A}{I_{CQ}}$ | 室温 $V_T \approx 26\text{ mV}$；$g_m r_{b'e} = \beta$ |
-| **最大不失真幅度** | $V_{om} = \min\left(V_{CEQ}-V_{CES},\; I_{CQ}R_L'\right)$ | $R_L' = R_c \parallel R_L$，输出电压峰值 |
-| **CE（有 $C_e$）** | $A_v = -\dfrac{\beta R_L'}{r_{be}},\quad R_i = R_b \parallel r_{be},\quad R_o \approx R_c$ | 忽略 $r_{ce}$；$R_b = R_{b1} \parallel R_{b2}$ |
-| **CE（无 $C_e$）** | $A_v = -\dfrac{\beta R_L'}{r_{be}+(1+\beta)R_e},\quad R_i = R_b \parallel \big[r_{be}+(1+\beta)R_e\big]$ | 保留射极电阻 $R_e$ 交流负反馈 |
-| **CC（射随器）** | $A_v = \dfrac{(1+\beta)R_L'}{r_{be}+(1+\beta)R_L'},\quad R_o = R_e \parallel \dfrac{r_{be}+(R_s \parallel R_b)}{1+\beta}$ | $R_L' = R_e \parallel R_L$；$R_i = R_b \parallel \big[r_{be}+(1+\beta)R_L'\big]$ |
-| **CB（共基极）** | $A_v = +\dfrac{\beta R_L'}{r_{be}},\quad R_i = R_e \parallel \dfrac{r_{be}}{1+\beta},\quad R_o \approx R_c$ | 同相电压放大，极低输入电阻 |
-| **达林顿复合管** | $\beta \approx \beta_1\beta_2,\quad r_{be} = r_{be1} + (1+\beta_1)r_{be2}$ | CC-CC 组合；同型双硅管 $V_{BE} \approx 1.4\text{ V}$ |
+| **电流分配关系** | $I_E = I_B + I_C,\quad I_C = \beta I_B + I_{CEO},\quad I_{CEO} = (1+\beta)I_{CBO}$ | $\beta = \dfrac{\alpha}{1-\alpha}$，放大区 $i_C = \beta i_B$ |
+| **低频输入电阻 $r_{be}$** | $r_{be} = r_{bb'} + (1+\beta)\dfrac{V_T}{I_{EQ}} \approx 200\,\Omega + (1+\beta)\dfrac{26\,\mathrm{mV}}{I_{EQ}\,(\mathrm{mA})}$ | $I_{EQ}$ 越大，$r_{be}$ 越小 |
+| **分压射极偏置 $Q$ 点** | $V_{BQ}\approx\dfrac{R_{b2}}{R_{b1}+R_{b2}}V_{CC},\ I_{CQ}\approx\dfrac{V_{BQ}-V_{BEQ}}{R_e},\ V_{CEQ}\approx V_{CC}-I_{CQ}(R_c+R_e)$ | 须满足 $I_1=(5\text{--}10)I_{BQ},\ V_{BQ}\gg V_{BEQ}$ |
+| **共射（带 $R_e$）指标** | $A_v = -\dfrac{\beta R_L'}{r_{be}+(1+\beta)R_e},\ R_i = R_{b1}\parallel R_{b2}\parallel[r_{be}+(1+\beta)R_e],\ R_o\approx R_c$ | 并联 $C_e$ 时去掉 $(1+\beta)R_e$ 项 |
+| **共集（CC）指标** | $A_v = \dfrac{(1+\beta)R_L'}{r_{be}+(1+\beta)R_L'},\ R_i = R_b\parallel[r_{be}+(1+\beta)R_L'],\ R_o = R_e\parallel\dfrac{r_{be}+R_s'}{1+\beta}$ | 同相跟随，$R_i$ 最大、$R_o$ 最小 |
+| **共基（CB）指标** | $A_v = \dfrac{\beta R_L'}{r_{be}},\ R_i = R_e\parallel\dfrac{r_{be}}{1+\beta},\ R_o \approx R_c$ | 同相高增益、电流跟随、高频最优 |
+| **最大不失真摆幅** | $V_{om} = \min\big(V_{CEQ}-V_{CES},\ I_{CQ}R_L'\big)$ | $R_L' = R_c\parallel R_L$ 为交流等效负载 |
+| **达林顿复合管** | $\beta_{\mathrm{eq}} \approx \beta_1\beta_2,\quad r_{be\mathrm{eq}} = r_{be1}+(1+\beta_1)r_{be2}$ | 复合管总极性取决于第一管 $T_1$ |

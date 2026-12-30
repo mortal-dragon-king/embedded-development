@@ -54,8 +54,13 @@ $$
 ### 7.1.3 典型电流源性能对比
 
 <figure class="ed-figure" markdown="span">
-  ![图 7-1 模拟集成电路常用偏置电流源：微电流源（Widlar）、威尔逊（Wilson）与 MOSFET 镜像](../../assets/analog/a07-current-sources.svg)
-  <figcaption>图 7-1 模拟集成电路常用偏置电流源：微电流源（Widlar）、威尔逊（Wilson）与 MOSFET 镜像</figcaption>
+  ![图 7-1 MOSFET 镜像电流源与多路比例电流源（原书与 WUT 课件）](../../assets/analog/ch07/c07-01-mos-current-mirrors.png)
+  <figcaption>图 7-1 MOSFET 镜像电流源（左）与基于宽长比调控的多路比例电流源（右）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-2 BJT 镜像电流源、比例电流源、微电流源与威尔逊电流源](../../assets/analog/ch07/c07-02-bjt-current-sources.png)
+  <figcaption>图 7-2 BJT 四类经典偏置电流源：镜像、比例、微电流源（Widlar）与威尔逊（Wilson）电流源</figcaption>
 </figure>
 
 | 电流源类型 | 理想电流关系 | 动态输出电阻 $R_o$ | 核心特点与适用场景 |
@@ -70,8 +75,13 @@ $$
 ## 7.2 差分式放大电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 7-2 BJT 镜像电流源与带恒流源的长尾差分式放大电路](../../assets/analog/a07-diff-mirror.svg)
-  <figcaption>图 7-2 BJT 镜像电流源与带恒流源的长尾差分式放大电路</figcaption>
+  ![图 7-3 MOSFET 差分式放大电路差模与共模半边等效电路分析](../../assets/analog/ch07/c07-03-mos-diff-half-circuits.png)
+  <figcaption>图 7-3 MOSFET 差分式放大电路的差模与共模半边等效电路及双端/单端输出增益公式</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-4 BJT 长尾差分式放大电路双入单出共模半边电路与共模抑制比](../../assets/analog/ch07/c07-04-bjt-diff-common-mode.png)
+  <figcaption>图 7-4 BJT 差分式放大电路双入单出动态分析：共模半边等效电路与 $K_{\text{CMR}}$ 计算</figcaption>
 </figure>
 
 集成运放级间采用**直接耦合**，温度变化或电源波动引起的静态工作点偏移会逐级放大形成**零点漂移（温漂）**。差分放大电路依靠**对称结构**和**公共射极/源极负反馈**，放大差模信号、强烈抑制共模信号与温漂。
@@ -109,8 +119,13 @@ $$
 ### 7.2.4 大信号传输特性
 
 <figure class="ed-figure" markdown="span">
-  ![图 7-3 BJT 差分对大信号 tanh 传输特性与运放转换速率 SR 限制失真](../../assets/analog/a07-diff-transfer-slew.svg)
-  <figcaption>图 7-3 BJT 差分对大信号 tanh 传输特性与运放转换速率 SR 限制失真</figcaption>
+  ![图 7-5 原书图 7.2.13 MOS 差分对归一化大信号传输特性](../../assets/analog/ch07/fig7213-mos-diff-transfer.png)
+  <figcaption>图 7-5 原书图 7.2.13：MOSFET 差分式放大电路归一化大信号传输特性曲线</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-6 原书图 7.2.14 BJT 差分对大信号 tanh 传输特性](../../assets/analog/ch07/fig7214-bjt-diff-transfer.png)
+  <figcaption>图 7-6 原书图 7.2.14：BJT 差分式放大电路大信号传输特性曲线（线性区 $\lvert v_{id}\rvert \le V_T \approx 26\,\mathrm{mV}$）</figcaption>
 </figure>
 
 - **BJT 差分对**（恒流源尾电流 $I_{EE}$）：
@@ -149,8 +164,13 @@ $$
 ## 7.4 集成运算放大器内部架构简介
 
 <figure class="ed-figure" markdown="span">
-  ![图 7-4 经典两级 CMOS 集成运放内部架构（有源负载差分级 + 共源级 + 密勒补偿）](../../assets/analog/a07-active-load-cmos-opamp.svg)
-  <figcaption>图 7-4 经典两级 CMOS 集成运放内部架构（有源负载差分级 + 共源级 + 密勒补偿）</figcaption>
+  ![图 7-7 经典 BJT 型集成运算放大器 LM741 内部完整简化电路](../../assets/analog/ch07/c07-05-lm741-internal.png)
+  <figcaption>图 7-7 经典集成运算放大器 LM741 内部完整电路架构（复合输入级 + 有源负载 + 偏置源 + 互补输出级）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-8 经典两级 CMOS 集成运放内部架构](../../assets/analog/a07-active-load-cmos-opamp.svg)
+  <figcaption>图 7-8 经典两级 CMOS 集成运放内部架构（有源负载差分级 + 共源级 + 密勒补偿）</figcaption>
 </figure>
 
 通用集成运放通常由四部分组成：**输入级**（差分对，高 $R_i$、高 $K_{\text{CMR}}$、低失调）$\rightarrow$ **中间级**（共射/共源有源负载，提供主要电压增益）$\rightarrow$ **输出级**（甲乙类互补跟随器，低 $R_o$、大输出电流）+ **偏置电路**（多路电流源）。
@@ -185,8 +205,18 @@ $$
 ### 7.5.2 单电源供电应用要点
 
 <figure class="ed-figure" markdown="span">
-  ![图 7-5 NMOS 长尾差分放大电路与单电源运放虚地（VCC/2 偏置）交流放大电路](../../assets/analog/a07-fet-diff-single-supply.svg)
-  <figcaption>图 7-5 NMOS 长尾差分放大电路与单电源运放虚地（VCC/2 偏置）交流放大电路</figcaption>
+  ![图 7-9 原书表 7.5.1 典型集成电路运算放大器参数汇总（上）](../../assets/analog/ch07/t751_p1.png)
+  <figcaption>图 7-9 康华光第 7 版原书表 7.5.1：典型集成运算放大器关键非理想参数对照（上）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-10 原书表 7.5.1 典型集成电路运算放大器参数汇总（下）](../../assets/analog/ch07/t751_p2.png)
+  <figcaption>图 7-10 康华光第 7 版原书表 7.5.1：典型集成运算放大器关键非理想参数对照（下）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-11 单电源运放虚地（VCC/2 偏置）交流放大电路与 NMOS 差分对](../../assets/analog/a07-fet-diff-single-supply.svg)
+  <figcaption>图 7-11 NMOS 长尾差分放大电路与单电源运放虚地（$V_{CC}/2$ 偏置）交流放大电路</figcaption>
 </figure>
 
 实际嵌入式系统常仅有单电源（如 $+3.3\text{ V}$ 或 $+5\text{ V}$）与地：
