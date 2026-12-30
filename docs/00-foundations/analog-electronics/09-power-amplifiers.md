@@ -22,6 +22,11 @@ $$
 
 ### 2. 功放的分类与对比（按静态工作点与导通角）
 
+<figure class="ed-figure" markdown="span">
+  ![图 9-1 甲类、乙类、甲乙类、丙类四种功放工作状态的导通角与特性曲线工作点波形](../../assets/analog/ch09/c09-03-four-classes-conduction.png)
+  <figcaption>图 9-1 甲类（$360^\circ$）、乙类（$180^\circ$）、甲乙类（$>180^\circ$）、丙类（$<180^\circ$）工作点与集电极电流波形对比（武理 PPT）</figcaption>
+</figure>
+
 | 类型 | 导通角 $\theta$（单管） | 静态电流 $I_{CQ}$ | 理论最高效率 $\eta_{\max}$ | 失真特点与典型应用 |
 | :--- | :--- | :--- | :--- | :--- |
 | **甲类（A 类）** | $360^\circ$（全周期导通） | 大（与最大负载电流同量级） | 阻容/直接耦合 $25\%$；变压器耦合 $50\%$ | 线性度最好、无交越失真，但空载管耗最大；用于小功率 Hi-Fi 或前置级 |
@@ -62,11 +67,11 @@ OCL（Output Capacitor-Less，无输出电容）电路由一对特性对称的 N
 - **静态（$v_i = 0$）**：两管基射电压均为 $0$，$T_1$、$T_2$ 均截止，$I_{CQ1} = I_{CQ2} = 0$，静态输出电位 $V_{OQ} = 0$，静态功耗为零。
 - **动态（正弦输入 $v_i$）**：正半周 $T_1$ 导通、$T_2$ 截止，电流由 $+V_{CC}$ 经 $T_1$ 流入 $R_L$；负半周 $T_2$ 导通、$T_1$ 截止，电流由地经 $R_L$ 和 $T_2$ 流入 $-V_{CC}$。两管各导通半周，在负载上合成为完整正弦波 $v_o = V_{om}\sin\omega t$。
 
-### 2. 定量分析计算（核心推导）
+### 2. 定量分析计算（核心推导与功率曲线）
 
 <figure class="ed-figure" markdown="span">
-  ![图 9-1 纯乙类交越失真对比及乙类 OCL 功率、单管管耗与效率特性曲线](../../assets/analog/a09-crossover-eff.svg)
-  <figcaption>图 9-1 纯乙类交越失真对比及乙类 OCL 功率、单管管耗与效率特性曲线</figcaption>
+  ![图 9-2 乙类 OCL 双向电流路径与波形（左）及归一化电源功率 PV、输出功率 Po、单管管耗 PT1 曲线（右）](../../assets/analog/ch09/c09-04-ocl-wave-power-curves.png)
+  <figcaption>图 9-2 乙类 OCL 双向跟随工作原理（左）及 $P_V, P_o, P_{T1}$ 随 $V_{om}/V_{CC}$ 变化曲线（最大管耗在 $V_{om}\approx 0.64V_{CC}$ 处达 $0.2P_{om}$，武理 PPT）</figcaption>
 </figure>
 
 设忽略死区电压，输出正弦电压幅值为 $V_{om}$，负载电流幅值 $I_{om} = \frac{V_{om}}{R_L}$：
@@ -141,6 +146,11 @@ $$
 
 ### 4. 交越失真与 MOSFET 互补对称 OCL
 
+<figure class="ed-figure" markdown="span">
+  ![图 9-3 纯乙类互补对称电路的死区电压与输出交越失真波形](../../assets/analog/ch09/c09-05-crossover-distortion.png)
+  <figcaption>图 9-3 纯乙类互补对称功放在输入信号过零死区产生的交越失真波形及成因（武理 PPT）</figcaption>
+</figure>
+
 - **交越失真（Crossover Distortion）**：实际 BJT 发射结存在开启（死区）电压 $V_{BE(\text{on})} \approx 0.5\sim 0.7\text{ V}$。当输入信号过零附近满足 $\lvert v_i \rvert < V_{BE(\text{on})}$ 时，$T_1$ 和 $T_2$ 均处于截止状态，输出波形在过零处出现“平坦死区”。信号幅值越小，交越失真占比越严重。
 - **MOSFET OCL**：将 NPN/PNP 替换为增强型 NMOS/PMOS 构成互补源极跟随器。优点是栅极驱动几乎无直流电流、无二次击穿、导通电阻具正温度系数（易于并联均流且不易热奔）；缺点是开启电压 $\lvert V_{TN} \rvert, \lvert V_{TP} \rvert$（常达 $2\sim 4\text{ V}$）远大于 BJT，纯乙类时交越失真更严重且最大输出摆幅损失 $\lvert V_{GS(\text{on})} \rvert$，实际均需偏置为甲乙类。
 
@@ -194,18 +204,17 @@ OTL（Output Transformer-Less，无输出变压器）仅用单电源 $+V_{CC}$ �
   - 耦合电容 $C_o$ 决定了下限截止频率 $f_L = \frac{1}{2\pi R_L C_o}$，驱动 $4\sim 8\,\Omega$ 扬声器时通常需 $470\sim 2200\,\mu\text{F}$。
   - 为防止正半周激励级供电不足导致正峰提前削波，常在偏置上拉电阻处加**自举电路（Bootstrap）**，利用输出电压正跳变抬高驱动级供电电位。
 
-### 3. OCL、OTL 与 BTL 拓扑对比
+### 3. OCL、OTL 与 BTL 拓扑性能与公式全对比（武理 PPT S28 完整对照表）
 
-<figure class="ed-figure" markdown="span">
-  ![图 9-4 甲类射极输出功放、VBE 倍增偏置电路与桥式推挽 BTL 功率放大电路](../../assets/analog/a09-classa-vbe-btl.svg)
-  <figcaption>图 9-4 甲类射极输出功放、VBE 倍增偏置电路与桥式推挽 BTL 功率放大电路</figcaption>
-</figure>
-
-| 拓扑类型 | 供电方式 | 输出隔直电容 | 最大输出电压幅值（理想） | 最大输出功率 $P_{om}$（理想） | 功放管耐压要求 $BV_{CEO}$ |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **OCL** | 双电源 $\pm V_{CC}$ | 无（低频特性好） | $V_{CC}$ | $\frac{V_{CC}^2}{2R_L}$ | $> 2V_{CC}$ |
-| **OTL** | 单电源 $+V_{CC}$ | 需要大电容 $C_o$ | $\frac{1}{2}V_{CC}$ | $\frac{V_{CC}^2}{8R_L}$ | $> V_{CC}$ |
-| **BTL（桥式）** | 单电源 $+V_{CC}$ | 无（负载接两路反相输出间） | $V_{CC}$（差模峰值） | $\frac{V_{CC}^2}{2R_L}$（为 OTL 的 4 倍） | $> V_{CC}$ |
+| 性能参数 | 双电源 OCL（$0 \le V_{om} \le V_{CC}$） | 单电源 OTL（$0 \le V_{om} \le V_{CC}/2$） | 单电源桥式 BTL（$0 \le V_{om} \le V_{CC}$） |
+| :--- | :---: | :---: | :---: |
+| **输出隔直电容** | 无（低频特性好） | 需大电容 $C_o$（低频特性差） | 无（双端浮地输出） |
+| **实际平均输出功率 $P_o$** | $\dfrac{V_{om}^2}{2R_L}$ | $\dfrac{V_{om}^2}{2R_L}$ | $\dfrac{V_{om}^2}{2R_L}$ |
+| **最大输出功率 $P_{om}$（理想）** | $\dfrac{V_{CC}^2}{2R_L}$ | $\dfrac{V_{CC}^2}{8R_L}$ | $\dfrac{V_{CC}^2}{2R_L}$（OTL 的 4 倍） |
+| **电源供给功率 $P_V$** | $\dfrac{2}{\pi}\cdot\dfrac{V_{CC}V_{om}}{R_L}$ | $\dfrac{1}{\pi}\cdot\dfrac{V_{CC}V_{om}}{R_L}$ | $\dfrac{2}{\pi}\cdot\dfrac{V_{CC}V_{om}}{R_L}$ |
+| **转换效率 $\eta$** | $\dfrac{\pi}{4}\cdot\dfrac{V_{om}}{V_{CC}}\;(\le 78.5\%)$ | $\dfrac{\pi}{2}\cdot\dfrac{V_{om}}{V_{CC}}\;(\le 78.5\%)$ | $\dfrac{\pi}{4}\cdot\dfrac{V_{om}}{V_{CC}}\;(\le 78.5\%)$ |
+| **单管管耗 $P_{T1}=P_{T2}$** | $\dfrac{V_{CC}V_{om}}{\pi R_L} - \dfrac{V_{om}^2}{4R_L}$ | $\dfrac{V_{CC}V_{om}}{2\pi R_L} - \dfrac{V_{om}^2}{4R_L}$ | 每管 $\dfrac{V_{CC}V_{om}}{2\pi R_L} - \dfrac{V_{om}^2}{8R_L}$ |
+| **功放管耐压要求 $BV_{CEO}$** | $> 2V_{CC}$ | $> V_{CC}$ | $> V_{CC}$ |
 
 ### 4. MOS 甲乙类互补对称电路
 
@@ -247,11 +256,30 @@ T_J = T_A + P_T R_{\theta JA} = T_A + P_T (R_{\theta JC} + R_{\theta CS} + R_{\t
 $$
 
   其中 $T_A$ 为环境温度，$R_{\theta JC}$、$R_{\theta CS}$、$R_{\theta SA}$ 分别为结-壳、壳-散热片（含导热硅脂/绝缘垫）及散热片-空气热阻。
-- **安全工作区（SOA）与二次击穿**：功率管输出特性曲线上由四条边界围成安全工作区——最大集电极电流 $I_{CM}$、最大耐压 $BV_{CEO}$、最大功耗双曲线 $v_{CE} i_C = P_{CM}$ 及（仅 BJT 存在的）**二次击穿线**。二次击穿源于芯片内部电流集中形成局部热点并正反馈雪崩烧毁，功率 MOSFET 因无此机制而具备更宽的方形 SOA。
+- **安全工作区（SOA）、二次击穿与工程可靠性保护（武理 PPT 9.6）**：
+  - 功率管输出特性曲线上由 $I_{CM}$、$BV_{CEO}$、$P_{CM}$ 与（仅 BJT 存在的）**二次击穿线**围成安全工作区。二次击穿源于结面电流分布不均形成局部“热斑”引发热击穿，即便总功耗未超 $P_{CM}$ 也会突然失效。
+  - **提高功率 BJT 可靠性的三大降额铁律**：最坏条件下，① 工作电压（含冲击）不超过极限值的 **$80\%$**；② 工作电流不超过极限值的 **$80\%$**；③ 工作功耗不超过该环境温度下最大允许功耗的 **$50\%$**。
+  - **感性负载过压保护**：驱动扬声器、继电器或电机等感性负载时，在负载两端并联续流二极管（或 RC 吸收网络），或在功率管 $c, e$ 间并联适当 $V_Z$ 的稳压管吸收关断瞬态尖峰电压。
+
+**表 9.6.1 典型功率半导体器件参数样例（康华光第7版 p.375）**：
+
+| 型号 | 器件类型 | 主要极限参数 |
+| :--- | :--- | :--- |
+| **2N3055** | 功率 BJT | $V_{CE(\max)} = 60\,\text{V}$，$I_{C(\max)} = 15\,\text{A}$，$P_{C(\max)} = 115\,\text{W}$ |
+| **2N6678** | 功率 BJT | $V_{CE(\max)} = 400\,\text{V}$，$I_{C(\max)} = 20\,\text{A}$，$P_{C(\max)} = 175\,\text{W}$ |
+| **IRFP264** | 功率 MOSFET | $V_{DS(\max)} = 200\,\text{V}$，$I_{D(\max)} = 46\,\text{A}$，$P_{D(\max)} = 280\,\text{W}$ |
+| **BUZ380** | 功率 MOSFET | $V_{DS(\max)} = 1000\,\text{V}$，$I_{D(\max)} = 8\,\text{A}$，$P_{D(\max)} = 150\,\text{W}$ |
+| **GT40M101** | 功率 IGBT | $V_{CES} = 900\,\text{V}$，$I_{C(\max)} = 40\,\text{A}$，$P_{D(\max)} = 90\,\text{W}$ |
+| **IRG4PH30KPBF** | 功率 IGBT | $V_{CES} = 1200\,\text{V}$，$I_{C(\max)} = 40\,\text{A}$，$P_{D(\max)} = 100\,\text{W}$ |
 
 ---
 
 ## 9.7 集成功率放大器举例
+
+<figure class="ed-figure" markdown="span">
+  ![图 9-6 BJT 集成音频功率放大器 LM386 典型应用电路（1/8 脚 10uF 增益 200 倍与输出低通滤波）](../../assets/analog/ch09/c09-06-lm386-audio-amp.png)
+  <figcaption>图 9-6 经典集成音频功放 LM386 典型应用电路（$10\,\text{k}\Omega$ 音量调节、1/8 脚 $10\,\mu\text{F}$ 设 200 倍增益、输出低通消振与 $250\,\mu\text{F}$ 隔直驱动 $8\,\Omega$ 扬声器，武理 PPT）</figcaption>
+</figure>
 
 现代电子系统中，中小功率功放大多采用单片集成电路，内置过流保护、过热关断与短路保护：
 
