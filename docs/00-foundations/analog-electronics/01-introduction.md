@@ -14,13 +14,23 @@
 
 - **戴维南等效（电压信号源）**：理想电压源 $v_s$ 与内阻 $R_s$ 串联。当信号源内阻很小（$R_s \ll R_i$）时，端口输出电压近似恒定，宜用电压源表示。
 - **诺顿等效（电流信号源）**：理想电流源 $i_s$ 与内阻 $R_s$ 并联。当信号源内阻很大（$R_s \gg R_i$）时，端口输出电流近似恒定（如光电二极管、压电传感器），宜用电流源表示。
-- **等效互换条件**：
+- **等效互换条件与最大功率传输条件推导**：
+    由端口外特性（开路电压与短路电流相等）：
+    - 戴维南端口开路电压 $v_{\text{oc}} = v_s$，短路电流 $i_{\text{sc}} = \dfrac{v_s}{R_s}$；
+    - 诺顿端口开路电压 $v_{\text{oc}} = i_s R_s$，短路电流 $i_{\text{sc}} = i_s$；
+    - 令两者端口外特性恒等，立得互换关系：
 
-$$
-v_s = i_s R_s, \qquad i_s = \frac{v_s}{R_s}
-$$
+        $$
+        v_s = i_s R_s, \qquad i_s = \frac{v_s}{R_s}
+        $$
 
-- **工程选型判据**：传感器接口设计需匹配输入电阻 $R_i$。若目标是**高保真采集电压**（如电压型传感器），应使 $R_i \gg R_s$ 以逼近 $v_i \approx v_s$；若目标是**高效率采集电流**（如光电二极管），应使 $R_i \ll R_s$ 以逼近 $i_i \approx i_s$；若目标是**最大功率传输**（如射频前端），则需共轭/阻抗匹配 $R_i = R_s$。
+    - 若外接负载电阻 $R_i$，其吸收功率 $P_i = \left(\dfrac{v_s}{R_s + R_i}\right)^2 R_i$。对 $R_i$ 求导并令 $\dfrac{\mathrm{d}P_i}{\mathrm{d}R_i} = 0$：
+
+        $$
+        \frac{\mathrm{d}P_i}{\mathrm{d}R_i} = v_s^2 \frac{(R_s + R_i)^2 - 2R_i(R_s + R_i)}{(R_s + R_i)^4} = v_s^2 \frac{R_s - R_i}{(R_s + R_i)^3} = 0 \implies R_i = R_s
+        $$
+
+- **工程选型判据**：传感器接口设计需匹配输入电阻 $R_i$。若目标是**高保真采集电压**（如电压型传感器），应使 $R_i \gg R_s$ 以逼近 $v_i = \frac{R_i}{R_s+R_i}v_s \approx v_s$；若目标是**高效率采集电流**（如光电二极管），应使 $R_i \ll R_s$ 以逼近 $i_i = \frac{R_s}{R_s+R_i}i_s \approx i_s$；若目标是**最大功率传输**（如射频前端），则需阻抗匹配 $R_i = R_s$。
 
 **康华光第7版前置《本书常用符号表》——各电压和电流的符号规定（以 BJT 为例，全书统一）**：
 
@@ -59,9 +69,9 @@ $$
 
 - **周期信号（离散频谱）**：满足狄利克雷条件的周期信号可展开为傅里叶级数，包含直流分量、基波（$f_0 = 1/T$）及各次谐波（$nf_0$）。例如幅值为 $V$、周期为 $T$ 的奇对称方波：
 
-$$
-v(t) = \frac{4V}{\pi} \left( \sin \omega_0 t + \frac{1}{3}\sin 3\omega_0 t + \frac{1}{5}\sin 5\omega_0 t + \cdots \right), \qquad \omega_0 = \frac{2\pi}{T}
-$$
+    $$
+    v(t) = \frac{4V}{\pi} \left( \sin \omega_0 t + \frac{1}{3}\sin 3\omega_0 t + \frac{1}{5}\sin 5\omega_0 t + \cdots \right), \qquad \omega_0 = \frac{2\pi}{T}
+    $$
 
 - **非周期信号（连续频谱）**：通过傅里叶变换获得连续频谱密度函数，频率分量连续分布。例如单个矩形脉冲信号在时域持续时间越短（窄脉冲），其频域主瓣越宽，对放大电路上限截止频率要求越高。
 - **信号带宽与典型信号频率范围（表 1.5.1，康华光第7版 p.13）**：包含信号绝大部分能量（或信息）的频率范围称为信号带宽。为避免波形严重失真，放大电路的通频带必须覆盖信号的有效频谱宽度：
@@ -107,17 +117,23 @@ $$
   <figcaption>图 1-3 四种线性放大电路受控源二端口模型（电压 / 电流 / 互阻 / 互导放大，康华光第7版 & 武理 PPT）</figcaption>
 </figure>
 
-同一放大电路的四种模型本质等价，可通过输入端欧姆定律（$v_i = i_i R_i$）与输出端戴维南-诺顿互换推导：
+同一放大电路的四种模型本质等价，严格按端口等效条件推导如下（康华光第 7 版 1.4 节）：
 
-$$
-A_{vo} = A_{gs} R_o, \qquad A_{ro} = A_{vo} R_i = A_{is} R_o, \qquad A_{is} = A_{gs} R_i
-$$
+1. **输入端口欧姆定律**：$v_i = i_i R_i$；
+2. **输出端口戴维南 $\leftrightarrow$ 诺顿互换**（电压源 $A_{vo} v_i$ 串联 $R_o$ 等效为电流源 $\dfrac{A_{vo} v_i}{R_o}$ 并联 $R_o$）：
+    - 与互导模型受控电流源 $A_{gs} v_i$ 对比，立得：$A_{gs} = \dfrac{A_{vo}}{R_o} \implies A_{vo} = A_{gs} R_o$；
+    - 将 $v_i = i_i R_i$ 代入受控电压源 $A_{vo} v_i = (A_{vo} R_i) i_i$，与互阻模型 $A_{ro} i_i$ 对比，得：$A_{ro} = A_{vo} R_i$；
+    - 同理将 $v_i = i_i R_i$ 代入 $A_{gs} v_i = (A_{gs} R_i) i_i$，与电流模型 $A_{is} i_i$ 对比，得：$A_{is} = A_{gs} R_i$，从而 $A_{is} R_o = A_{gs} R_o R_i = A_{vo} R_i = A_{ro}$。汇总得四模型互换关系：
+
+        $$
+        A_{vo} = A_{gs} R_o, \qquad A_{ro} = A_{vo} R_i = A_{is} R_o, \qquad A_{is} = A_{gs} R_i
+        $$
 
 1. **电压放大模型（VCVS）接入实际信号源 $(v_s, R_s)$ 与负载 $R_L$**：输入端与输出端各自产生一次分压：
 
-$$
-v_i = \frac{R_i}{R_s + R_i} v_s, \qquad v_o = \frac{R_L}{R_o + R_L} A_{vo} v_i
-$$
+    $$
+    v_i = \frac{R_i}{R_s + R_i} v_s, \qquad v_o = \frac{R_L}{R_o + R_L} A_{vo} v_i
+    $$
 
 因此，实际系统的**源电压增益** $A_{vs}$ 为：
 
@@ -127,9 +143,9 @@ $$
 
 2. **电流放大模型（CCCS）接入实际电流源 $(i_s, R_s)$ 与负载 $R_L$**：输入端与输出端各自产生一次分流：
 
-$$
-i_i = \frac{R_s}{R_s + R_i} i_s, \qquad i_o = \frac{R_o}{R_o + R_L} A_{is} i_i \implies A_{is,\text{总}} = \frac{i_o}{i_s} = \frac{R_s}{R_s + R_i} \cdot A_{is} \cdot \frac{R_o}{R_o + R_L}
-$$
+    $$
+    i_i = \frac{R_s}{R_s + R_i} i_s, \qquad i_o = \frac{R_o}{R_o + R_L} A_{is} i_i \implies A_{is,\text{总}} = \frac{i_o}{i_s} = \frac{R_s}{R_s + R_i} \cdot A_{is} \cdot \frac{R_o}{R_o + R_L}
+    $$
 
 3. **互阻（CCVS）与互导（VCCS）模型**：分别完成“电流 $\to$ 电压”和“电压 $\to$ 电流”的跨域变换。互阻放大要求输入端近似短路（$R_i \to 0$）以全部吸收源电流、输出端近似理想电压源（$R_o \to 0$）；互导放大要求输入端近似开路（$R_i \to \infty$）以无损采样电压、输出端近似理想电流源（$R_o \to \infty$）以恒流驱动负载。
 
@@ -164,11 +180,15 @@ $$
 - **输入电阻 $R_i$**：从放大电路输入端看进去的等效交流电阻，$R_i = \dfrac{v_t}{i_t}$（或串联已知电阻 $R_1$ 分压测得 $R_i = \dfrac{R_1 v_i}{v_t - v_i}$）。对于电压放大电路，$R_i$ 越大，从信号源索取的电流越小，输入衰减越小（$v_i \approx v_s$）。
 - **输出电阻 $R_o$**：从放大电路输出端向内看（断开负载 $R_L \to \infty$，且置独立信号源 $v_s = 0$ 但**保留内阻 $R_{si}$**）的戴维南等效交流内阻，$R_o = \left.\dfrac{v_t}{i_t}\right\rvert_{v_s=0,\, R_L=\infty}$。对于电压放大电路，$R_o$ 越小，带载能力越强（负载变化时 $v_o$ 越稳定）。
 
-实验或工程测量 $R_o$ 的常用方法（空载/带载电压法）：测得开路输出有效值 $V_{o,\text{空}}$ 与接入已知负载 $R_L$ 后的输出有效值 $V_o$，由分压关系可得：
+实验或工程测量 $R_o$ 的常用方法（空载/带载电压法推导）：
 
-$$
-R_o = \left( \frac{V_{o,\text{空}}}{V_o} - 1 \right) R_L
-$$
+- 保持输入信号 $v_s$ 不变，空载（$R_L \to \infty$）时测得开路输出电压有效值 $V_{o,\text{空}} = A_{vo} V_i$；
+- 接入已知负载 $R_L$ 后，输出端由 $R_o$ 与 $R_L$ 串联分压，测得负载电压 $V_o = \dfrac{R_L}{R_o + R_L} V_{o,\text{空}}$；
+- 两边取倒数整理：$\dfrac{V_{o,\text{空}}}{V_o} = \dfrac{R_o + R_L}{R_L} = 1 + \dfrac{R_o}{R_L}$，移项即得：
+
+    $$
+    R_o = \left( \frac{V_{o,\text{空}}}{V_o} - 1 \right) R_L
+    $$
 
 ### 1.5.3 频率响应与通频带（Bandwidth）
 
@@ -180,12 +200,25 @@ $$
 由于耦合电容、旁路电容及半导体器件内部极间电容的存在，放大电路对不同频率信号的增益和相移并不恒定，描述 $\dot{A}_v(f) = \lvert\dot{A}_v(f)\rvert e^{j\varphi(f)}$ 随频率变化的特性称为**频率响应**（分为幅频响应与相频响应）：
 
 - **中频增益 $A_{vm}$**：通带内增益基本平坦的数值。
-- **下限/上限截止频率 $f_L, f_H$**：幅频响应下降至中频增益的 $\dfrac{1}{\sqrt{2}} \approx 0.707$（即下降 $3\,\text{dB}$，输出功率降至一半）所对应的低频和高频点，亦称**半功率点**。
+- **半功率点（$-3\,\text{dB}$ 截止频率 $f_L, f_H$）严格推导**：设同一负载电阻 $R_L$ 下，中频输出功率 $P_{om} = \dfrac{V_{om}^2}{R_L}$。当频率移至截止频率使输出功率降至中频的一半时：
+
+    $$
+    P_o = \frac{1}{2} P_{om} \implies \frac{V_o^2 / R_L}{V_{om}^2 / R_L} = \frac{1}{2} \implies \frac{\lvert \dot{A}_v \rvert}{A_{vm}} = \frac{V_o}{V_{om}} = \frac{1}{\sqrt{2}} \approx 0.707
+    $$
+
+    转换为分贝变化量：
+
+    $$
+    \Delta A_v(\text{dB}) = 20\lg\left(\frac{1}{\sqrt{2}}\right) = -10\lg 2 \approx -3.01\,\text{dB} \approx -3\,\text{dB}
+    $$
+
+    故 $\lvert \dot{A}_v \rvert = 0.707 A_{vm}$ 的高低两频点 $f_H, f_L$ 既称为 **$-3\,\text{dB}$ 频率点**，又称为**半功率点**。
+
 - **通频带（带宽）**：
 
-$$
-BW = f_H - f_L \approx f_H \qquad (\text{当 } f_H \gg f_L)
-$$
+    $$
+    BW = f_H - f_L \approx f_H \qquad (\text{当 } f_H \gg f_L)
+    $$
 
 ### 1.5.4 线性失真、非线性失真与转换效率
 
@@ -199,23 +232,23 @@ $$
 ## 典型解题思路与分析步骤
 
 1. **多级放大电路级联模型化简（考题高频）**：
-   - 将每一级用 $(R_{ik}, A_{vok}, R_{ok})$ 电压放大模型（或对应受控源模型）展开。
-   - **关键抓手**：第 $k+1$ 级的输入电阻 $R_{i,k+1}$ 就是第 $k$ 级的等效负载电阻！
-   - 逐级列出分压比并连乘，直接写出总电压增益 $A_v$ 与总源电压增益 $A_{vs}$：
+    - 将每一级用 $(R_{ik}, A_{vok}, R_{ok})$ 电压放大模型（或对应受控源模型）展开。
+    - **关键抓手**：第 $k+1$ 级的输入电阻 $R_{i,k+1}$ 就是第 $k$ 级的等效负载电阻！
+    - 逐级列出分压比并连乘，直接写出总电压增益 $A_v$ 与总源电压增益 $A_{vs}$：
 
-$$
-A_{vs} = \frac{R_{i1}}{R_s + R_{i1}} \cdot A_{vo1} \cdot \frac{R_{i2}}{R_{o1} + R_{i2}} \cdot A_{vo2} \cdot \frac{R_L}{R_{o2} + R_L}
-$$
+        $$
+        A_{vs} = \frac{R_{i1}}{R_s + R_{i1}} \cdot A_{vo1} \cdot \frac{R_{i2}}{R_{o1} + R_{i2}} \cdot A_{vo2} \cdot \frac{R_L}{R_{o2} + R_L}
+        $$
 
 2. **由实验数据反推端口参数 $(R_i, R_o, A_{vo})$**：
-   - 改变信号源串联已知电阻 $R_s$ 测得 $V_i$ 变化 $\Rightarrow$ 由 $V_i = \frac{R_i}{R_s + R_i} V_s$ 解出 $R_i$。
-   - 改变负载 $R_L$（或空载/带载对比）测得 $V_o$ 变化 $\Rightarrow$ 由 $R_o = \left(\frac{V_{o,\text{空}}}{V_o}-1\right)R_L$ 解出 $R_o$。
-   - 已知 $V_i$ 与 $V_{o,\text{空}}$ $\Rightarrow$ $A_{vo} = V_{o,\text{空}} / V_i$。
+    - 改变信号源串联已知电阻 $R_s$ 测得 $V_i$ 变化 $\Rightarrow$ 由 $V_i = \frac{R_i}{R_s + R_i} V_s$ 解出 $R_i$。
+    - 改变负载 $R_L$（或空载/带载对比）测得 $V_o$ 变化 $\Rightarrow$ 由 $R_o = \left(\frac{V_{o,\text{空}}}{V_o}-1\right)R_L$ 解出 $R_o$。
+    - 已知 $V_i$ 与 $V_{o,\text{空}}$ $\Rightarrow$ $A_{vo} = V_{o,\text{空}} / V_i$。
 3. **求解含受控源网络的 $R_o$**：
-   - 断开负载 $R_L$；将独立输入源置零（电压源 $v_s$ 短路、电流源 $i_s$ 开路），**保留 $R_s$ 与所有受控源**；在输出端外加测试电压源 $v_t$，求流入电流 $i_t$，则 $R_o = v_t / i_t$。
+    - 断开负载 $R_L$；将独立输入源置零（电压源 $v_s$ 短路、电流源 $i_s$ 开路），**保留 $R_s$ 与所有受控源**；在输出端外加测试电压源 $v_t$，求流入电流 $i_t$，则 $R_o = v_t / i_t$。
 4. **典型例题速练（端口参数反推）**：
-   - 已知某电压放大电路接信号源 $v_s = 10\,\text{mV}$、$R_s = 1\,\text{k}\Omega$，测得输入电压 $v_i = 9\,\text{mV}$，空载输出 $v_{o,\text{空}} = 900\,\text{mV}$，接入 $R_L = 2\,\text{k}\Omega$ 后输出降至 $v_o = 600\,\text{mV}$。
-   - **速解**：① 由 $\frac{R_i}{1\,\text{k}\Omega + R_i} = \frac{9}{10} \Rightarrow R_i = 9\,\text{k}\Omega$；② $A_{vo} = \frac{900}{9} = 100$（$40\,\text{dB}$）；③ $R_o = \left(\frac{900}{600} - 1\right)\times 2\,\text{k}\Omega = 1\,\text{k}\Omega$；④ 带载源电压增益 $A_{vs} = \frac{600}{10} = 60$（$35.6\,\text{dB}$）。
+    - 已知某电压放大电路接信号源 $v_s = 10\,\text{mV}$、$R_s = 1\,\text{k}\Omega$，测得输入电压 $v_i = 9\,\text{mV}$，空载输出 $v_{o,\text{空}} = 900\,\text{mV}$，接入 $R_L = 2\,\text{k}\Omega$ 后输出降至 $v_o = 600\,\text{mV}$。
+    - **速解**：① 由 $\frac{R_i}{1\,\text{k}\Omega + R_i} = \frac{9}{10} \Rightarrow R_i = 9\,\text{k}\Omega$；② $A_{vo} = \frac{900}{9} = 100$（$40\,\text{dB}$）；③ $R_o = \left(\frac{900}{600} - 1\right)\times 2\,\text{k}\Omega = 1\,\text{k}\Omega$；④ 带载源电压增益 $A_{vs} = \frac{600}{10} = 60$（$35.6\,\text{dB}$）。
 
 !!! warning "高频易错点"
     - **混淆 $A_v$、$A_{vo}$ 与 $A_{vs}$**：$A_{vo}$ 是空载电压增益，$A_v = v_o/v_i$ 是带载端口增益，$A_{vs} = v_o/v_s$ 计入了信号源内阻 $R_s$ 的分压。读题务必看清分母是 $v_i$ 还是 $v_s$、是否接 $R_L$。

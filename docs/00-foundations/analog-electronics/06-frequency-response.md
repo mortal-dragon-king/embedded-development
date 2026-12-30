@@ -13,12 +13,13 @@
 </figure>
 
 放大电路的频率响应由复电压增益（传递函数）$\dot{A}_v(jf) = \lvert \dot{A}_v(jf) \rvert \angle \varphi(f)$ 描述：
+
 - **幅频响应**：常以对数增益 $20\lg\lvert \dot{A}_v \rvert$（单位 $\text{dB}$）对 $\lg f$ 绘图；当幅值下降至中频增益的 $\dfrac{1}{\sqrt{2}} \approx 0.707$（即下降 $3\text{ dB}$，功率减半）时对应的频率称为**下限截止频率 $f_L$** 和**上限截止频率 $f_H$**，**通频带** $BW = f_H - f_L \approx f_H$（$f_H \gg f_L$）。
 - **三频段划分与失真本质**：
-  - **低频区（$f < f_L$）**：外接耦合电容、旁路电容（大电容，$\mu\text{F}$ 级）容抗增大引起增益下降、相位超前；直接耦合电路无隔直电容故 $f_L = 0$；
-  - **中频区（$f_L < f < f_H$）**：耦合/旁路电容视为短路，极间电容视为开路，增益与相移恒定；
-  - **高频区（$f > f_H$）**：器件内部极间结电容与分布电容（小电容，$\text{pF}$ 级）容抗减小引起增益下降、相位滞后；
-  - **频率失真（线性失真）vs 非线性失真**：频率失真发生在放大区，**只改变各已有频率分量的幅度和相位、不产生新频率分量**；非线性失真由器件进入截止/饱和或传输特性非线性引起，**会产生原信号不存在的新谐波分量**。
+    - **低频区（$f < f_L$）**：外接耦合电容、旁路电容（大电容，$\mu\text{F}$ 级）容抗增大引起增益下降、相位超前；直接耦合电路无隔直电容故 $f_L = 0$；
+    - **中频区（$f_L < f < f_H$）**：耦合/旁路电容视为短路，极间电容视为开路，增益与相移恒定；
+    - **高频区（$f > f_H$）**：器件内部极间结电容与分布电容（小电容，$\text{pF}$ 级）容抗减小引起增益下降、相位滞后；
+    - **频率失真（线性失真）vs 非线性失真**：频率失真发生在放大区，**只改变各已有频率分量的幅度和相位、不产生新频率分量**；非线性失真由器件进入截止/饱和或传输特性非线性引起，**会产生原信号不存在的新谐波分量**。
 
 ### 6.1.1 高通与低通单时间常数 RC 电路对比与折线波特图
 
@@ -37,7 +38,29 @@
 | **波特图相频折线近似** | $0.1f_L \to 10f_L$ 以 $-45^\circ/\text{dec}$ 从 $+90^\circ$ 降至 $0^\circ$ | $0.1f_H \to 10f_H$ 以 $-45^\circ/\text{dec}$ 从 $0^\circ$ 降至 $-90^\circ$ |
 | **截止频率处精确值** | 增益 $-3\text{ dB}$，相位 $+45^\circ$ | 增益 $-3\text{ dB}$，相位 $-45^\circ$ |
 
-> **波特图折线误差**：幅频折线在转折频率 $f_L$ 或 $f_H$ 处误差最大（约 $3\text{ dB}$），在 $0.5f_c$ 与 $2f_c$ 处仅约 $1\text{ dB}$；相频折线在 $0.1f_c$ 与 $10f_c$ 处误差最大，约 $5.7^\circ$。对于反相放大器（中频相移 $-180^\circ$），总相频曲线整体下移 $180^\circ$。
+> **单时间常数 RC 电路传递函数与波特图渐近线严格推导（康华光第 7 版 §6.1.2）**：
+> - **RC 低通电路**（$R$ 串联、$C$ 并联输出）：在正弦稳态相量域，由分压公式令 $\tau_H = RC$、$f_H = \dfrac{1}{2\pi RC}$：
+>
+> $$
+> \dot{A}_v(jf) = \frac{\dot{V}_o}{\dot{V}_i} = \frac{\dfrac{1}{j\omega C}}{R + \dfrac{1}{j\omega C}} = \frac{1}{1 + j\omega RC} = \frac{1}{1 + j\dfrac{f}{f_H}}
+> $$
+>
+>   由此拆出对数幅频增益与相频响应：
+>
+> $$
+> 20\lg\lvert \dot{A}_v(jf) \rvert = -20\lg\sqrt{1 + \left(\frac{f}{f_H}\right)^2} = -10\lg\left[1 + \left(\frac{f}{f_H}\right)^2\right], \qquad \varphi(f) = -\arctan\left(\frac{f}{f_H}\right)
+> $$
+>
+>   - 当 $f \ll f_H$ 时，$1+(f/f_H)^2 \approx 1 \implies 20\lg\lvert\dot{A}_v\rvert \approx 0\,\text{dB}$；
+>   - 当 $f \gg f_H$ 时，$1+(f/f_H)^2 \approx (f/f_H)^2 \implies 20\lg\lvert\dot{A}_v\rvert \approx -20\lg(f/f_H)$，频率每升高 10 倍（1 dec），增益下降 $20\,\text{dB}$（斜率 $-20\,\text{dB/dec}$）；
+>   - 两条渐近线交于 $f = f_H$（转折频率），该点精确增益为 $-10\lg 2 = -3.01\,\text{dB}$（故折线误差最大为 $3\,\text{dB}$），相位精确值 $-\arctan 1 = -45^\circ$；在 $0.1f_H$ 处真实相位为 $-\arctan(0.1) = -5.71^\circ$（折线取 $0^\circ$，最大误差 $5.7^\circ$）。
+> - **RC 高通电路**（$C$ 串联、$R$ 并联输出）：令 $\tau_L = RC$、$f_L = \dfrac{1}{2\pi RC}$，由分压公式：
+>
+> $$
+> \dot{A}_v(jf) = \frac{R}{R + \dfrac{1}{j\omega C}} = \frac{1}{1 + \dfrac{1}{j\omega RC}} = \frac{1}{1 - j\dfrac{f_L}{f}}
+> $$
+>
+>   故 $20\lg\lvert\dot{A}_v\rvert = -20\lg\sqrt{1+(f_L/f)^2}$，$\varphi(f) = +\arctan(f_L/f)$；$f \ll f_L$ 时 $20\lg\lvert\dot{A}_v\rvert \approx +20\lg(f/f_L)$（斜率 $+20\,\text{dB/dec}$）。对于反相放大器（中频相移 $-180^\circ$），总相频曲线整体下移 $180^\circ$。
 
 ---
 
@@ -66,16 +89,35 @@ $$
 | **输出耦合电容 $C_2$** | $R_d + R_L$（忽略 $r_{ds}$） | $R_c + R_L$（忽略 $r_{ce}$） | 构成输出端高通网络 |
 | **源/射极旁路电容 $C_s / C_e$** | $R_S \parallel \dfrac{1}{g_m}$ | $R_e \parallel \dfrac{r_{be} + (R_{sig} \parallel R_b)}{1 + \beta}$ | 等效电阻最小，**常决定主极点** |
 
-> **旁路电容引入的零点**：旁路电容 $C_s$（或 $C_e$）除产生低频极点 $f_{L3}$ 外，还会引入一个零点 $f_Z = \dfrac{1}{2\pi R_S C_s}$（或 $\dfrac{1}{2\pi R_e C_e}$）。因 $R_S \gg 1/g_m$（或 $R_e \gg r_{be}/(1+\beta)$），通常 $f_Z \ll f_{L3}$，当 $f$ 降至 $f_Z$ 以下时增益趋于无旁路电容时的平坦下限，不再无限衰减。
+> **射极旁路电容 $C_e$ 低频极点 $f_{L3}$ 与零点 $f_Z$ 的严格推导（康华光第 7 版 §6.2）**：
+> 设 $C_1, C_2$ 足够大视为短路，仅保留 $C_e$ 与 $R_e$ 并联，其复阻抗为 $Z_e(jf) = R_e \parallel \dfrac{1}{j\omega C_e} = \dfrac{R_e}{1 + j\omega R_e C_e}$。记基极戴维南等效源电阻 $R_{sig}' = R_{sig} \parallel R_b$（等效源压 $\dot{V}_s' = \dfrac{R_b}{R_{sig}+R_b}\dot{V}_s$），则含 $Z_e$ 时的源电压增益为：
+>
+> $$
+> \dot{A}_{vs}(jf) = -\frac{\beta R_L' \cdot \dfrac{R_b}{R_{sig}+R_b}}{R_{sig}' + r_{be} + (1+\beta)Z_e(jf)} = -\frac{\beta R_L' \cdot \dfrac{R_b}{R_{sig}+R_b}}{R_{sig}' + r_{be} + \dfrac{(1+\beta)R_e}{1 + j\omega R_e C_e}}
+> $$
+>
+> 分子分母同乘 $(1 + j\omega R_e C_e)$，再将分母常数项和 $j\omega$ 项分别合并，提出中频增益 $\dot{A}_{vsm} = -\dfrac{\beta R_L'}{R_{sig}'+r_{be}}\dfrac{R_b}{R_{sig}+R_b}$：
+>
+> $$
+> \dot{A}_{vs}(jf) = \dot{A}_{vsm} \cdot \frac{1 + j\omega R_e C_e}{\left[1 + \dfrac{(1+\beta)R_e}{R_{sig}'+r_{be}}\right] + j\omega R_e C_e} = \dot{A}_{vsm} \cdot \frac{j\omega R_e C_e + 1}{j\omega R_e C_e + \dfrac{R_e}{R_{eq,e}}} \cdot \frac{R_e}{R_{eq,e}} \cdot \frac{R_{eq,e}}{R_e} = \dot{A}_{vsm} \cdot \frac{1 + \dfrac{1}{j\omega R_e C_e}}{1 + \dfrac{1}{j\omega R_{eq,e} C_e}}
+> $$
+>
+> 化为标准频率形式：
+>
+> $$
+> \dot{A}_{vs}(jf) = \dot{A}_{vsm} \cdot \frac{1 - j\dfrac{f_Z}{f}}{1 - j\dfrac{f_{L3}}{f}}, \qquad f_Z = \frac{1}{2\pi R_e C_e}, \qquad f_{L3} = \frac{1}{2\pi R_{eq,e} C_e}
+> $$
+>
+> 其中 $R_{eq,e} = \dfrac{R_e}{1 + \dfrac{(1+\beta)R_e}{R_{sig}'+r_{be}}} = R_e \parallel \dfrac{r_{be} + (R_{sig}\parallel R_b)}{1 + \beta}$。因 $R_e \gg r_{be}/(1+\beta)$，必有 $f_Z \ll f_{L3}$：当 $f$ 降至 $f_Z$ 以下时增益趋于无旁路电容时的平坦下限，不再无限衰减。同理可得 CS 电路 $C_s$ 对应 $f_Z = \dfrac{1}{2\pi R_S C_s}$、$f_{L3} = \dfrac{1}{2\pi(R_S\parallel \frac{1}{g_m})C_s}$。
 
 ### 6.2.2 多个低频电容时 $f_L$ 的工程估算
 
 1. **主导极点法**：若某一极点（通常是旁路电容极点 $f_{L3}$）满足 $f_{L,\max} \ge 4 f_{L,\text{次大}}$，则系统下限频率近似等于该主导极点：$f_L \approx f_{L,\max}$。
 2. **短路时间常数法（SCTC）与方和根近似**：当多个极点接近且无低频零点抵消时，常用以下两种估算式：
 
-$$
-f_L \approx \sqrt{f_{L1}^2 + f_{L2}^2 + f_{L3}^2} \qquad \text{或保守上限（SCTC）：}\; f_L \approx \sum_{k} \frac{1}{2\pi R_{k0} C_k} = f_{L1} + f_{L2} + f_{L3}
-$$
+    $$
+    f_L \approx \sqrt{f_{L1}^2 + f_{L2}^2 + f_{L3}^2} \qquad \text{或保守上限（SCTC）：}\; f_L \approx \sum_{k} \frac{1}{2\pi R_{k0} C_k} = f_{L1} + f_{L2} + f_{L3}
+    $$
 
 工程设计中为避免 $C_e$ 容值过大，往往令 $f_{L3}$ 主导，而令 $f_{L1}, f_{L2}$ 远低于 $f_{L3}$。
 
@@ -104,22 +146,35 @@ $$
 
 1. **MOSFET 高频小信号模型**：在低频模型基础上计入栅-源电容 $C_{gs}$、栅-漏交叠电容 $C_{gd}$ 与漏-衬底电容 $C_{db}$。令输出交流短路，定义电流增益 $\lvert A_i(jf) \rvert = \left\lvert \dfrac{\dot{I}_d}{\dot{I}_g} \right\rvert = 1$ 时的频率为**特征频率 $f_T$**：
 
-$$
-f_T = \frac{g_m}{2\pi (C_{gs} + C_{gd})}
-$$
+    $$
+    f_T = \frac{g_m}{2\pi (C_{gs} + C_{gd})}
+    $$
 
-2. **BJT 混合 $\pi$ 高频小信号模型**：保留基区体电阻 $r_{bb'}$、发射结电阻 $r_{b'e}$、受控源 $g_m v_{b'e}$、发射结总电容 $C_{b'e}$（势垒电容与扩散电容之和，约数 $\text{pF}$ 至数十 $\text{pF}$）和集电结势垒电容 $C_{b'c}$（约零点几至数 $\text{pF}$）。
-   - 共射输出交流短路电流增益：
+2. **BJT 混合 $\pi$ 高频小信号模型及 $\dot{\beta}(jf), f_\beta, f_T$ 严格推导**：
+    保留基区体电阻 $r_{bb'}$、发射结电阻 $r_{b'e}$、受控源 $g_m v_{b'e}$、发射结总电容 $C_{b'e}$（势垒电容与扩散电容之和，约数 $\text{pF}$ 至数十 $\text{pF}$）和集电结势垒电容 $C_{b'c}$（约零点几至数 $\text{pF}$）。
+    - **共射短路电流增益 $\dot{\beta}(jf)$ 推导**：令输出端 $c\text{-}e$ 交流短路（$\dot{V}_{ce} = 0$），此时 $C_{b'c}$ 右端接交流地，与 $C_{b'e}, r_{b'e}$ 完全并联在 $b'\text{-}e$ 间。列写节点 $b'$ 与输出端 $c$ 的相量电流方程：
 
-$$
-\dot{\beta}(jf) = \frac{\beta_0}{1 + j(f / f_\beta)}, \qquad f_\beta = \frac{1}{2\pi r_{b'e}(C_{b'e} + C_{b'c})}
-$$
+        $$
+        \dot{I}_b = \dot{V}_{b'e}\left[\frac{1}{r_{b'e}} + j\omega(C_{b'e} + C_{b'c})\right], \qquad \dot{I}_c = g_m \dot{V}_{b'e} - j\omega C_{b'c}\dot{V}_{b'e} \approx g_m \dot{V}_{b'e}
+        $$
 
-   - **特征频率 $f_T$**（$\lvert \dot{\beta}(jf_T) \rvert = 1$，手册必标参数，满足 $\beta_0 \gg 1$）：
+        （工程高频段内仍有 $g_m \gg \omega C_{b'c}$，故忽略前馈电流 $j\omega C_{b'c}\dot{V}_{b'e}$。）两式相除并利用低频恒等式 $\beta_0 = g_m r_{b'e}$：
 
-$$
-f_T \approx \beta_0 f_\beta = \frac{g_m}{2\pi (C_{b'e} + C_{b'c})} \quad \Longrightarrow \quad C_{b'e} \approx \frac{g_m}{2\pi f_T} - C_{b'c}
-$$
+        $$
+        \dot{\beta}(jf) = \left.\frac{\dot{I}_c}{\dot{I}_b}\right|_{\dot{V}_{ce}=0} = \frac{g_m r_{b'e}}{1 + j\omega r_{b'e}(C_{b'e} + C_{b'c})} = \frac{\beta_0}{1 + j(f / f_\beta)}, \qquad f_\beta = \frac{1}{2\pi r_{b'e}(C_{b'e} + C_{b'c})}
+        $$
+
+    - **特征频率 $f_T$ 推导**：定义 $\lvert \dot{\beta}(jf_T) \rvert = 1$，则：
+
+        $$
+        \frac{\beta_0}{\sqrt{1 + (f_T / f_\beta)^2}} = 1 \;\Longrightarrow\; f_T = f_\beta\sqrt{\beta_0^2 - 1} \xrightarrow{\beta_0 \gg 1} \beta_0 f_\beta = \frac{g_m r_{b'e}}{2\pi r_{b'e}(C_{b'e} + C_{b'c})} = \frac{g_m}{2\pi (C_{b'e} + C_{b'c})}
+        $$
+
+        由此可从器件手册给定的 $f_T$ 与 $C_{b'c}$ 反推内部发射结电容：
+
+        $$
+        C_{b'e} \approx \frac{g_m}{2\pi f_T} - C_{b'c}
+        $$
 
 > $f_T$ 随 $I_{CQ}$ 先升后降（$I_{CQ}$ 增大使 $g_m$ 增大，但过大引起大注入效应使 $f_T$ 下降）。
 
@@ -152,48 +207,65 @@ $$
   <figcaption>图 6-6 高频跨接反馈电容的密勒定理等效拆分示意</figcaption>
 </figure>
 
-若电容 $C$ 跨接在网络节点 1 与节点 2 之间，且节点间中频电压增益为 $K = \dfrac{\dot{V}_2}{\dot{V}_1}$，则在不改变两节点电流的前提下，可将跨接电容解耦为对地电容：
+若电容 $C$（或任意阻抗 $Z$）跨接在网络节点 1 与节点 2 之间，且节点间电压增益为 $K = \dfrac{\dot{V}_2}{\dot{V}_1}$，则流离节点 1 与流离节点 2 进入跨接电容的电流分别为：
+
+$$
+\dot{I}_1 = (\dot{V}_1 - \dot{V}_2) j\omega C = \dot{V}_1 \cdot j\omega(1 - K)C, \qquad \dot{I}_2 = (\dot{V}_2 - \dot{V}_1) j\omega C = \dot{V}_2 \cdot j\omega\left(1 - \frac{1}{K}\right)C
+$$
+
+因此，只要保证外部节点 1 和节点 2 的电流 $\dot{I}_1, \dot{I}_2$ 完全不变，即可将跨接电容 $C$ 严格解耦为两个对地电容：
 
 $$
 C_M = (1 - K) C \;\;(\text{输入对地}), \qquad C_M' = \left(1 - \frac{1}{K}\right) C \;\;(\text{输出对地})
 $$
 
-在反相放大电路（CS/CE）中，$K = A_{vm} = -g_m R_L' < 0$，因此输入端等效密勒电容 $C_M = (1 + g_m R_L') C_{gd}$（或 $C_{b'c}$）被**放大了 $(1 + \lvert K \rvert)$ 倍**！这就是限制 CS/CE 上限频率的**密勒效应**。
+在反相放大电路（CS/CE）中，用中频增益 $K = A_{vm} = -g_m R_L' < 0$ 作单向化近似，输入端等效密勒电容 $C_M = (1 + g_m R_L') C_{gd}$（或 $C_{b'c}$）被**放大了 $(1 + \lvert K \rvert)$ 倍**！这就是限制 CS/CE 上限频率的**密勒效应**。
 
 ### 6.3.3 共源（CS）与共射（CE）高频响应
 
 1. **共源极（CS）放大电路**（设 $R_{eq,i} = R_{sig} \parallel R_g$，$R_L' = R_d \parallel R_L \parallel r_{ds}$）：
-   - 利用密勒单向化近似，输入回路等效总电容 $C_i' = C_{gs} + (1 + g_m R_L') C_{gd}$，形成主导高频极点：
+    - 利用密勒单向化近似，输入回路等效总电容 $C_i' = C_{gs} + (1 + g_m R_L') C_{gd}$，与输入端戴维南电阻 $R_{eq,i}$ 构成一阶 RC 低通网络，形成主导高频极点：
 
-$$
-f_{H1} = \frac{1}{2\pi R_{eq,i} \big[C_{gs} + (1 + g_m R_L') C_{gd}\big]}
-$$
+        $$
+        f_{H1} = \frac{1}{2\pi R_{eq,i} \big[C_{gs} + (1 + g_m R_L') C_{gd}\big]}
+        $$
 
-   - 输出回路极点 $f_{H2} = \dfrac{1}{2\pi R_L' (C_{gd}' + C_{db} + C_L)}$，其中 $C_{gd}' = \left(1 + \dfrac{1}{g_m R_L'}\right) C_{gd} \approx C_{gd}$。通常 $f_{H1} \ll f_{H2}$，故 $f_H \approx f_{H1}$。
+    - 输出回路极点 $f_{H2} = \dfrac{1}{2\pi R_L' (C_{gd}' + C_{db} + C_L)}$，其中 $C_{gd}' = \left(1 + \dfrac{1}{g_m R_L'}\right) C_{gd} \approx C_{gd}$。通常 $f_{H1} \ll f_{H2}$，故 $f_H \approx f_{H1}$。
 
-2. **共射极（CE）放大电路**（设 $R_L' = R_c \parallel R_L \parallel r_{ce}$）：
-   - 从内基极 $b'$ 与地之间看进去的等效输入电阻为 $R_{b'e}' = r_{b'e} \parallel \big[r_{bb'} + (R_{sig} \parallel R_b)\big]$；
-   - $b'-e$ 间等效总电容 $C_\pi' = C_{b'e} + (1 + g_m R_L') C_{b'c}$，由此得高频主导极点（单极点近似）：
+2. **共射极（CE）放大电路高频传递函数严格推导**（设 $R_L' = R_c \parallel R_L \parallel r_{ce}$）：
+    - 先对跨接在 $b'\text{-}c$ 间的 $C_{b'c}$ 应用密勒单向化（$K = \dot{V}_o / \dot{V}_{b'e} = -g_m R_L'$），得到 $b'\text{-}e$ 间总电容：
 
-$$
-f_H \approx \frac{1}{2\pi R_{b'e}' \big[C_{b'e} + (1 + g_m R_L') C_{b'c}\big]}
-$$
+        $$
+        C_\pi' = C_{b'e} + (1 + g_m R_L') C_{b'c}
+        $$
 
-   - **增益带宽积（$GBW$）**：对 CE 电路，当 $R_b \gg R_{sig}$ 时，中频源电压增益 $\lvert A_{vsm} \rvert = \dfrac{r_{b'e}}{r_{b'e} + r_{bb'} + R_{sig}} g_m R_L'$，两者乘积为：
+    - 将电容 $C_\pi'$ 左侧网络（含 $\dot{V}_s, R_{sig}, R_b, r_{bb'}, r_{b'e}$）对内基极 $b'$ 与地之间作**戴维南等效**（记 $R_{sig}' = R_{sig}\parallel R_b$）：
 
-$$
-\lvert A_{vsm} \rvert \cdot f_H = \frac{g_m R_L'}{2\pi (R_{sig} + r_{bb'}) \big[C_{b'e} + (1 + g_m R_L') C_{b'c}\big]}
-$$
+        $$
+        \dot{V}_{b'e,\text{oc}} = \frac{r_{b'e}}{r_{b'e} + r_{bb'} + R_{sig}'} \cdot \frac{R_b}{R_{sig}+R_b} \dot{V}_s, \qquad R_{b'e}' = r_{b'e} \parallel \big(r_{bb'} + R_{sig}'\big)
+        $$
 
-   可见单纯增大 $R_L'$ 虽提高增益，却同步加剧密勒效应使 $f_H$ 下降；降低 $R_{sig}$ 与选用低 $r_{bb'}$、低 $C_{b'c}$、高 $f_T$ 器件才能从根本上提升增益带宽积。
+    - 接回电容 $C_\pi'$，构成典型 RC 低通电路，故 $\dot{V}_{b'e} = \dfrac{\dot{V}_{b'e,\text{oc}}}{1 + j\omega R_{b'e}' C_\pi'}$；再乘以 $-g_m R_L'$ 得高频段源电压增益：
+
+        $$
+        \dot{A}_{vs}(jf) = \frac{-g_m R_L' \dot{V}_{b'e}}{\dot{V}_s} = \frac{\dot{A}_{vsm}}{1 + j(f / f_H)}, \qquad f_H \approx \frac{1}{2\pi R_{b'e}' \big[C_{b'e} + (1 + g_m R_L') C_{b'c}\big]}
+        $$
+
+    - **增益带宽积（$GBW$）**：对 CE 电路，当 $R_b \gg R_{sig}$ 时，中频源电压增益 $\lvert A_{vsm} \rvert = \dfrac{r_{b'e}}{r_{b'e} + r_{bb'} + R_{sig}} g_m R_L'$，两者乘积为：
+
+        $$
+        \lvert A_{vsm} \rvert \cdot f_H = \frac{g_m R_L'}{2\pi (R_{sig} + r_{bb'}) \big[C_{b'e} + (1 + g_m R_L') C_{b'c}\big]}
+        $$
+
+    可见单纯增大 $R_L'$ 虽提高增益，却同步加剧密勒效应使 $f_H$ 下降；降低 $R_{sig}$ 与选用低 $r_{bb'}$、低 $C_{b'c}$、高 $f_T$ 器件才能从根本上提升增益带宽积。
 
 3. **开路时间常数法（OCTC，精确估算多高频电容电路）**：令其余高频电容开路、输入独立源置零，求每个电容 $C_k$ 两端等效电阻 $R_{k0}$，总上限频率近似为：
 
-$$
-f_H \approx \frac{1}{2\pi \sum_k R_{k0} C_k}
-$$
+    $$
+    f_H \approx \frac{1}{2\pi \sum_k R_{k0} C_k}
+    $$
 
-   （对 CS/CE 电路，求 $C_{gd}$ 或 $C_{b'c}$ 两端电阻 $R_{\mu 0}$ 时可得 $R_{\mu 0} = R_{eq,i} + R_L' + g_m R_{eq,i} R_L'$，自然包含密勒项且无需假设中频增益恒定！）
+    （对 CS/CE 电路，求 $C_{gd}$ 或 $C_{b'c}$ 两端电阻 $R_{\mu 0}$ 时可得 $R_{\mu 0} = R_{eq,i} + R_L' + g_m R_{eq,i} R_L'$，自然包含密勒项且无需假设中频增益恒定！）
 
 ### 6.3.4 共栅/共基、共漏/共集高频响应及三组态对比
 
@@ -216,12 +288,12 @@ $$
 针对高频受限的两个主因（**密勒效应**与**高信号源内阻**），常用以下拓扑展宽上限频率 $f_H$：
 
 1. **共源-共基（CS-CB）或共源-共栅（CS-CG，Cascode）电路**：
-   - 下管（CS）提供高输入电阻与跨导电流 $g_{m1} v_i$，上管（CB/CG）为其提供极低的交流负载电阻 $R_{i2} \approx \dfrac{1}{g_{m2}}$；
-   - 第一级电压增益降至 $\lvert A_{v1} \rvert = \dfrac{g_{m1}}{g_{m2}} \approx 1$（CS-CB 中因 BJT 跨导大甚至 $\lvert A_{v1} \rvert \ll 1$），从而将下管密勒电容从 $(1 + g_{m1} R_L')C_{gd1}$ 压缩至 $\approx 2C_{gd1}$；
-   - 总中频增益仍保持 $\lvert A_{vm} \rvert \approx g_{m1} R_L'$，实现**高增益与宽频带兼得**。
+    - 下管（CS）提供高输入电阻与跨导电流 $g_{m1} v_i$，上管（CB/CG）为其提供极低的交流负载电阻 $R_{i2} \approx \dfrac{1}{g_{m2}}$；
+    - 第一级电压增益降至 $\lvert A_{v1} \rvert = \dfrac{g_{m1}}{g_{m2}} \approx 1$（CS-CB 中因 BJT 跨导大甚至 $\lvert A_{v1} \rvert \ll 1$），从而将下管密勒电容从 $(1 + g_{m1} R_L')C_{gd1}$ 压缩至 $\approx 2C_{gd1}$；
+    - 总中频增益仍保持 $\lvert A_{vm} \rvert \approx g_{m1} R_L'$，实现**高增益与宽频带兼得**。
 2. **共集-共射（CC-CE）组合电路**：
-   - 前级射极跟随器（CC）起阻抗变换作用，将较高的信号源内阻 $R_{sig}$ 降至极低的输出电阻 $R_{o1} \approx \dfrac{r_{be1} + R_{sig}'}{1+\beta_1}$ 去驱动后级 CE；
-   - 极大减小后级 CE 的输入回路时间常数 $R_{b'e2}' C_{\pi 2}'$，显著提高 $f_H$，同时整体输入电阻高、总增益不损失。
+    - 前级射极跟随器（CC）起阻抗变换作用，将较高的信号源内阻 $R_{sig}$ 降至极低的输出电阻 $R_{o1} \approx \dfrac{r_{be1} + R_{sig}'}{1+\beta_1}$ 去驱动后级 CE；
+    - 极大减小后级 CE 的输入回路时间常数 $R_{b'e2}' C_{\pi 2}'$，显著提高 $f_H$，同时整体输入电阻高、总增益不损失。
 3. **其他展宽手段**：引入**交流负反馈**（如 CE 保留未旁路小射极电阻 $R_e$，以牺牲中频增益换取带宽成倍展宽）、选用高 $f_T$ / 低 $C_{b'c}$ 器件。
 
 ---
@@ -236,12 +308,22 @@ $$
 
 因每级在截止频率处均衰减，级联后**总通频带必然比任一单级更窄**（$f_{L,\text{总}} > \max f_{Lk}$，$f_{H,\text{总}} < \min f_{Hk}$）。
 
-### 6.5.1 $n$ 级完全相同单极点电路级联的带宽收缩公式
+### 6.5.1 $n$ 级完全相同单极点电路级联的带宽收缩公式（严格推导）
 
-若 $n$ 级具有相同的单级截止频率 $f_{H1}$ 和 $f_{L1}$，令总幅值在 $f_{Hn}$ 处下降 $3\text{ dB}$，即 $\left(\dfrac{1}{\sqrt{1+(f_{Hn}/f_{H1})^2}}\right)^n = \dfrac{1}{\sqrt{2}}$，解得：
+若 $n$ 级具有相同的单级截止频率 $f_{H1}$ 和 $f_{L1}$，则高频总增益模与低频总增益模分别为：
 
 $$
-f_{Hn} = f_{H1}\sqrt{2^{1/n} - 1}, \qquad f_{Ln} = \frac{f_{L1}}{\sqrt{2^{1/n} - 1}}
+\left\lvert \frac{\dot{A}_v(jf)}{A_{vm}} \right\rvert_{\text{高频}} = \left[\frac{1}{\sqrt{1 + (f / f_{H1})^2}}\right]^n, \qquad \left\lvert \frac{\dot{A}_v(jf)}{A_{vm}} \right\rvert_{\text{低频}} = \left[\frac{1}{\sqrt{1 + (f_{L1} / f)^2}}\right]^n
+$$
+
+按 $-3\text{ dB}$ 截止频率定义，令总幅值在 $f = f_{Hn}$ 与 $f = f_{Ln}$ 处分别等于 $\dfrac{1}{\sqrt{2}}$：
+
+$$
+\left[1 + \left(\frac{f_{Hn}}{f_{H1}}\right)^2\right]^{n/2} = \sqrt{2} \;\Longrightarrow\; 1 + \left(\frac{f_{Hn}}{f_{H1}}\right)^2 = 2^{1/n} \;\Longrightarrow\; f_{Hn} = f_{H1}\sqrt{2^{1/n} - 1}
+$$
+
+$$
+\left[1 + \left(\frac{f_{L1}}{f_{Ln}}\right)^2\right]^{n/2} = \sqrt{2} \;\Longrightarrow\; \left(\frac{f_{L1}}{f_{Ln}}\right)^2 = 2^{1/n} - 1 \;\Longrightarrow\; f_{Ln} = \frac{f_{L1}}{\sqrt{2^{1/n} - 1}}
 $$
 
 | 级数 $n$ | $1$ | $2$ | $3$ | $4$ |
@@ -254,9 +336,9 @@ $$
 - **主导极点情形**：若某一级极点远差于其余各级（如相差 $4$ 倍以上），则总 $f_H \approx f_{H,\min}$，总 $f_L \approx f_{L,\max}$。
 - **一般多极点情形（级间无互载或已计入负载后的单级极点）**：
 
-$$
-f_L \approx 1.1\sqrt{\sum_{k=1}^{n} f_{Lk}^2}, \qquad \frac{1}{f_H} \approx 1.1\sqrt{\sum_{k=1}^{n} \frac{1}{f_{Hk}^2}}
-$$
+    $$
+    f_L \approx 1.1\sqrt{\sum_{k=1}^{n} f_{Lk}^2}, \qquad \frac{1}{f_H} \approx 1.1\sqrt{\sum_{k=1}^{n} \frac{1}{f_{Hk}^2}}
+    $$
 
 ---
 
@@ -269,23 +351,29 @@ $$
 
 给放大电路输入理想矩形脉冲（宽度 $t_p$），观测输出波形的**前沿上升时间**与**顶部降落**，可直接定量反映电路的高、低频响应特性：
 
-1. **脉冲前沿（高频响应决定）——上升时间 $t_r$**：
-   单位阶跃激励下，单极点低通网络输出为 $v_o(t) = V_{om}(1 - e^{-t/\tau_H})$。定义输出从稳态值 $10\%$ 上升到 $90\%$ 所需时间为**上升时间 $t_r$**：
+1. **脉冲前沿（高频响应决定）——上升时间 $t_r$ 的严格推导**：
+    单位阶跃激励下，单极点低通网络输出为 $v_o(t) = V_{om}(1 - e^{-t/\tau_H})$（其中 $\tau_H = \dfrac{1}{2\pi f_H}$）。分别令 $v_o(t_{0.1}) = 0.1 V_{om}$ 与 $v_o(t_{0.9}) = 0.9 V_{om}$：
 
-$$
-t_r = t_{0.9} - t_{0.1} = (\ln 9)\tau_H \approx 2.2 \tau_H = \frac{2.2}{2\pi f_H} \approx \frac{0.35}{f_H}
-$$
+    $$
+    1 - e^{-t_{0.1}/\tau_H} = 0.1 \;\Longrightarrow\; t_{0.1} = \tau_H \ln\frac{1}{0.9}, \qquad 1 - e^{-t_{0.9}/\tau_H} = 0.9 \;\Longrightarrow\; t_{0.9} = \tau_H \ln\frac{1}{0.1}
+    $$
 
-   - 物理意义：$f_H$ 越高，高频分量通过越多，上升时间 $t_r$ 越短，波形前沿越陡峭。
+    相减即得 $10\% \to 90\%$ **上升时间 $t_r$**：
 
-2. **脉冲顶部（低频响应决定）——平顶降落（顶降）$\delta$**：
-   在脉宽 $t_p \ll \tau_L$ 条件下，单极点高通网络输出按 $v_o(t) = V_{om} e^{-t/\tau_L}$ 缓慢衰减，定义相对顶降 $\delta$：
+    $$
+    t_r = t_{0.9} - t_{0.1} = \tau_H \ln\frac{0.9}{0.1} = (\ln 9)\tau_H \approx 2.197 \tau_H = \frac{2.197}{2\pi f_H} \approx \frac{0.35}{f_H}
+    $$
 
-$$
-\delta = \frac{V_{om} - v_o(t_p)}{V_{om}} = 1 - e^{-t_p / \tau_L} \approx \frac{t_p}{\tau_L} = 2\pi f_L t_p
-$$
+    - 物理意义：$f_H$ 越高，高频分量通过越多，上升时间 $t_r$ 越短，波形前沿越陡峭。
 
-   - 物理意义：$f_L$ 越低（耦合/旁路电容越大），低频分量损失越少，平顶降落 $\delta$ 越小（要求无明显顶降时需满足 $f_L \ll \dfrac{1}{2\pi t_p}$）。
+2. **脉冲顶部（低频响应决定）——平顶降落（顶降）$\delta$ 的严格推导**：
+    在平顶阶段，单极点高通网络输出按指数衰减 $v_o(t) = V_{om} e^{-t/\tau_L}$（其中 $\tau_L = \dfrac{1}{2\pi f_L}$）。对脉宽 $t_p \ll \tau_L$ 利用泰勒展开 $e^{-x} \approx 1 - x$，得相对顶降 $\delta$：
+
+    $$
+    \delta = \frac{V_{om} - v_o(t_p)}{V_{om}} = 1 - e^{-t_p / \tau_L} \approx \frac{t_p}{\tau_L} = 2\pi f_L t_p
+    $$
+
+    - 物理意义：$f_L$ 越低（耦合/旁路电容越大），低频分量损失越少，平顶降落 $\delta$ 越小（要求无明显顶降时需满足 $f_L \ll \dfrac{1}{2\pi t_p}$）。
 
 ---
 
@@ -293,11 +381,11 @@ $$
 
 1. **中频先行**：先按第 4/5 章方法求出静态工作点 $Q$、小信号参数（$g_m, r_{be}, r_{b'e}$）与中频电压增益 $A_{vm}$（及源增益 $A_{vsm}$），确认高频密勒倍增因子 $1 + \lvert A_{vm} \rvert$。
 2. **分段解耦（低频 vs 高频互不干扰）**：
-   - **求 $f_L$**：极间电容开路，逐个对 $C_1, C_2, C_e(C_s)$ 应用短路时间常数法（其余大电容短路，输入源置零），算出各电容两端电阻 $R_{k0}$ 及对应 $f_{Lk} = \dfrac{1}{2\pi R_{k0} C_k}$，再结合主导极点条件或 $\sqrt{\sum f_{Lk}^2}$ 合成 $f_L$。
-   - **求 $f_H$**：外接大电容短路，将 BJT/MOSFET 替换为高频模型；若为 CE/CS 电路，优先用**密勒单向化**算出输入等效总电容 $C_i'$ 与输入等效电阻 $R_{eq,i}$（BJT 注意从 $b'$ 点看入 $R_{b'e}' = r_{b'e} \parallel (r_{bb'} + R_b \parallel R_{sig})$），求得主极点 $f_H$；必要时用开路时间常数法（OCTC）校核次极点。
+    - **求 $f_L$**：极间电容开路，逐个对 $C_1, C_2, C_e(C_s)$ 应用短路时间常数法（其余大电容短路，输入源置零），算出各电容两端电阻 $R_{k0}$ 及对应 $f_{Lk} = \dfrac{1}{2\pi R_{k0} C_k}$，再结合主导极点条件或 $\sqrt{\sum f_{Lk}^2}$ 合成 $f_L$。
+    - **求 $f_H$**：外接大电容短路，将 BJT/MOSFET 替换为高频模型；若为 CE/CS 电路，优先用**密勒单向化**算出输入等效总电容 $C_i'$ 与输入等效电阻 $R_{eq,i}$（BJT 注意从 $b'$ 点看入 $R_{b'e}' = r_{b'e} \parallel (r_{bb'} + R_b \parallel R_{sig})$），求得主极点 $f_H$；必要时用开路时间常数法（OCTC）校核次极点。
 3. **绘制完整波特图**：
-   - 标定中频增益 $20\lg\lvert A_{vsm} \rvert$ 与中频相位（反相为 $-180^\circ$，同相为 $0^\circ$）；
-   - 按各极点/零点从小到大排序，每过一极点斜率 $-20\text{ dB/dec}$，每过一零点斜率 $+20\text{ dB/dec}$；相频按各转折频率 $0.1f_c \sim 10f_c$ 区间 $\pm 45^\circ/\text{dec}$ 叠加绘制。
+    - 标定中频增益 $20\lg\lvert A_{vsm} \rvert$ 与中频相位（反相为 $-180^\circ$，同相为 $0^\circ$）；
+    - 按各极点/零点从小到大排序，每过一极点斜率 $-20\text{ dB/dec}$，每过一零点斜率 $+20\text{ dB/dec}$；相频按各转折频率 $0.1f_c \sim 10f_c$ 区间 $\pm 45^\circ/\text{dec}$ 叠加绘制。
 
 !!! warning "高频易错点"
     1. **BJT 高频计算漏掉 $r_{bb'}$ 或错用 $r_{be}$**：混合 $\pi$ 高频模型中 $C_{b'e}$ 与 $C_{b'c}$ 接在内基极 $b'$ 上，因此时间常数中的电阻必须是从 **$b'$ 点看进去**的 $R_{b'e}' = r_{b'e} \parallel \big[r_{bb'} + (R_{sig} \parallel R_b)\big]$，且密勒增益中的跨导乘积用 $g_m R_L'$（$v_{b'e}$ 到 $v_o$ 的增益），切勿把 $r_{bb'}$ 并到 $C_{b'e}$ 右侧或误用带 $R_{sig}$ 衰减后的 $A_{vsm}$！

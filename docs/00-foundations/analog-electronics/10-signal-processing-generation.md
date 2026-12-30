@@ -40,19 +40,23 @@
 > - **宽带带通（BPF）** = 低通（截止 $\omega_H$）与高通（截止 $\omega_L$）**串联**，**必须满足 $\omega_L < \omega_H$**（交集形成通带 $[\omega_L, \omega_H]$）；
 > - **宽带带阻（BEF）** = 低通（截止 $\omega_H$）与高通（截止 $\omega_L$）**并联相加**，**必须满足 $\omega_L > \omega_H$**（并集在 $[\omega_H, \omega_L]$ 之间形成阻带）！
 
-在同相比例运算放大器（通带电压增益 $A_{vp} = 1 + \frac{R_f}{R_1}$）输入端接入一阶 RC 选频网络，即得一阶有源滤波器：
+在同相比例运算放大器（通带电压增益 $A_{vp} = 1 + \dfrac{R_f}{R_1}$）输入端接入一阶 RC 选频网络，利用理想运放“虚断”（$I_+(s) = 0$，RC 网络无负载效应）即可由分压公式直接推导出传递函数：
 
 - **一阶有源低通（LPF）**（信号经 $R$ 进同相端，$C$ 对地）：
 
-$$
-A_v(s) = \frac{A_{vp}}{1 + s R C} = \frac{A_{vp}}{1 + s/\omega_0}, \qquad \omega_0 = \frac{1}{RC}, \quad f_0 = \frac{1}{2\pi RC}
-$$
+    $$
+    V_+(s) = \frac{\dfrac{1}{sC}}{R + \dfrac{1}{sC}} V_i(s) = \frac{1}{1 + sRC} V_i(s), \qquad V_o(s) = A_{vp} V_+(s)
+    $$
+
+    $$
+    \Longrightarrow \quad A_v(s) = \frac{V_o(s)}{V_i(s)} = \frac{A_{vp}}{1 + s R C} = \frac{A_{vp}}{1 + s/\omega_0}, \qquad \omega_0 = \frac{1}{RC}, \quad f_0 = \frac{1}{2\pi RC}
+    $$
 
 - **一阶有源高通（HPF）**（$R$ 与 $C$ 互换，信号经 $C$ 进同相端，$R$ 对地）：
 
-$$
-A_v(s) = \frac{A_{vp} \cdot (s/\omega_0)}{1 + s/\omega_0}, \qquad \omega_0 = \frac{1}{RC}, \quad f_0 = \frac{1}{2\pi RC}
-$$
+    $$
+    V_+(s) = \frac{R}{R + \dfrac{1}{sC}} V_i(s) = \frac{sRC}{1 + sRC} V_i(s) \;\Longrightarrow\; A_v(s) = \frac{A_{vp} \cdot (s/\omega_0)}{1 + s/\omega_0}, \qquad \omega_0 = \frac{1}{RC}, \quad f_0 = \frac{1}{2\pi RC}
+    $$
 
 一阶滤波器在阻带的衰减斜率仅为 $\pm 20\text{ dB/dec}$，对邻频干扰抑制能力弱，实际工程广泛采用二阶及多级级联的高阶有源滤波器。
 
@@ -85,32 +89,56 @@ $$
   <figcaption>图 10-2 常用有源滤波器全集：一阶有源 LPF、Sallen-Key HPF、多路反馈 MFB 带通与双 T 陷波</figcaption>
 </figure>
 
-- **等元件二阶压控电压源低通滤波器**：输入经两级串联 $R$ 进运放同相端，同相端接 $C$ 到地，两电阻中间节点接另一只 $C$ 至运放输出端构成**高频正反馈**以抬升 $\omega_0$ 附近的增益；运放构成同相比例放大器，通带直流增益 $A_{vp} = 1 + \frac{R_f}{R_1}$。
-- 列写节点方程化简后得：
+- **等元件二阶压控电压源低通滤波器（完整 $s$ 域节点方程推导，康华光第 7 版 §10.3.1）**：
+    输入 $V_i$ 经第一只 $R$ 接中间节点 $A$，再经第二只 $R$ 接运放同相端 $P$；节点 $P$ 接对地电容 $C$，节点 $A$ 接电容 $C$ 至运放输出端 $V_o$ 构成高频正反馈；运放构成同相比例放大器，通带直流增益 $A_{vp} = 1 + \dfrac{R_f}{R_1}$。
+    1. 由理想运放同相比例关系得：$V_o = A_{vp} V_P \;\Longrightarrow\; V_P = \dfrac{V_o}{A_{vp}}$；
+    2. 对同相输入节点 $P$ 列写 $s$ 域 KCL（虚断 $I_+ = 0$）：
 
-$$
-A_v(s) = \frac{A_{vp} \cdot \frac{1}{(RC)^2}}{s^2 + \frac{3 - A_{vp}}{RC}s + \frac{1}{(RC)^2}}
-$$
+        $$
+        \frac{V_P - V_A}{R} + s C V_P = 0 \;\Longrightarrow\; V_A = (1 + sRC) V_P = \frac{1 + sRC}{A_{vp}} V_o
+        $$
 
-  对照标准形式直接得出核心参数：
+    3. 对中间节点 $A$ 列写 $s$ 域 KCL：
 
-$$
-\omega_0 = \frac{1}{RC}, \qquad Q = \frac{1}{3 - A_{vp}}
-$$
+        $$
+        \frac{V_A - V_i}{R} + \frac{V_A - V_P}{R} + sC(V_A - V_o) = 0
+        $$
+
+        两边同乘 $R$ 并整理得：$(2 + sRC)V_A - V_P - sRC V_o = V_i$；
+    4. 将第 1、2 步的 $V_P$ 与 $V_A$ 全部用 $V_o$ 代入：
+
+        $$
+        \begin{aligned}
+        V_i &= \big[(2 + sRC)(1 + sRC) - 1 - A_{vp} sRC\big] \frac{V_o}{A_{vp}} \\
+        &= \big[(sRC)^2 + (3 - A_{vp}) sRC + 1\big] \frac{V_o}{A_{vp}}
+        \end{aligned}
+        $$
+
+    5. 取比值 $V_o(s)/V_i(s)$，分子分母同除以 $(RC)^2$ 即得传递函数：
+
+        $$
+        A_v(s) = \frac{V_o(s)}{V_i(s)} = \frac{A_{vp}}{1 + (3 - A_{vp})sRC + (sRC)^2} = \frac{A_{vp} \cdot \dfrac{1}{(RC)^2}}{s^2 + \dfrac{3 - A_{vp}}{RC}s + \dfrac{1}{(RC)^2}}
+        $$
+
+    对照二阶标准分母 $s^2 + \dfrac{\omega_0}{Q}s + \omega_0^2$ 直接得出核心参数：
+
+    $$
+    \omega_0 = \frac{1}{RC}, \qquad Q = \frac{1}{3 - A_{vp}}
+    $$
 
 - **稳定性与特性调节**：
-  - 极点位于左半平面要求 $3 - A_{vp} > 0 \implies A_{vp} < 3$；若 $A_{vp} \ge 3$，系统将产生**自激振荡**。
-  - 令 $Q = 0.707$ 即得二阶巴特沃斯低通，对应通带增益 $A_{vp} = 3 - \sqrt{2} \approx 1.586$（即 $R_f / R_1 \approx 0.586$）。
+    - 极点位于左半平面要求 $3 - A_{vp} > 0 \implies A_{vp} < 3$；若 $A_{vp} \ge 3$，系统将产生**自激振荡**。
+    - 令 $Q = 0.707$ 即得二阶巴特沃斯低通，对应通带增益 $A_{vp} = 3 - \sqrt{2} \approx 1.586$（即 $R_f / R_1 \approx 0.586$）。
 - **Sallen-Key 二阶高通**：将等值 $R$ 与 $C$ 全部对调，特征频率与品质因数表达式完全不变（$\omega_0 = \frac{1}{RC}$，$Q = \frac{1}{3-A_{vp}}$），同样须满足 $A_{vp} < 3$。
 - **二阶带通与双 T 有源带阻**：
-  - **无限增益多路反馈（MFB）二阶带通**：运放反相端接输入电阻 $R_1$ 与对地电阻 $R_3$，输出经电阻 $R_2$ 和电容 $C$ 双路反馈至反相端与输入节点，可同时独立设定中心频率 $\omega_0$、中心增益 $A_{v0}$ 与品质因数 $Q$（反相输出，常用于中等 $Q < 20$ 的窄带选频，带宽 $BW = f_0/Q$）。
-  - **有源双 T 陷波（带阻）**：由对称双 T 网络（低通 T：$R, R, 2C$ 与高通 T：$C, C, R/2$ 并联，陷波频率 $f_0 = \frac{1}{2\pi RC}$）配同相跟随器构成；无源双 T 的 $Q = 0.25$（陷波太宽），将双 T 公共接地端改接至输出分压正反馈（反馈系数 $k < 1$）后，品质因数提升为：
+    - **无限增益多路反馈（MFB）二阶带通**：运放反相端接输入电阻 $R_1$ 与对地电阻 $R_3$，输出经电阻 $R_2$ 和电容 $C$ 双路反馈至反相端与输入节点，可同时独立设定中心频率 $\omega_0$、中心增益 $A_{v0}$ 与品质因数 $Q$（反相输出，常用于中等 $Q < 20$ 的窄带选频，带宽 $BW = f_0/Q$）。
+    - **有源双 T 陷波（带阻）**：由对称双 T 网络（低通 T：$R, R, 2C$ 与高通 T：$C, C, R/2$ 并联，陷波频率 $f_0 = \frac{1}{2\pi RC}$）配同相跟随器构成；无源双 T 的 $Q = 0.25$（陷波太宽），将双 T 公共接地端改接至输出分压正反馈（反馈系数 $k < 1$）后，品质因数提升为：
 
-$$
-Q = \frac{1}{4(1 - k)}
-$$
+        $$
+        Q = \frac{1}{4(1 - k)}
+        $$
 
-    增大 $k$（靠近 $1$）可获得极尖锐的 $50\text{ Hz}$ 工频陷波谷。
+        增大 $k$（靠近 $1$）可获得极尖锐的 $50\text{ Hz}$ 工频陷波谷。
 - **高阶扩展**：$N$ 阶滤波器通常分解为 $\lfloor N/2 \rfloor$ 个二阶节（奇数阶另加一阶节）直接**级联**，每节独立分配归一化 $Q_i$（不可简单将多个相同巴特沃斯节串联）。
 
 ---
@@ -122,15 +150,15 @@ $$
 1. **等效电阻原理**：由两相不交叠高频时钟 $\phi_1, \phi_2$（时钟频率 $f_c = 1/T_c \gg f_{\text{signal}}$）交替控制两个 MOS 开关，在每个时钟周期 $T_c$ 内，电容 $C_S$ 先接节点 1 充电至 $v_1$，再切换至节点 2 放电至 $v_2$，每周期净转移电荷 $\Delta q = C_S(v_1 - v_2)$。
 2. **等效阻值与特征频率**：
 
-$$
-I_{\text{avg}} = \frac{\Delta q}{T_c} = f_c C_S (v_1 - v_2) \implies R_{\text{eq}} = \frac{v_1 - v_2}{I_{\text{avg}}} = \frac{1}{f_c C_S}
-$$
+    $$
+    I_{\text{avg}} = \frac{\Delta q}{T_c} = f_c C_S (v_1 - v_2) \implies R_{\text{eq}} = \frac{v_1 - v_2}{I_{\text{avg}}} = \frac{1}{f_c C_S}
+    $$
 
-   代入一阶积分器/滤波器时间常数得：
+    代入一阶积分器/滤波器时间常数得：
 
-$$
-\omega_0 = \frac{1}{R_{\text{eq}} C} = f_c \frac{C_S}{C}
-$$
+    $$
+    \omega_0 = \frac{1}{R_{\text{eq}} C} = f_c \frac{C_S}{C}
+    $$
 
 3. **工程优势与局限**：MOS 工艺下片上电容**比值** $C_S/C$ 精度可达 $0.1\%$ 以内且温漂抵消；只需改变时钟频率 $f_c$ 即可实现**数字程控调谐截止频率**。缺点是属于离散时间采样系统，前端需加模拟抗混叠滤波，后端需加平滑滤波去除时钟馈通噪声。
 
@@ -144,15 +172,15 @@ $$
 
 1. **自激振荡平衡条件（巴克豪森准则）**：
 
-$$
-\dot{A}(j\omega_0)\dot{F}(j\omega_0) = 1 \iff \begin{cases} \lvert \dot{A}(j\omega_0)\dot{F}(j\omega_0) \rvert = 1 & \text{（幅值平衡条件）} \\ \varphi_A(\omega_0) + \varphi_F(\omega_0) = 2n\pi \quad (n = 0, \pm 1, \pm 2, \dots) & \text{（相位平衡条件，即正反馈）} \end{cases}
-$$
+    $$
+    \dot{A}(j\omega_0)\dot{F}(j\omega_0) = 1 \iff \begin{cases} \lvert \dot{A}(j\omega_0)\dot{F}(j\omega_0) \rvert = 1 & \text{（幅值平衡条件）} \\ \varphi_A(\omega_0) + \varphi_F(\omega_0) = 2n\pi \quad (n = 0, \pm 1, \pm 2, \dots) & \text{（相位平衡条件，即正反馈）} \end{cases}
+    $$
 
 2. **起振条件**：为使初始微弱噪声能够自我增长，起振瞬间必须满足：
 
-$$
-\lvert \dot{A}(j\omega_0)\dot{F}(j\omega_0) \rvert > 1 \quad \text{且} \quad \varphi_A(\omega_0) + \varphi_F(\omega_0) = 2n\pi
-$$
+    $$
+    \lvert \dot{A}(j\omega_0)\dot{F}(j\omega_0) \rvert > 1 \quad \text{且} \quad \varphi_A(\omega_0) + \varphi_F(\omega_0) = 2n\pi
+    $$
 
 3. **稳幅原理**：随振荡幅值增大，非线性稳幅元件使 $\lvert \dot{A}\dot{F} \rvert$ 从大于 $1$ 自动平滑回落至 $1$；若仅靠放大器进入饱和/截止区限幅，则输出正弦波会产生严重削波失真。
 
@@ -173,27 +201,40 @@ $$
 
 文氏电桥（Wien Bridge）是最经典的低频（$1\text{ Hz}\sim 1\text{ MHz}$）RC 正弦波振荡电路，由 **RC 串并联选频正反馈网络**与**同相比例放大电路**组成。
 
-1. **选频网络特性**：设串联臂与并联臂均为 $R$、$C$，串联阻抗 $Z_s = R + \frac{1}{j\omega C}$，并联阻抗 $Z_p = R \parallel \frac{1}{j\omega C} = \frac{R}{1 + j\omega RC}$，反馈系数为：
+1. **选频网络特性完整推导（康华光第 7 版 §10.6.1）**：
+    设串联臂阻抗 $Z_s = R + \dfrac{1}{j\omega C}$，并联臂阻抗 $Z_p = R \parallel \dfrac{1}{j\omega C} = \dfrac{R}{1 + j\omega RC}$（即 $Y_p = \dfrac{1}{Z_p} = \dfrac{1}{R} + j\omega C$）。计算比值 $\dfrac{Z_s}{Z_p}$：
 
-$$
-\dot{F}(j\omega) = \frac{Z_p}{Z_s + Z_p} = \frac{1}{3 + j\left(\omega RC - \frac{1}{\omega RC}\right)}
-$$
+    $$
+    \frac{Z_s}{Z_p} = Z_s Y_p = \left(R + \frac{1}{j\omega C}\right)\left(\frac{1}{R} + j\omega C\right) = 1 + j\omega RC + \frac{1}{j\omega RC} + 1 = 2 + j\left(\omega RC - \frac{1}{\omega RC}\right)
+    $$
 
-   - 令虚部为零得振荡频率：
+    代入分压公式即得反馈系数 $\dot{F}(j\omega)$（令 $\omega_0 = \dfrac{1}{RC}$）：
 
-$$
-\omega_0 = \frac{1}{RC}, \qquad f_0 = \frac{1}{2\pi RC}
-$$
+    $$
+    \dot{F}(j\omega) = \frac{Z_p}{Z_s + Z_p} = \frac{1}{1 + \dfrac{Z_s}{Z_p}} = \frac{1}{3 + j\left(\omega RC - \dfrac{1}{\omega RC}\right)} = \frac{1}{3 + j\left(\dfrac{\omega}{\omega_0} - \dfrac{\omega_0}{\omega}\right)}
+    $$
 
-   - 在 $\omega = \omega_0$ 处：$\lvert \dot{F}(j\omega_0) \rvert = \frac{1}{3}$（最大值），$\varphi_F(\omega_0) = 0^\circ$（同相）。
+    拆分出幅频响应与相频响应：
+
+    $$
+    \lvert \dot{F}(j\omega) \rvert = \frac{1}{\sqrt{9 + \left(\dfrac{\omega}{\omega_0} - \dfrac{\omega_0}{\omega}\right)^2}}, \qquad \varphi_F(\omega) = -\arctan\left[\frac{1}{3}\left(\frac{\omega}{\omega_0} - \frac{\omega_0}{\omega}\right)\right]
+    $$
+
+    - 令虚部为零（$\varphi_F(\omega_0) = 0^\circ$）得振荡频率：
+
+        $$
+        \omega_0 = \frac{1}{RC}, \qquad f_0 = \frac{1}{2\pi RC}
+        $$
+
+    - 在 $\omega = \omega_0$ 处：分母虚部为零，$\lvert \dot{F}(j\omega_0) \rvert = \dfrac{1}{3}$ 取得唯一最大值，且相移 $\varphi_F(\omega_0) = 0^\circ$（同相）。
 2. **放大与起振条件**：因 $\varphi_F = 0^\circ$，需接同相放大器（$\varphi_A = 0^\circ$），其电压增益 $A_v = 1 + \frac{R_f}{R_1}$。
-   - **起振条件**：$A_v \cdot \frac{1}{3} > 1 \implies A_v > 3 \implies R_f > 2 R_1$。
+    - **起振条件**：$A_v \cdot \frac{1}{3} > 1 \implies A_v > 3 \implies R_f > 2 R_1$。
 3. **常用稳幅方案**：
-   - **双向并联二极管稳幅**：将 $R_f$ 拆为 $R_{f1} + (R_{f2} \parallel D_1 \parallel D_2)$（两二极管反并联）。起振时输出小、二极管截止，$A_v = 1 + \frac{R_{f1}+R_{f2}}{R_1} > 3$；幅值升至二极管导通后，其动态电阻减小使等效反馈电阻下降，自动将 $A_v$ 稳定在 $3$。
-   - **热敏电阻稳幅**：$R_1$ 采用正温度系数（PTC）热敏电阻（或小灯泡），或 $R_f$ 采用负温度系数（NTC）热敏电阻。因热惯性远大于信号周期，可实现极低总谐波失真（THD）的平滑稳幅。
+    - **双向并联二极管稳幅**：将 $R_f$ 拆为 $R_{f1} + (R_{f2} \parallel D_1 \parallel D_2)$（两二极管反并联）。起振时输出小、二极管截止，$A_v = 1 + \frac{R_{f1}+R_{f2}}{R_1} > 3$；幅值升至二极管导通后，其动态电阻减小使等效反馈电阻下降，自动将 $A_v$ 稳定在 $3$。
+    - **热敏电阻稳幅**：$R_1$ 采用正温度系数（PTC）热敏电阻（或小灯泡），或 $R_f$ 采用负温度系数（NTC）热敏电阻。因热惯性远大于信号周期，可实现极低总谐波失真（THD）的平滑稳幅。
 4. **调频方式与 RC 移相式对比**：
-   - 文氏电桥通过**同轴双联电位器**同步调节两个 $R$（连续微调），并通过波段开关同步切换两个 $C$（粗调档位），可在宽频带内保持起振条件不变。
-   - 另一种 **RC 移相式振荡器**采用三节相同 RC 网络级联提供 $180^\circ$ 相移并配合反相放大器（$180^\circ$），其振荡频率为 $f_0 = \frac{1}{2\pi\sqrt{6}RC}$，起振需 $\lvert A_v \rvert > 29$；因调频须三联同步且选频性不如文氏电桥，仅适用于固定单频低成本振荡。
+    - 文氏电桥通过**同轴双联电位器**同步调节两个 $R$（连续微调），并通过波段开关同步切换两个 $C$（粗调档位），可在宽频带内保持起振条件不变。
+    - 另一种 **RC 移相式振荡器**采用三节相同 RC 网络级联提供 $180^\circ$ 相移并配合反相放大器（$180^\circ$），其振荡频率为 $f_0 = \frac{1}{2\pi\sqrt{6}RC}$，起振需 $\lvert A_v \rvert > 29$；因调频须三联同步且选频性不如文氏电桥，仅适用于固定单频低成本振荡。
 
 ---
 
@@ -220,7 +261,20 @@ $$
 在三点式 LC 振荡电路的交流等效回路中，三个纯电抗 $X_{be}, X_{ce}, X_{cb}$ 首尾成环连接晶体管三极（对 FET 则对应 $g, s, d$）：
 
 - **判别口诀**：接发射极 $e$（或源极 $s$）的两个电抗 $X_{be}$ 与 $X_{ce}$ 必须**同性质**（同为电感或同为电容），另一电抗 $X_{cb}$ 必须与它们**异性质**。
-- 物理依据：保证反馈信号与输入信号相位相同，满足相位平衡条件 $\varphi_A + \varphi_F = 2n\pi$。
+- **相位平衡严格代数证明**：
+    1. 回路串联谐振时总电抗为零：
+
+        $$
+        X_{be} + X_{ce} + X_{cb} = 0
+        $$
+
+    2. 以发射极 $e$ 为参考电位，晶体管处于共射放大态（$\varphi_A = 180^\circ$）。输出电压取自集-射间 $\dot{V}_o = \dot{V}_{ce}$，反馈电压取自基-射间 $\dot{V}_f = \dot{V}_{be}$。忽略输入分流时，回路环流 $\dot{I}$ 依次流过 $X_{ce}$（从 $c\to e$）和 $X_{be}$（从 $e\to b$），故 $\dot{V}_{ce} = j X_{ce} \dot{I}$、$\dot{V}_{be} = -j X_{be} \dot{I}$，反馈系数为：
+
+        $$
+        \dot{F} = \frac{\dot{V}_f}{\dot{V}_o} = \frac{\dot{V}_{be}}{\dot{V}_{ce}} = -\frac{X_{be}}{X_{ce}}
+        $$
+
+    3. 为满足正反馈相位条件 $\varphi_A + \varphi_F = 360^\circ$，因 $\varphi_A = 180^\circ$，必要求 $\varphi_F = 180^\circ$，即 $\dot{F} < 0 \implies \dfrac{X_{be}}{X_{ce}} > 0$，因此 **$X_{be}$ 与 $X_{ce}$ 必须同号（同性质）**；再代入谐振方程 $X_{cb} = -(X_{be} + X_{ce})$，必得 **$X_{cb}$ 与二者异号（异性质）**，严格证毕“射同余异”！
 
 ### 3. 石英晶体的串/并联谐振与稳频机理
 
@@ -229,20 +283,25 @@ $$
   <figcaption>图 10-5 石英晶体谐振器的电抗—频率特性曲线（fs 与 fp 间感性稳频区）</figcaption>
 </figure>
 
-- **等效电路**：动态串联支路 $L_q, C_q, r_q$ 与静电容 $C_0$ 并联（典型 $C_q \ll C_0$）。
-- **两个固有谐振频率**：
+- **等效电路与电抗 $X(\omega)$ 严格推导**：动态串联支路 $L_q, C_q, r_q$ 与静电容 $C_0$ 并联（典型 $C_q \ll C_0$）。忽略极小损耗电阻 $r_q$，设 $Z_1 = j\omega L_q + \dfrac{1}{j\omega C_q} = \dfrac{1 - \omega^2 L_q C_q}{j\omega C_q}$、$Z_0 = \dfrac{1}{j\omega C_0}$，并联总阻抗为：
 
-$$
-f_s = \frac{1}{2\pi\sqrt{L_q C_q}}, \qquad f_p = \frac{1}{2\pi\sqrt{L_q \frac{C_q C_0}{C_q + C_0}}} = f_s\sqrt{1 + \frac{C_q}{C_0}} \approx f_s
-$$
+    $$
+    Z(j\omega) = \frac{Z_1 Z_0}{Z_1 + Z_0} = \frac{\dfrac{1-\omega^2 L_q C_q}{j\omega C_q}\cdot\dfrac{1}{j\omega C_0}}{\dfrac{1-\omega^2 L_q C_q}{j\omega C_q} + \dfrac{1}{j\omega C_0}} = \frac{1}{j\omega C_0}\cdot\frac{1 - \omega^2 L_q C_q}{1 + \dfrac{C_q}{C_0} - \omega^2 L_q C_q}
+    $$
 
-- **电抗随频率的三区间规律**：
-  1. $f < f_s$：呈容性；
-  2. **$f_s < f < f_p$**：极窄频带内呈**感性**（斜率极大，频稳核心区）；
-  3. $f > f_p$：呈容性。
+    令串联谐振角频率 $\omega_s = \dfrac{1}{\sqrt{L_q C_q}}$、并联谐振角频率 $\omega_p = \sqrt{\dfrac{1 + C_q/C_0}{L_q C_q}} = \omega_s\sqrt{1 + \dfrac{C_q}{C_0}}$，化简得纯电抗 $Z(j\omega) = j X(\omega)$：
+
+    $$
+    X(\omega) = -\frac{1}{\omega C_0}\cdot\frac{\omega^2 - \omega_s^2}{\omega^2 - \omega_p^2}, \qquad f_s = \frac{1}{2\pi\sqrt{L_q C_q}}, \qquad f_p = f_s\sqrt{1 + \frac{C_q}{C_0}} \approx f_s
+    $$
+
+- **由 $X(\omega)$ 符号直接判定三区间特性**：
+    1. $f < f_s$（分子 $<0$、分母 $<0$）：$X(\omega) < 0$，呈容性；
+    2. **$f_s < f < f_p$**（分子 $>0$、分母 $<0$）：$X(\omega) > 0$，在极窄频带内呈**感性**（斜率极大，频稳核心区）；
+    3. $f > f_p$（分子 $>0$、分母 $>0$）：$X(\omega) < 0$，呈容性。
 - **两种应用形式**：
-  - **并联型晶体振荡器**：晶体取代电容三点式中的电感 $L$，工作于 $f_s < f_0 < f_p$ 的感性窄带内（如单片机常用皮尔斯 Pierce 晶振）。
-  - **串联型晶体振荡器**：晶体串联于正反馈通路，工作于 $f_0 = f_s$，谐振时阻抗最小（仅 $r_q$）正反馈最强，偏离则失谐停振。
+    - **并联型晶体振荡器**：晶体取代电容三点式中的电感 $L$，工作于 $f_s < f_0 < f_p$ 的感性窄带内（如单片机常用皮尔斯 Pierce 晶振）。
+    - **串联型晶体振荡器**：晶体串联于正反馈通路，工作于 $f_0 = f_s$，谐振时阻抗最小（仅 $r_q$）正反馈最强，偏离则失谐停振。
 
 ---
 
@@ -264,15 +323,15 @@ $$
 
 - **单限比较器**：运放开环工作，输入 $v_i$ 与单一参考电平 $V_{\text{REF}}$ 比较。灵敏度高，但当 $v_i$ 在 $V_{\text{REF}}$ 附近叠加工频/热噪声时，输出会产生高频抖动误翻转。
 - **滞回比较器（施密特触发器）**：在运放输出端与**同相输入端**间引入正反馈电阻网络，产生上下两个不同翻转阈值 $V_{TH}$ 与 $V_{TL}$，回差宽度 $\Delta V_T = V_{TH} - V_{TL}$ 有效屏蔽幅值小于 $\Delta V_T$ 的干扰噪声。
-  - 典型**反相输入滞回比较器**（$v_i$ 接反相端，同相端由 $R_1$ 接 $V_{\text{REF}}$、$R_2$ 接输出 $v_o = \pm V_Z$）：
-    由叠加定理得 $v_+ = \frac{R_2}{R_1+R_2}V_{\text{REF}} + \frac{R_1}{R_1+R_2}v_o$，令 $v_- = v_+$ 得：
+    - 典型**反相输入滞回比较器**（$v_i$ 接反相端，同相端由 $R_1$ 接 $V_{\text{REF}}$、$R_2$ 接输出 $v_o = \pm V_Z$）：
+        由叠加定理得 $v_+ = \frac{R_2}{R_1+R_2}V_{\text{REF}} + \frac{R_1}{R_1+R_2}v_o$，令 $v_- = v_+$ 得：
 
-$$
-V_{TH} = \frac{R_2 V_{\text{REF}} + R_1 V_Z}{R_1+R_2}, \qquad V_{TL} = \frac{R_2 V_{\text{REF}} - R_1 V_Z}{R_1+R_2}, \qquad \Delta V_T = \frac{2R_1}{R_1+R_2}V_Z
-$$
+        $$
+        V_{TH} = \frac{R_2 V_{\text{REF}} + R_1 V_Z}{R_1+R_2}, \qquad V_{TL} = \frac{R_2 V_{\text{REF}} - R_1 V_Z}{R_1+R_2}, \qquad \Delta V_T = \frac{2R_1}{R_1+R_2}V_Z
+        $$
 
-    特别地，当 $V_{\text{REF}} = 0$ 时阈值对称：$V_{TH,TL} = \pm F V_Z$，其中反馈系数 $F = \frac{R_1}{R_1+R_2}$。
-  - **电压传输特性（VTC）方向口诀**：画滞回环时，**反相输入滞回比较器**随 $v_i$ 增大输出由 $+V_Z$ 下跳至 $-V_Z$（回线呈**逆时针**方向）；**同相输入滞回比较器**随 $v_i$ 增大输出由 $-V_Z$ 上跳至 $+V_Z$（回线呈**顺时针**方向）。
+        特别地，当 $V_{\text{REF}} = 0$ 时阈值对称：$V_{TH,TL} = \pm F V_Z$，其中反馈系数 $F = \frac{R_1}{R_1+R_2}$。
+    - **电压传输特性（VTC）方向口诀**：画滞回环时，**反相输入滞回比较器**随 $v_i$ 增大输出由 $+V_Z$ 下跳至 $-V_Z$（回线呈**逆时针**方向）；**同相输入滞回比较器**随 $v_i$ 增大输出由 $-V_Z$ 上跳至 $+V_Z$（回线呈**顺时针**方向）。
 - **窗口比较器（双限比较器）**：由两个单限比较器并联经二极管“线或”或逻辑门组成，设定上下限参考电压 $V_{RH} > V_{RL}$。当 $v_i \in (V_{RL}, V_{RH})$ 时输出一种电平，越出窗口（$v_i > V_{RH}$ 或 $v_i < V_{RL}$）则翻转报警，广泛用于电压越界监控与 ADC 范围检测。
 
 ### 2. 方波（占空比可调）与三角波 / 锯齿波发生电路
@@ -285,11 +344,24 @@ $$
 由**反相输入滞回比较器**（$V_{\text{REF}}=0$，阈值 $\pm F V_Z$）与 **$R_f C$ 充放电延迟负反馈环路**组成：
 
 - 设 $v_o = +V_Z$ 时，$v_o$ 经 $R_f$ 对 $C$ 正向指数充电，初值 $v_C(0^+) = -FV_Z$、稳态终值 $v_C(\infty) = +V_Z$；当 $v_C$ 升至 $+FV_Z$ 时，比较器翻转为 $v_o = -V_Z$，随即反向放电至 $-FV_Z$，如此周而复始。
-- 由一阶 RC 三要素法 $v_C(t) = v_C(\infty) + [v_C(0^+) - v_C(\infty)]e^{-t/(R_f C)}$ 解出半周期 $\frac{T}{2}$，得方波周期：
+- **周期 $T$ 严格推导（一阶 RC 三要素法）**：
+    设 $t=0$ 时输出跳变至 $v_o = +V_Z$，电容初值 $v_C(0^+) = -FV_Z$、稳态终值 $v_C(\infty) = +V_Z$、时间常数 $\tau = R_f C$。由三要素公式写出正向充电曲线：
 
-$$
-T = 2 R_f C \ln\left(\frac{1 + F}{1 - F}\right) = 2 R_f C \ln\left(1 + \frac{2R_1}{R_2}\right)
-$$
+    $$
+    v_C(t) = v_C(\infty) + \big[v_C(0^+) - v_C(\infty)\big] e^{-t/(R_f C)} = V_Z - (1 + F) V_Z e^{-t/(R_f C)}
+    $$
+
+    经过半周期 $t = \dfrac{T}{2}$ 时，$v_C$ 恰好充至上阈值 $+FV_Z$ 触发翻转：
+
+    $$
+    F V_Z = V_Z - (1 + F) V_Z e^{-T/(2 R_f C)} \;\Longrightarrow\; e^{-T/(2 R_f C)} = \frac{1 - F}{1 + F} \;\Longrightarrow\; \frac{T}{2 R_f C} = \ln\left(\frac{1 + F}{1 - F}\right)
+    $$
+
+    代入 $F = \dfrac{R_1}{R_1 + R_2}$（故 $\dfrac{1+F}{1-F} = \dfrac{2R_1 + R_2}{R_2} = 1 + \dfrac{2R_1}{R_2}$），即得方波振荡周期：
+
+    $$
+    T = 2 R_f C \ln\left(\frac{1 + F}{1 - F}\right) = 2 R_f C \ln\left(1 + \frac{2R_1}{R_2}\right)
+    $$
 
 - **占空比可调改进**：在 $R_f$ 支路中利用两只反向并联二极管与电位器分离充电电阻 $R_{f1}$ 和放电电阻 $R_{f2}$，即可独立调节高/低电平持续时间。
 
@@ -301,17 +373,23 @@ $$
 </figure>
 
 - **三角波发生器**：将**同相输入滞回比较器**（$A_1$，输出方波 $v_{o1} = \pm V_Z$）与**反相积分电路**（$A_2$，输入电阻 $R$、积分电容 $C$，输出三角波 $v_{o2}$）首尾闭环连接。
-  - **阈值计算**：比较器 $A_1$ 反相端接地（$v_{-1} = 0$），同相端由 $R_1$ 接 $v_{o2}$、$R_2$ 接 $v_{o1}$，翻转条件 $v_{+1} = 0 \implies \frac{v_{o2}}{R_1} + \frac{v_{o1}}{R_2} = 0$，得三角波峰峰值翻转点：
+    - **阈值计算**：比较器 $A_1$ 反相端接地（$v_{-1} = 0$），同相端由 $R_1$ 接 $v_{o2}$、$R_2$ 接 $v_{o1}$，翻转条件 $v_{+1} = 0 \implies \frac{v_{o2}}{R_1} + \frac{v_{o1}}{R_2} = 0$，得三角波峰峰值翻转点：
 
-$$
-V_{TH,TL} = \pm \frac{R_1}{R_2} V_Z \qquad (\text{须 } R_1 < R_2 \text{ 防止积分器饱和})
-$$
+        $$
+        V_{TH,TL} = \pm \frac{R_1}{R_2} V_Z \qquad (\text{须 } R_1 < R_2 \text{ 防止积分器饱和})
+        $$
 
-  - **周期推导**：方波恒定输入使积分器线性斜坡变化，$\left\lvert \frac{\mathrm{d}v_{o2}}{\mathrm{d}t} \right\rvert = \frac{V_Z}{RC}$，半周期内电压变化量 $\Delta v_{o2} = 2\frac{R_1}{R_2}V_Z$，故：
+    - **周期完整推导**：在半周期 $0 \le t \le T/2$ 内，设方波输出恒为 $v_{o1} = -V_Z$，反相积分器输出从下阈值 $-\dfrac{R_1}{R_2}V_Z$ 线性上升至上阈值 $+\dfrac{R_1}{R_2}V_Z$：
 
-$$
-T = \frac{4 R_1}{R_2} R C, \qquad f_0 = \frac{R_2}{4 R_1 R C}
-$$
+        $$
+        v_{o2}(t) = v_{o2}(0) - \frac{1}{RC}\int_0^t (-V_Z)\,\mathrm{d}t = -\frac{R_1}{R_2}V_Z + \frac{V_Z}{RC} t
+        $$
+
+        令 $t = \dfrac{T}{2}$ 时 $v_{o2}(T/2) = +\dfrac{R_1}{R_2}V_Z$：
+
+        $$
+        \frac{V_Z}{RC}\cdot\frac{T}{2} = \frac{2R_1}{R_2}V_Z \;\Longrightarrow\; T = \frac{4 R_1}{R_2} R C, \qquad f_0 = \frac{1}{T} = \frac{R_2}{4 R_1 R C}
+        $$
 
 - **锯齿波发生器**：在反相积分器输入端引入二极管分流支路，使正向积分时间常数 $R_a C$ 与反向积分时间常数 $R_b C$ 相差悬殊（例如 $R_a \gg R_b$），三角波的一侧变为急剧回扫，即得线性锯齿波。
 
@@ -320,32 +398,32 @@ $$
 ## 典型解题思路与分析步骤
 
 1. **有源滤波器快速辨识与求解**：
-   - 先用“**高低频极端法**”（$f \to 0$ 电容开路，$f \to \infty$ 电容短路）秒判 LPF / HPF / BPF / BSF 类型。
-   - 利用理想运放“虚短、虚断”对独立节点列写 $s$ 域 KCL 方程，化为二阶标准分母 $s^2 + \frac{\omega_0}{Q}s + \omega_0^2$，直接读出 $\omega_0$ 与 $Q$。
+    - 先用“**高低频极端法**”（$f \to 0$ 电容开路，$f \to \infty$ 电容短路）秒判 LPF / HPF / BPF / BSF 类型。
+    - 利用理想运放“虚短、虚断”对独立节点列写 $s$ 域 KCL 方程，化为二阶标准分母 $s^2 + \frac{\omega_0}{Q}s + \omega_0^2$，直接读出 $\omega_0$ 与 $Q$。
 2. **正弦波振荡电路能否起振的判定（重点常考）**：
-   - **第一步（查直流通路）**：确认晶体管或运放具有正常直流偏置，能处于放大区。
-   - **第二步（查交流通路）**：画交流等效电路（电源、大电容短路，高频扼流圈开路），核对是否具备选频网络与反馈闭环。
-   - **第三步（判相位平衡）**：LC 三点式直接套口诀**“射同余异”**；变压器或 RC 电路采用**瞬时极性法**（断开反馈环路，假设输入端瞬时极性为“$+$”，逐级推演至反馈输出端，若回到断开点与原假设同相即为正反馈，满足相位平衡）。
-   - **第四步（核幅值条件）**：核算 $\lvert \dot{A}\dot{F} \rvert > 1$（如文氏电桥 $A_v > 3$）。
+    - **第一步（查直流通路）**：确认晶体管或运放具有正常直流偏置，能处于放大区。
+    - **第二步（查交流通路）**：画交流等效电路（电源、大电容短路，高频扼流圈开路），核对是否具备选频网络与反馈闭环。
+    - **第三步（判相位平衡）**：LC 三点式直接套口诀**“射同余异”**；变压器或 RC 电路采用**瞬时极性法**（断开反馈环路，假设输入端瞬时极性为“$+$”，逐级推演至反馈输出端，若回到断开点与原假设同相即为正反馈，满足相位平衡）。
+    - **第四步（核幅值条件）**：核算 $\lvert \dot{A}\dot{F} \rvert > 1$（如文氏电桥 $A_v > 3$）。
 3. **滞回比较器与非正弦振荡通用求解**：
-   - 确定输出高低限幅电平（$V_{OH}, V_{OL}$ 或 $\pm V_Z$） $\to$ 令 $v_+ = v_-$ 求翻转阈值 $V_{TH}, V_{TL}$ $\to$ 方波用一阶三要素指数公式、三角波用线性斜率 $\Delta t = \frac{C \Delta v}{I}$ 求周期 $T$。
+    - 确定输出高低限幅电平（$V_{OH}, V_{OL}$ 或 $\pm V_Z$） $\to$ 令 $v_+ = v_-$ 求翻转阈值 $V_{TH}, V_{TL}$ $\to$ 方波用一阶三要素指数公式、三角波用线性斜率 $\Delta t = \frac{C \Delta v}{I}$ 求周期 $T$。
 
 **典型例题速演**：已知反相输入方波发生器中输出限幅电压 $\pm V_Z = \pm 6\text{ V}$，同相正反馈电阻 $R_1 = 10\text{ k}\Omega$、$R_2 = 10\text{ k}\Omega$，充放电支路 $R_f = 20\text{ k}\Omega$、$C = 0.05\,\mu\text{F}$。求滞回阈值 $V_{TH}, V_{TL}$ 及方波振荡频率 $f_0$。
 
 - **解**：
-  1. 正反馈系数 $F = \frac{R_1}{R_1 + R_2} = \frac{10}{10 + 10} = 0.5$，故上下阈值电压为：
+    1. 正反馈系数 $F = \frac{R_1}{R_1 + R_2} = \frac{10}{10 + 10} = 0.5$，故上下阈值电压为：
 
-$$
-V_{TH} = +F V_Z = +3\text{ V}, \qquad V_{TL} = -F V_Z = -3\text{ V}, \qquad \Delta V_T = 6\text{ V}
-$$
+        $$
+        V_{TH} = +F V_Z = +3\text{ V}, \qquad V_{TL} = -F V_Z = -3\text{ V}, \qquad \Delta V_T = 6\text{ V}
+        $$
 
-  2. 时间常数 $\tau = R_f C = 20\times 10^3 \times 0.05\times 10^{-6} = 1\text{ ms}$，代入周期公式：
+    2. 时间常数 $\tau = R_f C = 20\times 10^3 \times 0.05\times 10^{-6} = 1\text{ ms}$，代入周期公式：
 
-$$
-T = 2 R_f C \ln\left(1 + \frac{2R_1}{R_2}\right) = 2 \times 1\text{ ms} \times \ln 3 \approx 2.197\text{ ms}
-$$
+        $$
+        T = 2 R_f C \ln\left(1 + \frac{2R_1}{R_2}\right) = 2 \times 1\text{ ms} \times \ln 3 \approx 2.197\text{ ms}
+        $$
 
-  3. 振荡频率 $f_0 = \frac{1}{T} \approx 455\text{ Hz}$。
+    3. 振荡频率 $f_0 = \frac{1}{T} \approx 455\text{ Hz}$。
 
 !!! warning "高频易错点"
     1. **Sallen-Key 二阶滤波增益上限**：等元件 Sallen-Key 低通/高通中 $Q = \frac{1}{3 - A_{vp}}$，通带增益**必须严格小于 $3$**，等于或大于 $3$ 会自激振荡，不能当作滤波器工作。

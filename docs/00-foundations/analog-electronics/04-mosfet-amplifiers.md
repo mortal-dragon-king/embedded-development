@@ -15,9 +15,9 @@
 ### 4.1.1 N 沟道增强型 MOSFET 的结构、符号与工作原理
 
 1. **物理结构与国标符号**：
-   - 在一块低掺杂 P 型硅衬底上扩散出两个高掺杂 $\mathrm{N}^+$ 区，分别引出**源极（Source, $s$）**和**漏极（Drain, $d$）**；在两区之间的表面覆盖一层极薄的 $\mathrm{SiO_2}$ 绝缘层（厚度 $t_{ox}$），其上淀积金属铝或重掺杂多晶硅作为**栅极（Gate, $g$）**，衬底引出第四电极 **B（Bulk/Substrate）**。
-   - 沟道长度记为 $L$、沟道宽度记为 $W$（集成工艺通常 $W > L$）。
-   - **国标符号判读**：栅极与沟道间断开表示绝缘；**虚线沟道**表示增强型（$v_{GS}=0$ 时无导电沟道）；**衬底箭头方向由 P 指向 N**（箭头指向沟道为 N 沟道，背离沟道为 P 沟道）；实际分立管常在内部将源极 $s$ 与衬底 $B$ 短接。
+    - 在一块低掺杂 P 型硅衬底上扩散出两个高掺杂 $\mathrm{N}^+$ 区，分别引出**源极（Source, $s$）**和**漏极（Drain, $d$）**；在两区之间的表面覆盖一层极薄的 $\mathrm{SiO_2}$ 绝缘层（厚度 $t_{ox}$），其上淀积金属铝或重掺杂多晶硅作为**栅极（Gate, $g$）**，衬底引出第四电极 **B（Bulk/Substrate）**。
+    - 沟道长度记为 $L$、沟道宽度记为 $W$（集成工艺通常 $W > L$）。
+    - **国标符号判读**：栅极与沟道间断开表示绝缘；**虚线沟道**表示增强型（$v_{GS}=0$ 时无导电沟道）；**衬底箭头方向由 P 指向 N**（箭头指向沟道为 N 沟道，背离沟道为 P 沟道）；实际分立管常在内部将源极 $s$ 与衬底 $B$ 短接。
 
 <figure class="ed-figure" markdown="span">
   ![图 4-1 N 沟道增强型 MOSFET 剖面结构与国标电路符号](../../assets/analog/ch04/c04-01-nmos-struct-sym.png)
@@ -25,16 +25,20 @@
 </figure>
 
 2. **工作原理（双电压控制机理）**：
-   - **$v_{GS}$ 对导电沟道的控制（$v_{DS}=0$ 时）**：
-     - $v_{GS} \le 0$：栅极排斥电子、吸引空穴在表面形成空穴积累层，无导电沟道，$i_D = 0$。
-     - $0 < v_{GS} < V_{TN}$：栅极正电场排斥表面空穴形成耗尽层，但尚未产生足够自由电子形成连续反型层，$i_D = 0$。
-     - $v_{GS} \ge V_{TN}$：表面吸引大量自由电子形成 N 型**反型层（感生导电沟道）**，将源、漏两 $\mathrm{N}^+$ 区连通；$V_{TN}$ 称为**开启电压（阈值电压）**。$v_{GS}$ 越大，感生沟道越厚、电导越大。
-   - **$v_{DS}$ 对沟道与预夹断的控制（$v_{GS} > V_{TN}$ 固定时）**：
-     - 施加较小 $v_{DS} > 0$：电子由源极向漏极漂移形成漏极电流 $i_D$。沿沟道电位从 $0$（源端）线性升高到 $v_{DS}$（漏端），栅-沟道压降从源端 $v_{GS}$ 递减到漏端 $v_{GD} = v_{GS} - v_{DS}$，沟道呈**楔形分布**。
-     - **预夹断临界条件**：当 $v_{DS}$ 增大到使漏端净栅压恰好等于开启电压，即
-       $$v_{GD} = v_{GS} - v_{DS} = V_{TN} \quad \Longleftrightarrow \quad v_{DS} = v_{GS} - V_{TN}$$
-       紧靠漏极处沟道厚度趋近于零，称为**预夹断**。
-     - **饱和/恒流机理**：当 $v_{DS} > v_{GS} - V_{TN}$ 后，夹断点向源极微移形成夹断区，超出 $(v_{GS}-V_{TN})$ 的漏压几乎全部降落在夹断区上，沟道未夹断段的电压降维持 $(v_{GS}-V_{TN})$ 基本不变，因此 $i_D$ 不再随 $v_{DS}$ 显著增长而趋于**恒流（饱和）**，几乎仅受控于 $v_{GS}$。
+    - **$v_{GS}$ 对导电沟道的控制（$v_{DS}=0$ 时）**：
+    - $v_{GS} \le 0$：栅极排斥电子、吸引空穴在表面形成空穴积累层，无导电沟道，$i_D = 0$。
+    - $0 < v_{GS} < V_{TN}$：栅极正电场排斥表面空穴形成耗尽层，但尚未产生足够自由电子形成连续反型层，$i_D = 0$。
+    - $v_{GS} \ge V_{TN}$：表面吸引大量自由电子形成 N 型**反型层（感生导电沟道）**，将源、漏两 $\mathrm{N}^+$ 区连通；$V_{TN}$ 称为**开启电压（阈值电压）**。$v_{GS}$ 越大，感生沟道越厚、电导越大。
+    - **$v_{DS}$ 对沟道与预夹断的控制（$v_{GS} > V_{TN}$ 固定时）**：
+    - 施加较小 $v_{DS} > 0$：电子由源极向漏极漂移形成漏极电流 $i_D$。沿沟道电位从 $0$（源端）线性升高到 $v_{DS}$（漏端），栅-沟道压降从源端 $v_{GS}$ 递减到漏端 $v_{GD} = v_{GS} - v_{DS}$，沟道呈**楔形分布**。
+    - **预夹断临界条件**：当 $v_{DS}$ 增大到使漏端净栅压恰好等于开启电压，即
+
+        $$
+        v_{GD} = v_{GS} - v_{DS} = V_{TN} \quad \Longleftrightarrow \quad v_{DS} = v_{GS} - V_{TN}
+        $$
+
+        紧靠漏极处沟道厚度趋近于零，称为**预夹断**。
+    - **饱和/恒流机理**：当 $v_{DS} > v_{GS} - V_{TN}$ 后，夹断点向源极微移形成夹断区，超出 $(v_{GS}-V_{TN})$ 的漏压几乎全部降落在夹断区上，沟道未夹断段的电压降维持 $(v_{GS}-V_{TN})$ 基本不变，因此 $i_D$ 不再随 $v_{DS}$ 显著增长而趋于**恒流（饱和）**，几乎仅受控于 $v_{GS}$。
 
 3. **三大工作区大信号方程与特性曲线**：
 
@@ -45,7 +49,10 @@
 | **饱和区**（恒流区/线性放大区） | $v_{GS} > V_{TN}$ 且 $v_{DS} \ge v_{GS} - V_{TN}$ | $i_D = K_n(v_{GS}-V_{TN})^2 = I_{DO}\left(\dfrac{v_{GS}}{V_{TN}} - 1\right)^2$ | 理想情况下 $i_D$ 仅受 $v_{GS}$ 平方律控制，**线性放大必须工作于此区** |
 
 其中**电导常数** $K_n$ 与本征电导因子 $K_n'$ 定义为（单位：$\mathrm{mA/V^2}$ 或 $\mathrm{\mu A/V^2}$）：
-$$K_n = \frac{1}{2}\mu_n C_{ox}\frac{W}{L} = \frac{1}{2}K_n'\frac{W}{L}, \qquad I_{DO} = K_n V_{TN}^2 \quad (\text{即 } v_{GS}=2V_{TN}\text{ 时的饱和漏极电流})$$
+
+$$
+K_n = \frac{1}{2}\mu_n C_{ox}\frac{W}{L} = \frac{1}{2}K_n'\frac{W}{L}, \qquad I_{DO} = K_n V_{TN}^2 \quad (\text{即 } v_{GS}=2V_{TN}\text{ 时的饱和漏极电流})
+$$
 
 <figure class="ed-figure" markdown="span">
   ![图 4-2 N 沟道增强型 MOSFET 转移特性与输出特性曲线对应关系](../../assets/analog/ch04/c04-02-nmos-iv-transfer.png)
@@ -62,7 +69,10 @@ $$K_n = \frac{1}{2}\mu_n C_{ox}\frac{W}{L} = \frac{1}{2}K_n'\frac{W}{L}, \qquad 
 - **$v_{GS} = 0$**：仍存在饱和漏极电流 $I_{DSS}$；
 - **$V_P < v_{GS} < 0$**：沟道变窄，$i_D$ 减小；当 $v_{GS} \le V_P$（$V_P < 0$ 称为**夹断电压**）时，沟道完全消失，$i_D = 0$。
 - **饱和区转移方程**（兼顾两种写法）：
-  $$i_D = I_{DSS}\left(1 - \frac{v_{GS}}{V_P}\right)^2 = K_n(v_{GS} - V_P)^2, \qquad K_n = \frac{I_{DSS}}{V_P^2}$$
+
+    $$
+    i_D = I_{DSS}\left(1 - \frac{v_{GS}}{V_P}\right)^2 = K_n(v_{GS} - V_P)^2, \qquad K_n = \frac{I_{DSS}}{V_P^2}
+    $$
 
 <figure class="ed-figure" markdown="span">
   ![图 4-3 N 沟道耗尽型 MOSFET 结构、国标符号与输出/转移特性曲线](../../assets/analog/ch04/c04-03-dmos-curves.png)
@@ -88,12 +98,19 @@ P 沟道 MOSFET 在 N 型衬底上制作 $\mathrm{P}^+$ 源漏区，导电载流
 ### 4.1.4 沟道长度调制等四种重要物理效应
 
 1. **沟道长度调制效应（Channel-Length Modulation）**：
-   - 预夹断后，$v_{DS}$ 继续增大使夹断区向源极延伸，有效沟道长度 $L_{\text{eff}}$ 略微缩短，导致饱和区输出特性曲线并非完全水平而是**略微上翘**。
-   - **修正饱和区方程**：
-     $$i_D = K_n(v_{GS} - V_{TN})^2 (1 + \lambda v_{DS})$$
-     其中 $\lambda$ 为**沟道长度调制系数**（$\lambda \approx \dfrac{0.1}{L}$，单位 $\mathrm{V}^{-1}$，$L$ 取 $\mathrm{\mu m}$）。将各条饱和区斜线向左反向延长，交于横轴一点 $-V_A = -1/\lambda$，$V_A$ 称为**厄利电压（Early 电压）**。
-   - **小信号输出电阻**：
-     $$r_{ds} = \left.\frac{\partial v_{DS}}{\partial i_D}\right|_{v_{GS}=\text{const}} = \frac{1}{\lambda K_n(V_{GSQ}-V_{TN})^2} \approx \frac{1}{\lambda I_{DQ}} = \frac{V_A}{I_{DQ}}$$
+    - 预夹断后，$v_{DS}$ 继续增大使夹断区向源极延伸，有效沟道长度 $L_{\text{eff}}$ 略微缩短，导致饱和区输出特性曲线并非完全水平而是**略微上翘**。
+    - **修正饱和区方程**：
+
+        $$
+        i_D = K_n(v_{GS} - V_{TN})^2 (1 + \lambda v_{DS})
+        $$
+
+        其中 $\lambda$ 为**沟道长度调制系数**（$\lambda \approx \dfrac{0.1}{L}$，单位 $\mathrm{V}^{-1}$，$L$ 取 $\mathrm{\mu m}$）。将各条饱和区斜线向左反向延长，交于横轴一点 $-V_A = -1/\lambda$，$V_A$ 称为**厄利电压（Early 电压）**。
+    - **小信号输出电阻**：
+
+        $$
+        r_{ds} = \left.\frac{\partial v_{DS}}{\partial i_D}\right|_{v_{GS}=\text{const}} = \frac{1}{\lambda K_n(V_{GSQ}-V_{TN})^2} \approx \frac{1}{\lambda I_{DQ}} = \frac{V_A}{I_{DQ}}
+        $$
 
 <figure class="ed-figure" markdown="span">
   ![图 4-5 沟道长度调制效应、厄利电压 VA 与输出电阻 rds 几何意义](../../assets/analog/ch04/c04-05-channel-mod.png)
@@ -101,12 +118,12 @@ P 沟道 MOSFET 在 N 型衬底上制作 $\mathrm{P}^+$ 源漏区，导电载流
 </figure>
 
 2. **衬底调制效应（体效应，Body Effect）**：
-   - 集成电路中常将所有 NMOS 衬底统一接最低电位（$-V_{SS}$ 或地），当某管源极电位高于衬底（即 $v_{BS} < 0$）时，源-衬底 PN 结反偏加深，耗尽层变宽，开启电压 $V_{TN}$ 随 $|v_{BS}|$ 增大而升高，转移特性曲线向右平移。
+    - 集成电路中常将所有 NMOS 衬底统一接最低电位（$-V_{SS}$ 或地），当某管源极电位高于衬底（即 $v_{BS} < 0$）时，源-衬底 PN 结反偏加深，耗尽层变宽，开启电压 $V_{TN}$ 随 $|v_{BS}|$ 增大而升高，转移特性曲线向右平移。
 3. **温度效应**：
-   - 温度升高时，阈值电压 $|V_{TN}|$（约 $-2\,\mathrm{mV/^\circ C}$）和电导常数 $K_n$（载流子迁移率 $\mu_n$ 下降）均减小；在较大电流下 $K_n$ 下降占主导，导致 $I_D$ 随温度升高而**减小**（**负温度系数**），因此功率 MOSFET 不易发生热击穿，可直接并联扩流。
+    - 温度升高时，阈值电压 $|V_{TN}|$（约 $-2\,\mathrm{mV/^\circ C}$）和电导常数 $K_n$（载流子迁移率 $\mu_n$ 下降）均减小；在较大电流下 $K_n$ 下降占主导，导致 $I_D$ 随温度升高而**减小**（**负温度系数**），因此功率 MOSFET 不易发生热击穿，可直接并联扩流。
 4. **击穿效应**：
-   - **漏衬雪崩击穿**：$v_{DS}$ 超过 $V_{(BR)DS}$ 导致漏-衬底反偏 PN 结雪崩击穿；
-   - **栅氧静电击穿**：$\mathrm{SiO_2}$ 绝缘层极薄（几纳米至几十纳米），几伏至几十伏的感应静电即可将其永久击穿，因此分立 MOSFET 内部常集成齐纳保护二极管。
+    - **漏衬雪崩击穿**：$v_{DS}$ 超过 $V_{(BR)DS}$ 导致漏-衬底反偏 PN 结雪崩击穿；
+    - **栅氧静电击穿**：$\mathrm{SiO_2}$ 绝缘层极薄（几纳米至几十纳米），几伏至几十伏的感应静电即可将其永久击穿，因此分立 MOSFET 内部常集成齐纳保护二极管。
 
 ---
 
@@ -132,12 +149,16 @@ P 沟道 MOSFET 在 N 型衬底上制作 $\mathrm{P}^+$ 源漏区，导电载流
 要使增强型 NMOS 管对微弱交流信号 $v_i$ 实现不失真放大，必须同时解决两大问题：**建立合适的静态工作点 $Q$**（使管子始终处于饱和区）以及 **实现信号的无损输入与电压放大输出**：
 
 1. **各元件作用**：
-   - **偏置电源 $V_{GG}$**：在栅-源间提供直流偏压，保证 $V_{GSQ} > V_{TN}$ 且静态工作点满足 $V_{GG} \gg |v_i|$，使输入交流信号“驮载”在直流偏压之上。
-   - **漏极电源 $V_{DD}$**：保证 $V_{DSQ} > V_{GSQ} - V_{TN}$ 处于饱和区，同时为输出信号提供能量来源。
-   - **漏极电阻 $R_d$**：将管子受控变化的漏极电流 $\Delta i_D$ 转化为漏极输出电压变化 $\Delta v_{DS} = -\Delta i_D R_d$（实现电流→电压转换与反相放大）。
+    - **偏置电源 $V_{GG}$**：在栅-源间提供直流偏压，保证 $V_{GSQ} > V_{TN}$ 且静态工作点满足 $V_{GG} \gg |v_i|$，使输入交流信号“驮载”在直流偏压之上。
+    - **漏极电源 $V_{DD}$**：保证 $V_{DSQ} > V_{GSQ} - V_{TN}$ 处于饱和区，同时为输出信号提供能量来源。
+    - **漏极电阻 $R_d$**：将管子受控变化的漏极电流 $\Delta i_D$ 转化为漏极输出电压变化 $\Delta v_{DS} = -\Delta i_D R_d$（实现电流→电压转换与反相放大）。
 2. **动态信号传递过程**（$v_i$ 正半周为例）：
-   $$v_i \uparrow \;\longrightarrow\; v_{GS} = V_{GSQ}+v_i \uparrow \;\longrightarrow\; i_D = K_n(v_{GS}-V_{TN})^2 \uparrow \;\longrightarrow\; v_{DS} = V_{DD} - i_D R_d \downarrow$$
-   可见输出电压交流分量 $v_o = v_{ds}$ 与输入信号 $v_i$ **相位相反**（反相电压放大器）。
+
+    $$
+    v_i \uparrow \;\longrightarrow\; v_{GS} = V_{GSQ}+v_i \uparrow \;\longrightarrow\; i_D = K_n(v_{GS}-V_{TN})^2 \uparrow \;\longrightarrow\; v_{DS} = V_{DD} - i_D R_d \downarrow
+    $$
+
+    可见输出电压交流分量 $v_o = v_{ds}$ 与输入信号 $v_i$ **相位相反**（反相电压放大器）。
 
 ### 4.2.2 直流通路、交流通路与静态工作点解析估算
 
@@ -150,14 +171,23 @@ P 沟道 MOSFET 在 N 型衬底上制作 $\mathrm{P}^+$ 源漏区，导电载流
 </figure>
 
 **静态工作点解析估算标准步骤（假设—求解—校验）**：
+
 1. 先假设 NMOS 工作在饱和区，列出方程组：
-   $$V_{GSQ} = V_{GG}, \qquad I_{DQ} = K_n(V_{GSQ} - V_{TN})^2, \qquad V_{DSQ} = V_{DD} - I_{DQ}R_d$$
+
+    $$
+    V_{GSQ} = V_{GG}, \qquad I_{DQ} = K_n(V_{GSQ} - V_{TN})^2, \qquad V_{DSQ} = V_{DD} - I_{DQ}R_d
+    $$
+
 2. **必须检验饱和区条件**：$V_{GSQ} > V_{TN}$ 且 $V_{DSQ} > V_{GSQ} - V_{TN} > 0$。若不满足，说明假设错误（管子进入截止区或可变电阻区），须改用对应区方程重新求解。
 
 > **【例 4.2.1 教材典型例题】** 基本共源电路中已知 $V_{GG}=2\,\mathrm{V}, V_{DD}=5\,\mathrm{V}, V_{TN}=1\,\mathrm{V}, K_n=0.2\,\mathrm{mA/V^2}, R_d=12\,\mathrm{k\Omega}$，求静态工作点 $Q$。
 >
 > **解**：假设工作在饱和区：
-> $$V_{GSQ} = V_{GG} = 2\,\mathrm{V}, \qquad I_{DQ} = 0.2 \times (2 - 1)^2 = 0.2\,\mathrm{mA}, \qquad V_{DSQ} = 5 - 0.2 \times 12 = 2.6\,\mathrm{V}$$
+>
+> $$
+> V_{GSQ} = V_{GG} = 2\,\mathrm{V}, \qquad I_{DQ} = 0.2 \times (2 - 1)^2 = 0.2\,\mathrm{mA}, \qquad V_{DSQ} = 5 - 0.2 \times 12 = 2.6\,\mathrm{V}
+> $$
+>
 > **检验**：$V_{DSQ} = 2.6\,\mathrm{V} > V_{GSQ} - V_{TN} = 1\,\mathrm{V} > 0$，饱和区假设成立，结果即为所求。
 
 ### 4.2.3 实际分压式偏置电路与习惯画法
@@ -176,7 +206,11 @@ P 沟道 MOSFET 在 N 型衬底上制作 $\mathrm{P}^+$ 源漏区，导电载流
 ### 4.3.1 静态工作点与动态正常工作图解
 
 在输出特性曲线族上画出**直流负载线**方程：
-$$v_{DS} = V_{DD} - i_D R_d$$
+
+$$
+v_{DS} = V_{DD} - i_D R_d
+$$
+
 它由横轴截距 $M(V_{DD},\, 0)$ 与纵轴截距 $N(0,\, V_{DD}/R_d)$ 连线确定（斜率为 $-1/R_d$）；直流负载线与 $v_{GS}=V_{GSQ}$ 那条输出特性曲线的交点即为静态工作点 $Q(V_{DSQ}, I_{DQ})$。加入小信号 $v_i$ 后，瞬时工作点沿直流负载线在 $Q'$ 与 $Q''$ 间来回移动：
 
 <figure class="ed-figure" markdown="span">
@@ -203,10 +237,18 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 当输出端通过耦合电容 $C_{b2}$ 接入负载电阻 $R_L$ 时，直流通道只流过 $R_d$，而交流信号电流同时流过 $R_d$ 与 $R_L$ 的并联等效负载 $R_L' = R_d \parallel R_L$：
 
 - **交流负载线画法**：过静态工作点 $Q(V_{DSQ}, I_{DQ})$，作斜率为 $-\dfrac{1}{R_L'}$ 的直线；它比直流负载线更陡峭，与横轴交点为：
-  $$v_{DS(\max)} = V_{DSQ} + I_{DQ}R_L' < V_{DD}$$
+
+    $$
+    v_{DS(\max)} = V_{DSQ} + I_{DQ}R_L' < V_{DD}
+    $$
+
 - **最大不失真输出电压幅度**：
-  $$V_{om} = \min\Big(V_{DSQ} - V_{DSS},\quad I_{DQ}R_L'\Big)$$
-  可见接入负载 $R_L$ 后，交流负载线变陡，动态不失真输出摆幅**减小**。
+
+    $$
+    V_{om} = \min\Big(V_{DSQ} - V_{DSS},\quad I_{DQ}R_L'\Big)
+    $$
+
+    可见接入负载 $R_L$ 后，交流负载线变陡，动态不失真输出摆幅**减小**。
 
 <figure class="ed-figure" markdown="span">
   ![图 4-10 阻容耦合共源放大电路的直流负载线与交流负载线](../../assets/analog/ch04/c04-10-ac-load-line.png)
@@ -221,14 +263,52 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 
 ### 4.4.1 MOSFET 的低频小信号微变等效模型
 
-在静态工作点 $Q$ 附近，只要输入信号满足**小信号线性化条件** $|v_{gs}| \ll 2(V_{GSQ} - V_{TN})$，即可忽略二次项 $K_n v_{gs}^2$，将非线性的 MOSFET 线性化为**受控电流源模型**：
+在静态工作点 $Q$ 附近，利用泰勒展开对非线性伏安关系进行线性化，即可严格推导出 MOSFET 的低频小信号模型及其参数公式（康华光第 7 版 §4.4.1）：
 
-- **栅-源间开路**（$i_g = 0$，输入电阻 $r_{gs} \to \infty$）；
-- **漏-源间受控电流源 $g_m v_{gs}$**（电流由 $d$ 流向 $s$，与 $v_{gs}$ 关联）；若考虑沟道长度调制效应（$\lambda \ne 0$），再在 $d\text{-}s$ 间并联输出电阻 $r_{ds}$。
-- **核心微变参数公式**（注意：不论 NMOS 还是 PMOS、增强型还是耗尽型，**小信号电路结构完全相同，且跨导 $g_m$ 恒为正数**）：
-  $$g_m = \left.\frac{\partial i_D}{\partial v_{GS}}\right|_Q = 2K_n(V_{GSQ} - V_{TN}) = 2\sqrt{K_n I_{DQ}} = \frac{2 I_{DQ}}{V_{GSQ} - V_{TN}}$$
-  $$r_{ds} = \frac{1}{\lambda K_n(V_{GSQ}-V_{TN})^2} \approx \frac{1}{\lambda I_{DQ}} = \frac{V_A}{I_{DQ}}$$
-  （对增强型 PMOS：$g_m = 2K_p(V_{TP}-V_{GSQ}) > 0$；对耗尽型 NMOS/JFET：$g_m = -\dfrac{2I_{DSS}}{V_P}\left(1-\dfrac{V_{GSQ}}{V_P}\right) > 0$。）
+1. **小信号线性化条件与跨导 $g_m$ 的严格推导**（先忽略沟道长度调制，$\lambda = 0$）：
+    设栅-源总电压 $v_{GS} = V_{GSQ} + v_{gs}$，代入饱和区平方律方程展开：
+
+    $$
+    \begin{aligned}
+    i_D &= K_n(v_{GS} - V_{TN})^2 = K_n\big[(V_{GSQ} - V_{TN}) + v_{gs}\big]^2 \\
+    &= \underbrace{K_n(V_{GSQ} - V_{TN})^2}_{I_{DQ}\text{（直流静态分量）}} + \underbrace{2K_n(V_{GSQ} - V_{TN}) v_{gs}}_{i_d\text{（线性小信号分量）}} + \underbrace{K_n v_{gs}^2}_{\text{二次非线性失真项}}
+    \end{aligned}
+    $$
+
+    要使漏极电流变化量与输入电压成线性关系，必须令二次项远小于一次项，即满足**小信号条件**：
+
+    $$
+    K_n v_{gs}^2 \ll 2K_n(V_{GSQ} - V_{TN})\lvert v_{gs} \rvert \quad \Longleftrightarrow \quad \lvert v_{gs} \rvert \ll 2(V_{GSQ} - V_{TN})
+    $$
+
+    忽略二次项后得 $i_d = g_m v_{gs}$。定义**低频互导（跨导）$g_m$** 并结合 $I_{DQ} = K_n(V_{GSQ}-V_{TN})^2 \implies V_{GSQ}-V_{TN} = \sqrt{I_{DQ}/K_n}$ 写出其三种等价表达式：
+
+    $$
+    g_m = \left.\frac{\partial i_D}{\partial v_{GS}}\right|_Q = 2K_n(V_{GSQ} - V_{TN}) = 2\sqrt{K_n I_{DQ}} = \frac{2 I_{DQ}}{V_{GSQ} - V_{TN}}
+    $$
+
+    （同理，对增强型 PMOS：$g_m = 2K_p(V_{TP}-V_{GSQ}) > 0$；对耗尽型 NMOS/JFET：对 $i_D = I_{DSS}(1-v_{GS}/V_P)^2$ 求偏导得 $g_m = -\dfrac{2I_{DSS}}{V_P}\left(1-\dfrac{V_{GSQ}}{V_P}\right) > 0$。）
+
+2. **沟道长度调制与低频输出电阻 $r_{ds}$ 的严格推导**（$\lambda \ne 0$）：
+    当考虑沟道长度调制效应时，$i_D = f(v_{GS}, v_{DS}) = K_n(v_{GS}-V_{TN})^2(1+\lambda v_{DS})$。在 $Q$ 点作全微分得交流增量方程：
+
+    $$
+    i_d = \left.\frac{\partial i_D}{\partial v_{GS}}\right|_Q v_{gs} + \left.\frac{\partial i_D}{\partial v_{DS}}\right|_Q v_{ds} = g_m v_{gs} + \frac{1}{r_{ds}} v_{ds}
+    $$
+
+    对 $v_{DS}$ 求偏导即得**低频输出电导 $1/r_{ds}$ 与输出电阻 $r_{ds}$**：
+
+    $$
+    \frac{1}{r_{ds}} = \left.\frac{\partial i_D}{\partial v_{DS}}\right|_Q = \lambda K_n(V_{GSQ} - V_{TN})^2 = \frac{\lambda I_{DQ}}{1 + \lambda V_{DSQ}} \approx \lambda I_{DQ}
+    $$
+
+    $$
+    \Longrightarrow \quad r_{ds} = \frac{1}{\lambda K_n(V_{GSQ}-V_{TN})^2} \approx \frac{1}{\lambda I_{DQ}} = \frac{V_A}{I_{DQ}}
+    $$
+
+3. **模型结构要点**（不论 NMOS 还是 PMOS、增强型还是耗尽型，**小信号模型电路结构完全相同，且 $g_m > 0$**）：
+    - **栅-源间开路**（$i_g = 0$，输入电阻 $r_{gs} \to \infty$）；
+    - **漏-源间受控电流源 $g_m v_{gs}$**（电流由 $d$ 流向 $s$，与 $v_{gs}$ 关联）；计及沟道长度调制时在 $d\text{-}s$ 间并联 $r_{ds}$。
 
 <figure class="ed-figure" markdown="span">
   ![图 4-11 MOSFET 低频小信号微变等效模型（忽略与考虑沟道长度调制效应）](../../assets/analog/ch04/c04-11-small-signal-model.png)
@@ -244,14 +324,25 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 已知 $V_{DD}=5\,\mathrm{V}, V_{TN}=1\,\mathrm{V}, K_n=0.8\,\mathrm{mA/V^2}, \lambda=0.02\,\mathrm{V}^{-1}, R_{g1}=60\,\mathrm{k\Omega}, R_{g2}=40\,\mathrm{k\Omega}, R_d=3.9\,\mathrm{k\Omega}$：
 
 1. **静态分析（直流通路）**：
-   $$V_{GSQ} = \frac{R_{g2}}{R_{g1}+R_{g2}}V_{DD} = \frac{40}{60+40}\times 5 = 2\,\mathrm{V}$$
-   $$I_{DQ} = K_n(V_{GSQ}-V_{TN})^2 = 0.8\times(2-1)^2 = 0.8\,\mathrm{mA}, \qquad V_{DSQ} = 5 - 0.8\times 3.9 = 1.88\,\mathrm{V}$$
-   校验 $V_{DSQ} = 1.88\,\mathrm{V} > V_{GSQ}-V_{TN}=1\,\mathrm{V}$，工作在饱和区。
+
+    $$
+    V_{GSQ} = \frac{R_{g2}}{R_{g1}+R_{g2}}V_{DD} = \frac{40}{60+40}\times 5 = 2\,\mathrm{V}
+    $$
+
+    $$
+    I_{DQ} = K_n(V_{GSQ}-V_{TN})^2 = 0.8\times(2-1)^2 = 0.8\,\mathrm{mA}, \qquad V_{DSQ} = 5 - 0.8\times 3.9 = 1.88\,\mathrm{V}
+    $$
+
+    校验 $V_{DSQ} = 1.88\,\mathrm{V} > V_{GSQ}-V_{TN}=1\,\mathrm{V}$，工作在饱和区。
 2. **微变参数与动态指标（小信号等效电路）**：
-   $$g_m = 2K_n(V_{GSQ}-V_{TN}) = 1.6\,\mathrm{mA/V}, \qquad r_{ds} = \frac{1}{\lambda K_n(V_{GSQ}-V_{TN})^2} = 62.5\,\mathrm{k\Omega}$$
-   - **电压增益**：$A_v = \dfrac{v_o}{v_i} = -g_m(r_{ds}\parallel R_d)$（若接负载 $R_L$，则为 $-g_m(r_{ds}\parallel R_d\parallel R_L)$）
-   - **输入电阻**：$R_i = R_{g1}\parallel R_{g2} = 24\,\mathrm{k\Omega}$（受偏置分压电阻限制，栅极高阻未充分体现）
-   - **输出电阻**：$R_o = R_d \parallel r_{ds} \approx R_d = 3.9\,\mathrm{k\Omega}$
+
+    $$
+    g_m = 2K_n(V_{GSQ}-V_{TN}) = 1.6\,\mathrm{mA/V}, \qquad r_{ds} = \frac{1}{\lambda K_n(V_{GSQ}-V_{TN})^2} = 62.5\,\mathrm{k\Omega}
+    $$
+
+    - **电压增益**：$A_v = \dfrac{v_o}{v_i} = -g_m(r_{ds}\parallel R_d)$（若接负载 $R_L$，则为 $-g_m(r_{ds}\parallel R_d\parallel R_L)$）
+    - **输入电阻**：$R_i = R_{g1}\parallel R_{g2} = 24\,\mathrm{k\Omega}$（受偏置分压电阻限制，栅极高阻未充分体现）
+    - **输出电阻**：$R_o = R_d \parallel r_{ds} \approx R_d = 3.9\,\mathrm{k\Omega}$
 
 <figure class="ed-figure" markdown="span">
   ![图 4-12 例 4.4.1 分压式偏置共源放大电路直流通路与小信号等效电路](../../assets/analog/ch04/c04-12-ex441-divider-cs.png)
@@ -265,15 +356,60 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 已知双电源 $V_{DD}=V_{SS}=5\,\mathrm{V}, V_{TN}=1\,\mathrm{V}, K_n=0.5\,\mathrm{mA/V^2}, \lambda=0, R_d=10\,\mathrm{k\Omega}, R_s=0.5\,\mathrm{k\Omega}, R_{si}=4\,\mathrm{k\Omega}, R_{g1}=150\,\mathrm{k\Omega}, R_{g2}=47\,\mathrm{k\Omega}$：
 
 1. **静态分析**：由 $V_G = \dfrac{R_{g2}}{R_{g1}+R_{g2}}(V_{DD}+V_{SS}) - V_{SS}$、$V_S = I_{DQ}R_s - V_{SS}$，得 $V_{GSQ} = V_G - V_S = \dfrac{R_{g2}}{R_{g1}+R_{g2}}(V_{DD}+V_{SS}) - I_{DQ}R_s$，联立 $I_{DQ}=K_n(V_{GSQ}-V_{TN})^2$ 解得 $V_{GSQ}=2.1\,\mathrm{V},\ I_{DQ}=0.58\,\mathrm{mA},\ V_{DSQ}=V_{DD}+V_{SS}-I_{DQ}(R_d+R_s)=3.91\,\mathrm{V}$（满足饱和区）。
-2. **动态指标（$R_s$ 无旁路电容时）**：
-   - 输入回路 $v_i = v_{gs} + g_m v_{gs} R_s = (1+g_m R_s)v_{gs}$，输出 $v_o = -g_m v_{gs} R_d$：
-     $$A_v = \frac{v_o}{v_i} = -\frac{g_m R_d}{1 + g_m R_s} \approx -7.1, \qquad A_{vs} = \frac{R_i}{R_{si}+R_i}A_v \approx -6.39$$
-   - 输入电阻：$R_i = R_{g1}\parallel R_{g2} \approx 35.79\,\mathrm{k\Omega}$（注意：$R_i$ 不含信号源内阻 $R_{si}$！）
-   - **输出电阻（核心考点！）**：
-     - 当 $\lambda = 0$（$r_{ds}\to\infty$）时，从漏极看进去的管子输出电阻 $R_o' \to \infty$，故 $R_o = R_d$；
-     - **当 $\lambda \ne 0$（计及 $r_{ds}$）时**，在输出端加压 $v_t$ 求流 $i_t$（$v_i=0 \Rightarrow v_{gs} = -i_d R_s$）：
-       $$R_o' = \frac{v_t}{i_d} = \frac{(i_d - g_m v_{gs})r_{ds} + i_d R_s}{i_d} = (1 + g_m R_s)r_{ds} + R_s, \qquad R_o = R_d \parallel R_o'$$
-   - **工程折中**：若既要稳静态工作点又不希望损失交流增益，可在 $R_s$ 两端并联大容量**源极旁路电容 $C_s$**（对直流开路保留稳压反馈，对交流短路恢复满增益 $A_v = -g_m R_d$）。
+2. **动态指标完整推导（$R_s$ 无旁路电容时）**：
+    - **电压增益 $A_v$ 推导**：
+    - 当 $\lambda = 0$（$r_{ds} \to \infty$）时，漏极电流 $i_d = g_m v_{gs}$ 全部流过 $R_s$，由输入回路 KVL 得：
+
+        $$
+        v_i = v_{gs} + i_d R_s = v_{gs} + g_m v_{gs} R_s = (1 + g_m R_s)v_{gs} \quad \Longrightarrow \quad v_{gs} = \frac{v_i}{1 + g_m R_s}
+        $$
+
+        输出电压 $v_o = -i_d R_d = -g_m v_{gs} R_d$，代入 $v_{gs}$ 得：
+
+        $$
+        A_v = \frac{v_o}{v_i} = -\frac{g_m R_d}{1 + g_m R_s} \approx -7.1, \qquad A_{vs} = \frac{R_i}{R_{si}+R_i}A_v \approx -6.39
+        $$
+
+    - **当 $\lambda \ne 0$（严格计及 $r_{ds}$）时**：列写输入 KVL、输出关系及漏极 KCL：
+
+        $$
+        v_{gs} = v_i - i_d R_s, \qquad v_o = -i_d R_d, \qquad v_{ds} = v_o - i_d R_s = -i_d(R_d + R_s)
+        $$
+
+        $$
+        i_d = g_m v_{gs} + \frac{v_{ds}}{r_{ds}} = g_m(v_i - i_d R_s) - \frac{R_d + R_s}{r_{ds}} i_d
+        $$
+
+        移项整理 $i_d\left(1 + g_m R_s + \dfrac{R_d + R_s}{r_{ds}}\right) = g_m v_i$，于是：
+
+        $$
+        A_v = \frac{-i_d R_d}{v_i} = -\frac{g_m R_d}{1 + g_m R_s + \dfrac{R_d + R_s}{r_{ds}}}
+        $$
+
+        当 $r_{ds} \gg R_d + R_s$ 时，退化为上述简化公式。
+    - **输入电阻**：$R_i = R_{g1}\parallel R_{g2} \approx 35.79\,\mathrm{k\Omega}$（注意：$R_i$ 不含信号源内阻 $R_{si}$！）
+    - **输出电阻 $R_o$ 的加压求流法严格推导（核心考点！）**：
+    - 当 $\lambda = 0$（$r_{ds}\to\infty$）时，受控电流源支路串接 $R_s$ 呈开路态，管子输出电阻 $R_o' \to \infty$，故 $R_o = R_d$；
+    - **当 $\lambda \ne 0$（计及 $r_{ds}$）时**：令独立输入源 $v_s = 0$（故栅极交流接地 $v_g = 0$），移去负载（先不含 $R_d$ 求管子漏极看入电阻 $R_o'$），在漏极施加测试电压 $v_t$、测其流入电流 $i_d$。因 $v_g = 0$，有：
+
+        $$
+        v_{gs} = v_g - v_s = 0 - i_d R_s = -i_d R_s
+        $$
+
+        流过 $r_{ds}$ 的电流为 $i_{rds} = i_d - g_m v_{gs} = i_d + g_m R_s i_d = (1 + g_m R_s)i_d$，由漏极到地的 KVL 得：
+
+        $$
+        v_t = i_{rds} r_{ds} + i_d R_s = (1 + g_m R_s) r_{ds}\, i_d + R_s\, i_d = \big[r_{ds} + (1 + g_m r_{ds})R_s\big] i_d
+        $$
+
+        故从漏极看入的管子输出电阻与电路总输出电阻分别为：
+
+        $$
+        R_o' = \frac{v_t}{i_d} = r_{ds} + (1 + g_m r_{ds})R_s = (1 + g_m R_s)r_{ds} + R_s, \qquad R_o = R_d \parallel R_o'
+        $$
+
+        可见源极串联电阻 $R_s$ 使管子的输出电阻被**放大了约 $(1 + g_m R_s)$ 倍**（这是源极负反馈/恒流源提高输出阻抗的根本依据！）。
+    - **工程折中**：若既要稳静态工作点又不希望损失交流增益，可在 $R_s$ 两端并联大容量**源极旁路电容 $C_s$**（对直流开路保留稳压反馈，对交流短路恢复满增益 $A_v = -g_m R_d$）。
 
 <figure class="ed-figure" markdown="span">
   ![图 4-13 例 4.4.2 带源极电阻 Rs 的共源电路、小信号等效电路与含 rds 输出电阻等效电路](../../assets/analog/ch04/c04-13-ex442-rs-cs.png)
@@ -283,6 +419,7 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 #### 3. 双电源恒流源偏置共源极放大电路（例 4.4.3）
 
 用直流恒流源 $I$ 替代源极偏置电阻，并接旁路电容 $C_s$，栅极单电阻 $R_g$ 接地：
+
 - **静态**：$V_G = 0$，$I_{DQ} = I$ 严格恒定，由 $I = K_n(V_{GSQ}-V_{TN})^2$ 反解 $V_{GSQ}$，得 $V_S = -V_{GSQ}$，$V_{DSQ} = V_{DD} - I R_d + V_{GSQ}$。
 - **动态**：恒流源交流开路、$C_s$ 交流短路，故 $A_v = -g_m R_d$，$R_i = R_g$（可取 $\mathrm{M\Omega}$ 级充分发挥高输入阻抗优势），$R_o = R_d \parallel r_{ds}$。
 
@@ -297,12 +434,42 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 
 ### 4.5.1 共漏极放大电路（CD / 源极跟随器）
 
-信号从栅极输入、源极输出，漏极接 $V_{DD}$ 为交流公共端：
-1. **电压增益**：$v_o = g_m v_{gs}(R_s \parallel r_{ds})$，$v_i = v_{gs} + v_o = [1 + g_m(R_s \parallel r_{ds})]v_{gs}$，故：
-   $$A_v = \frac{v_o}{v_i} = \frac{g_m(R_s \parallel r_{ds})}{1 + g_m(R_s \parallel r_{ds})} < 1 \quad (\text{同相，且 } A_v \approx 1)$$
-2. **输入电阻**：$R_i = R_{g1}\parallel R_{g2}$（若采用自举或单电阻偏置则极高）。
-3. **输出电阻（加压求流法）**：令 $v_s=0$，从输出端加测试电压 $v_t$，此时 $v_{gs} = -v_t$，流进源极的总电流 $i_t = \dfrac{v_t}{R_s} + \dfrac{v_t}{r_{ds}} - g_m v_{gs} = v_t\left(\dfrac{1}{R_s}+\dfrac{1}{r_{ds}}+g_m\right)$，因此：
-   $$R_o = \frac{v_t}{i_t} = \frac{1}{g_m} \parallel R_s \parallel r_{ds} \approx \frac{1}{g_m} \quad (\text{极低，带载能力强！})$$
+信号从栅极输入、源极输出，漏极接 $V_{DD}$ 为交流公共端（图 4-15）。在交流小信号等效电路中，$r_{ds}$ 与 $R_s$（若接负载 $R_L$ 则记 $R_L' = R_s \parallel R_L$）均并联在源极 $s$ 与交流地之间：
+
+1. **电压增益 $A_v$ 推导**：
+    对源极节点列写 KCL：受控电流 $g_m v_{gs}$ 全部流经并联等效电阻 $R_s \parallel r_{ds}$，故输出电压为：
+
+    $$
+    v_o = g_m v_{gs} (R_s \parallel r_{ds})
+    $$
+
+    对输入回路列写 KVL：$v_i = v_{gs} + v_o$，代入 $v_o$ 得：
+
+    $$
+    v_i = v_{gs} + g_m v_{gs}(R_s \parallel r_{ds}) = \big[1 + g_m(R_s \parallel r_{ds})\big] v_{gs}
+    $$
+
+    两式相除即得电压增益（若接负载 $R_L$，将 $R_s$ 换为 $R_s \parallel R_L$）：
+
+    $$
+    A_v = \frac{v_o}{v_i} = \frac{g_m(R_s \parallel r_{ds})}{1 + g_m(R_s \parallel r_{ds})} < 1 \quad (\text{同相，且当 } g_m(R_s\parallel r_{ds}) \gg 1 \text{ 时 } A_v \approx 1)
+    $$
+
+2. **输入电阻**：栅极开路（$i_g = 0$），故 $R_i = R_{g1}\parallel R_{g2}$（若采用单栅阻偏置则 $R_i = R_g$，阻值极高）。
+3. **输出电阻 $R_o$ 严格推导（加压求流法）**：
+    令输入独立源置零（$v_s = 0 \implies$ 栅极交流接地 $v_g = 0$），在输出源极端施加测试电压 $v_t$、流入电流记为 $i_t$：
+    - 栅-源控制电压：$v_{gs} = v_g - v_s = 0 - v_t = -v_t$；
+    - 对源极节点列写 KCL（流入电流 $i_t$ 加上受控电流 $g_m v_{gs}$ 等于流经 $R_s$ 和 $r_{ds}$ 入地的电流）：
+
+        $$
+        i_t + g_m v_{gs} = \frac{v_t}{R_s} + \frac{v_t}{r_{ds}} \quad \xrightarrow{v_{gs} = -v_t} \quad i_t = v_t\left(\frac{1}{R_s} + \frac{1}{r_{ds}} + g_m\right)
+        $$
+
+    - 由此得输出电阻：
+
+        $$
+        R_o = \frac{v_t}{i_t} = \frac{1}{\dfrac{1}{R_s} + \dfrac{1}{r_{ds}} + g_m} = \frac{1}{g_m} \parallel R_s \parallel r_{ds} \approx \frac{1}{g_m} \quad (\text{极低，带载能力强！})
+        $$
 
 <figure class="ed-figure" markdown="span">
   ![图 4-15 共漏极（源极跟随器）原电路、小信号等效电路与输出电阻等效电路](../../assets/analog/ch04/c04-15-cd-source-follower.png)
@@ -313,12 +480,38 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 
 ### 4.5.2 共栅极放大电路（CG）
 
-信号从源极输入、漏极输出，栅极经大电容 $C_g$ 交流接地为公共端：
-1. **电压增益**（设 $\lambda = 0$）：$v_i = -v_{gs}$，$v_o = -g_m v_{gs}(R_d \parallel R_L) = g_m v_i (R_d \parallel R_L)$，故：
-   $$A_v = \frac{v_o}{v_i} = g_m(R_d \parallel R_L) \quad (\text{高增益，且与输入同相！}), \qquad A_{vs} = \frac{g_m(R_d\parallel R_L)}{1 + g_m R_{si}}$$
-   （计及 $r_{ds}$ 时，空载 $A_v = \dfrac{(g_m + 1/r_{ds})R_d}{1 + R_d/r_{ds}}$。）
-2. **输入电阻**：$i_i = -g_m v_{gs} = g_m v_i \implies R_i = \dfrac{v_i}{i_i} \approx \dfrac{1}{g_m}$（极小，呈现电流跟随特性 $i_d \approx i_s$）。
-3. **输出电阻**：$R_o = R_d \parallel r_{ds} \approx R_d$。
+信号从源极输入、漏极输出，栅极经大电容 $C_g$ 交流接地为公共端（图 4-16）。记漏极交流等效负载 $R_d' = R_d \parallel R_L$（空载时 $R_d' = R_d$）：
+
+1. **电压增益 $A_v$ 严格推导（含 $r_{ds}$ 精确式与近似式）**：
+    - 因栅极交流接地（$v_g = 0$），故 $v_{gs} = v_g - v_s = -v_i$，且 $v_{ds} = v_o - v_i$；
+    - 对漏极节点列写 KCL（流经 $R_d'$ 流出到地的电流加上流经沟道向下到源极的电流之和为零）：
+
+        $$
+        \frac{v_o}{R_d'} + g_m v_{gs} + \frac{v_o - v_i}{r_{ds}} = 0
+        $$
+
+    - 代入 $v_{gs} = -v_i$ 并分离 $v_o$ 与 $v_i$：
+
+        $$
+        v_o\left(\frac{1}{R_d'} + \frac{1}{r_{ds}}\right) = v_i\left(g_m + \frac{1}{r_{ds}}\right)
+        $$
+
+    - 两边同乘 $R_d'$ 即得精确电压增益（表 4.5.1 原式）：
+
+        $$
+        A_v = \frac{v_o}{v_i} = \frac{\left(g_m + \dfrac{1}{r_{ds}}\right)R_d'}{1 + \dfrac{R_d'}{r_{ds}}} \xrightarrow{r_{ds} \gg R_d',\; g_m r_{ds} \gg 1} g_m R_d' = g_m(R_d \parallel R_L) \quad (\text{高增益且同相！})
+        $$
+
+2. **输入电阻 $R_i$ 严格推导**：
+    从源极流入的信号电流 $i_i$ 恰好等于漏极流向地电阻 $R_d'$ 的电流（忽略偏置支路分流时），即 $i_i = \dfrac{v_o}{R_d'}$：
+
+    $$
+    R_i = \frac{v_i}{i_i} = \frac{v_i}{v_o / R_d'} = \frac{R_d'}{A_v} = \frac{r_{ds} + R_d'}{1 + g_m r_{ds}} \xrightarrow{r_{ds} \gg R_d',\; g_m r_{ds} \gg 1} \frac{1}{g_m}
+    $$
+
+    （若计及源极偏置电阻 $R_s$，则总输入电阻为 $R_i' = R_s \parallel R_i$；源电压增益 $A_{vs} = \dfrac{R_i}{R_{si}+R_i}A_v \approx \dfrac{g_m R_d'}{1 + g_m R_{si}}$。）
+3. **输出电阻 $R_o$**：
+    令 $v_s = 0$（当信号源内阻 $R_{si} = 0$ 时源极交流接地），从漏极看入的管子电阻即为 $r_{ds}$，故 $R_o = R_d \parallel r_{ds} \approx R_d$（若计及 $R_{si}$ 串在源极，则同带 $R_s$ 共源电路，管子输出电阻升为 $r_{ds} + (1 + g_m r_{ds})R_{si}$）。
 
 <figure class="ed-figure" markdown="span">
   ![图 4-16 共栅极放大电路原电路、直流通路与小信号等效电路](../../assets/analog/ch04/c04-16-cg-amplifier.png)
@@ -342,13 +535,24 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 ## 4.6 有源负载、MOSFET 大信号工作状态与开关应用
 
 1. **MOSFET 做有源负载（集成电路核心结构）**：
-   - 在硅片上制作大阻值多晶硅电阻面积巨大，因此集成电路常用第二只 MOSFET（$T_2$）替代 $R_d$。
-   - **二极管接法增强型 NMOS 负载**（$T_2$ 的栅-漏短接 $v_{GS2}=v_{DS2}$，只要导通就恒处于饱和区）：从 $T_2$ 源极看进去的小信号等效电阻为 $r_{\text{eq}} = \dfrac{1}{g_{m2}} \parallel r_{ds2} \approx \dfrac{1}{g_{m2}}$，故小信号电压增益仅取决于两管的工艺尺寸宽长比之比，与电源、温度及工艺绝对漂移基本无关：
-     $$A_v = -g_{m1}\left(r_{ds1}\parallel r_{ds2}\parallel \frac{1}{g_{m2}}\right) \approx -\frac{g_{m1}}{g_{m2}} = -\sqrt{\frac{K_{n1}}{K_{n2}}} = -\sqrt{\frac{(W/L)_1}{(W/L)_2}}$$
-   - **恒流源有源负载**（$T_2$ 为栅极接恒压 $V_B$ 的 PMOS）：等效负载电阻高达 $r_{ds2}$，单级增益可达 $A_v = -g_{m1}(r_{ds1}\parallel r_{ds2})$（数十至上百倍）。
+    - 在硅片上制作大阻值多晶硅电阻面积巨大，因此集成电路常用第二只 MOSFET（$T_2$）替代 $R_d$。
+    - **二极管接法增强型 NMOS 负载小信号等效电阻与增益推导**：
+        $T_2$ 的栅-漏短接（$v_{GS2} = v_{DS2}$，只要 $v_{GS2} > V_{TN}$ 就自动满足 $v_{DS2} > v_{GS2}-V_{TN}$，恒处于饱和区）。对其两端加小信号测试电压 $v_t$，因栅-漏短接有 $v_{gs2} = v_{ds2} = v_t$，流过 $T_2$ 的电流为：
+
+        $$
+        i_t = g_{m2} v_{gs2} + \frac{v_{ds2}}{r_{ds2}} = \left(g_{m2} + \frac{1}{r_{ds2}}\right)v_t \quad \Longrightarrow \quad r_{\text{eq}} = \frac{v_t}{i_t} = \frac{1}{g_{m2}} \parallel r_{ds2} \approx \frac{1}{g_{m2}}
+        $$
+
+        又 $T_1$ 与 $T_2$ 串联，静态漏极电流必然相等（$I_{DQ1} = I_{DQ2} = I_{DQ}$），代入 $g_m = 2\sqrt{K_n I_{DQ}}$ 且同片工艺下 $\mu_n C_{ox}$ 相同，即得增益仅由几何宽长比决定的经典结论：
+
+        $$
+        A_v = -g_{m1}\left(r_{ds1}\parallel r_{ds2}\parallel \frac{1}{g_{m2}}\right) \approx -\frac{g_{m1}}{g_{m2}} = -\frac{2\sqrt{K_{n1} I_{DQ}}}{2\sqrt{K_{n2} I_{DQ}}} = -\sqrt{\frac{K_{n1}}{K_{n2}}} = -\sqrt{\frac{(W/L)_1}{(W/L)_2}}
+        $$
+
+    - **恒流源有源负载**（$T_2$ 为栅极接恒压 $V_B$ 的 PMOS）：等效负载电阻高达 $r_{ds2}$，单级增益可达 $A_v = -g_{m1}(r_{ds1}\parallel r_{ds2})$（数十至上百倍）。
 2. **大信号电压传输特性与开关应用**：
-   - 随着 $v_I$ 从 $0$ 增大至 $V_{DD}$，共源电路依次经历**截止区**（$v_I < V_{TN},\ v_O=V_{DD}$）→ **饱和放大区**（线性斜坡，斜率即电压增益）→ **可变电阻导通区**（输出低电平 $V_{OL} \approx \dfrac{r_{dso}}{R_d + r_{dso}}V_{DD}$，其中 $r_{dso} = \dfrac{1}{2K_n(v_{GS}-V_{TN})}$）。
-   - 若将 $R_d$ 换成与 NMOS 互补的 PMOS 管（栅极同接 $v_I$），即构成**CMOS 反相器**：任意稳态下总有一管导通、一管截止，静态电流与静态功耗几乎为零。
+    - 随着 $v_I$ 从 $0$ 增大至 $V_{DD}$，共源电路依次经历**截止区**（$v_I < V_{TN},\ v_O=V_{DD}$）→ **饱和放大区**（线性斜坡，斜率即电压增益）→ **可变电阻导通区**（输出低电平 $V_{OL} \approx \dfrac{r_{dso}}{R_d + r_{dso}}V_{DD}$，其中 $r_{dso} = \dfrac{1}{2K_n(v_{GS}-V_{TN})}$）。
+    - 若将 $R_d$ 换成与 NMOS 互补的 PMOS 管（栅极同接 $v_I$），即构成**CMOS 反相器**：任意稳态下总有一管导通、一管截止，静态电流与静态功耗几乎为零。
 
 <figure class="ed-figure" markdown="span">
   ![图 4-17 增强型 MOS 有源负载电路、大信号传输特性与 MOSFET 开关工作状态](../../assets/analog/ch04/c04-17-active-load-switch.png)
@@ -362,13 +566,20 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 多级放大电路的总电压增益等于各级**计及后级输入电阻作负载**时的单级增益之积：$A_v = A_{v1}\cdot A_{v2}\cdots A_{vn}$。直接耦合多级电路静态分析须联立求解各级方程；阻容耦合则各级静态独立。
 
 1. **共源—共漏（CS-CD）组合放大电路（例 4.7.1）**：
-   - 第一级 CS 提供高电压增益，第二级 CD（源极跟随器）具有极高输入电阻（几乎不对前级分流）和极低输出电阻（强带载能力）：
-     $$A_v = A_{v1}\cdot A_{v2} = \big(-g_{m1} R_{d1}\big)\cdot \frac{g_{m2}(R_{s2}\parallel R_L)}{1 + g_{m2}(R_{s2}\parallel R_L)}$$
+    - 第一级 CS 提供高电压增益，第二级 CD（源极跟随器）具有极高输入电阻（几乎不对前级分流）和极低输出电阻（强带载能力）：
+
+        $$
+        A_v = A_{v1}\cdot A_{v2} = \big(-g_{m1} R_{d1}\big)\cdot \frac{g_{m2}(R_{s2}\parallel R_L)}{1 + g_{m2}(R_{s2}\parallel R_L)}
+        $$
+
 2. **共源—共栅（CS-CG，Cascode）组合放大电路（例 4.7.2）**：
-   - $T_1$（CS）漏极直耦 $T_2$（CG）源极，两管静态电流相等 $I_{D1}=I_{D2}$；
-   - 第一级负载为 $T_2$ 的共栅输入电阻 $R_{i2} \approx 1/g_{m2}$，故第一级增益很小 $A_{v1} = -g_{m1}\cdot\dfrac{1}{g_{m2}} \approx -1$（**彻底消除 $T_1$ 的密勒倍增效应，大幅展宽高频上限 $f_H$**）；
-   - 第二级 CG 恢复高增益 $A_{v2} = g_{m2}R_{d2}$，总增益保持与单管共源相同：
-     $$A_v = A_{v1}A_{v2} = \left(-\frac{g_{m1}}{g_{m2}}\right)(g_{m2}R_{d2}) = -g_{m1}R_{d2}, \qquad R_i = R_{g2}\parallel R_{g3}, \qquad R_o \approx R_{d2}$$
+    - $T_1$（CS）漏极直耦 $T_2$（CG）源极，两管静态电流相等 $I_{D1}=I_{D2}$；
+    - 第一级负载为 $T_2$ 的共栅输入电阻 $R_{i2} \approx 1/g_{m2}$，故第一级增益很小 $A_{v1} = -g_{m1}\cdot\dfrac{1}{g_{m2}} \approx -1$（**彻底消除 $T_1$ 的密勒倍增效应，大幅展宽高频上限 $f_H$**）；
+    - 第二级 CG 恢复高增益 $A_{v2} = g_{m2}R_{d2}$，总增益保持与单管共源相同：
+
+        $$
+        A_v = A_{v1}A_{v2} = \left(-\frac{g_{m1}}{g_{m2}}\right)(g_{m2}R_{d2}) = -g_{m1}R_{d2}, \qquad R_i = R_{g2}\parallel R_{g3}, \qquad R_o \approx R_{d2}
+        $$
 
 <figure class="ed-figure" markdown="span">
   ![图 4-18 多级 MOSFET 放大电路：共源-共漏 CS-CD（上）与共源-共栅 CS-CG Cascode（下）](../../assets/analog/ch04/c04-18-multistage-cscd-cscg.png)
@@ -381,7 +592,11 @@ $$v_{DS} = V_{DD} - i_D R_d$$
 
 1. **结构与工作原理**：N 沟道 JFET 在 N 型半导体棒两侧扩散高掺杂 $\mathrm{P}^+$ 区作为栅极，工作时 **PN 结必须保持反向偏置**（$V_P < v_{GS} \le 0$），通过改变耗尽层宽度调制 N 沟道截面积；属于**耗尽型**器件，$v_{GS}=0$ 时沟道最宽（电流达 $I_{DSS}$），$v_{GS} \le V_P < 0$ 时完全夹断。
 2. **饱和区方程与互导**：
-   $$i_D = I_{DSS}\left(1 - \frac{v_{GS}}{V_P}\right)^2, \qquad g_m = -\frac{2I_{DSS}}{V_P}\left(1 - \frac{V_{GSQ}}{V_P}\right) = g_{m0}\left(1 - \frac{V_{GSQ}}{V_P}\right)$$
+
+    $$
+    i_D = I_{DSS}\left(1 - \frac{v_{GS}}{V_P}\right)^2, \qquad g_m = -\frac{2I_{DSS}}{V_P}\left(1 - \frac{V_{GSQ}}{V_P}\right) = g_{m0}\left(1 - \frac{V_{GSQ}}{V_P}\right)
+    $$
+
 3. **小信号模型与分压自偏压共源放大电路**：小信号等效电路与 MOSFET 完全相同；静态求解时联立 $I_{DQ} = I_{DSS}(1-V_{GSQ}/V_P)^2$ 与 $V_{GSQ} = \dfrac{R_{g2}}{R_{g1}+R_{g2}}V_{DD} - I_{DQ}R_s$（注意检验 $V_P < V_{GSQ} \le 0$ 且 $V_{DSQ} \ge V_{GSQ} - V_P$）。
 
 <figure class="ed-figure" markdown="span">
