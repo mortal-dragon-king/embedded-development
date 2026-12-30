@@ -133,6 +133,11 @@ $$
 
 ### 4.4.2 三种典型共源极放大电路分析
 
+<figure class="ed-figure" markdown="span">
+  ![图 4-4 典型共源极放大电路：分压自偏压带 Rs 共源、二极管接法负载与恒流源有源负载](../../assets/analog/a04-mosfet-bias-loads.svg)
+  <figcaption>图 4-4 典型共源极放大电路：分压自偏压带 Rs 共源、二极管接法负载与恒流源有源负载</figcaption>
+</figure>
+
 设栅极偏置网络等效输入电阻为 $R_G$（如分压偏置中 $R_G = R_{g1} \parallel R_{g2}$），信号源内阻为 $R_s$，交流负载 $R'_L = R_D \parallel R_L$：
 
 1. **基本共源放大电路（源极交流接地）**：
@@ -194,8 +199,8 @@ $$
 ### 4.5.3 三种单管基本组态性能对比
 
 <figure class="ed-figure" markdown="span">
-  ![图 4-4 共漏极（源极跟随器）、共栅极及共源-共栅（Cascode）放大电路](../../assets/analog/a04-mosfet-cd-cg-cascode.svg)
-  <figcaption>图 4-4 共漏极（源极跟随器）、共栅极及共源-共栅（Cascode）放大电路</figcaption>
+  ![图 4-5 共漏极（源极跟随器）、共栅极及共源-共栅（Cascode）放大电路](../../assets/analog/a04-mosfet-cd-cg-cascode.svg)
+  <figcaption>图 4-5 共漏极（源极跟随器）、共栅极及共源-共栅（Cascode）放大电路</figcaption>
 </figure>
 
 | 性能指标 | 共源极（CS） | 共漏极（CD / 源极跟随器） | 共栅极（CG） |
@@ -211,6 +216,11 @@ $$
 ---
 
 ## 4.6 MOSFET 大信号工作及开关应用
+
+<figure class="ed-figure" markdown="span">
+  ![图 4-6 CMOS 反相器开关电路与 N 沟道 JFET 自给偏压共源放大电路](../../assets/analog/a04-cmos-inv-jfet.svg)
+  <figcaption>图 4-6 CMOS 反相器开关电路与 N 沟道 JFET 自给偏压共源放大电路</figcaption>
+</figure>
 
 1. **单管 NMOS 开关（电阻负载反相器）**：
    - 输入低电平 $v_I < V_{TN}$：管子工作在**截止区**（开关断开），$i_D = 0, v_O = V_{DD}$；

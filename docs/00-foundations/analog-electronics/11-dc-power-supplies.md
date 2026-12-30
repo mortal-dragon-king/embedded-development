@@ -65,6 +65,11 @@ $$
 
 ### 3. 电感滤波、复式滤波与倍压整流
 
+<figure class="ed-figure" markdown="span">
+  ![图 11-2 LC-π 型复式滤波、半波二倍压整流与反激式（Flyback）隔离开关电源电路](../../assets/analog/a11-pi-doubler-flyback.svg)
+  <figcaption>图 11-2 LC-π 型复式滤波、半波二倍压整流与反激式（Flyback）隔离开关电源电路</figcaption>
+</figure>
+
 - **电感滤波**：在整流电路与负载间**串联**大电感 $L$。利用电感电流不能突变抑制脉动，整流管导通角接近 $\pi$、无浪涌冲击，外特性硬（$V_O \approx 0.9 V_2$），适合**低电压、大电流**场合，缺点是铁芯电感笨重且有铜损。
 - **复式滤波（$\pi$ 型滤波）**：在电容滤波基础上串联电阻 $R$ 或电感 $L$ 再并接第二级电容，构成 $RC$-$\pi$ 型或 $LC$-$\pi$ 型滤波，纹波抑制能力呈级数提升。
 
@@ -86,8 +91,8 @@ $$
 ### 1. 串联反馈式线性稳压电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 11-2 单相桥式整流电容滤波电路与串联反馈式线性稳压电路](../../assets/analog/a11-bridge-linear-reg.svg)
-  <figcaption>图 11-2 单相桥式整流电容滤波电路与串联反馈式线性稳压电路</figcaption>
+  ![图 11-3 单相桥式整流电容滤波电路与串联反馈式线性稳压电路](../../assets/analog/a11-bridge-linear-reg.svg)
+  <figcaption>图 11-3 单相桥式整流电容滤波电路与串联反馈式线性稳压电路</figcaption>
 </figure>
 
 串联型稳压电路将功率调整管与负载串联，其本质是一个**以基准电压 $V_{REF}$ 为输入、以输出电压 $V_O$ 为控制目标的深度电压串联负反馈系统**，由四大核心环节组成：
@@ -147,8 +152,8 @@ $$
 ### 3. 三端集成稳压器与低压差稳压器（LDO）
 
 <figure class="ed-figure" markdown="span">
-  ![图 11-3 三端可调稳压器 LM317 典型应用与 Buck-Boost 反相升降压拓扑](../../assets/analog/a11-78xx-ldo-buckboost.svg)
-  <figcaption>图 11-3 三端可调稳压器 LM317 典型应用与 Buck-Boost 反相升降压拓扑</figcaption>
+  ![图 11-4 三端可调稳压器 LM317 典型应用与 Buck-Boost 反相升降压拓扑](../../assets/analog/a11-78xx-ldo-buckboost.svg)
+  <figcaption>图 11-4 三端可调稳压器 LM317 典型应用与 Buck-Boost 反相升降压拓扑</figcaption>
 </figure>
 
 将串联稳压电路的四大环节与过流、过热、安全工作区保护全部集成于单芯片，仅引出输入、输出与公共/调整三个引脚，即构成三端集成稳压器：
@@ -195,8 +200,8 @@ $$
 ### 2. 无变压器非隔离型 DC-DC 变换器与伏秒平衡推导
 
 <figure class="ed-figure" markdown="span">
-  ![图 11-4 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路](../../assets/analog/a11-buck-boost.svg)
-  <figcaption>图 11-4 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路</figcaption>
+  ![图 11-6 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路](../../assets/analog/a11-buck-boost.svg)
+  <figcaption>图 11-6 无变压器开关稳压电源核心拓扑：Buck 降压与 Boost 升压电路</figcaption>
 </figure>
 
 分析所有开关变换器稳态电压传输比的最核心法则是**电感伏秒平衡原理（Volt-Second Balance）**：稳态下电感电流在一个开关周期内始末相等（$\Delta i_L(T) = 0$），由 $v_L = L\,\mathrm{d}i_L/\mathrm{d}t$ 积分必有电感电压在一个周期内的平均值为零：

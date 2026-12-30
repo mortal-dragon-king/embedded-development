@@ -196,6 +196,11 @@ OTL（Output Transformer-Less，无输出变压器）仅用单电源 $+V_{CC}$ �
 
 ### 3. OCL、OTL 与 BTL 拓扑对比
 
+<figure class="ed-figure" markdown="span">
+  ![图 9-4 甲类射极输出功放、VBE 倍增偏置电路与桥式推挽 BTL 功率放大电路](../../assets/analog/a09-classa-vbe-btl.svg)
+  <figcaption>图 9-4 甲类射极输出功放、VBE 倍增偏置电路与桥式推挽 BTL 功率放大电路</figcaption>
+</figure>
+
 | 拓扑类型 | 供电方式 | 输出隔直电容 | 最大输出电压幅值（理想） | 最大输出功率 $P_{om}$（理想） | 功放管耐压要求 $BV_{CEO}$ |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **OCL** | 双电源 $\pm V_{CC}$ | 无（低频特性好） | $V_{CC}$ | $\frac{V_{CC}^2}{2R_L}$ | $> 2V_{CC}$ |

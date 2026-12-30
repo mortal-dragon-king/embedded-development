@@ -60,6 +60,11 @@ $$
 
 ### 2. 压控电压源（VCVS / Sallen-Key）二阶有源滤波电路
 
+<figure class="ed-figure" markdown="span">
+  ![图 10-2 常用有源滤波器全集：一阶有源 LPF、Sallen-Key HPF、多路反馈 MFB 带通与双 T 陷波](../../assets/analog/a10-active-filters-all.svg)
+  <figcaption>图 10-2 常用有源滤波器全集：一阶有源 LPF、Sallen-Key HPF、多路反馈 MFB 带通与双 T 陷波</figcaption>
+</figure>
+
 - **等元件二阶压控电压源低通滤波器**：输入经两级串联 $R$ 进运放同相端，同相端接 $C$ 到地，两电阻中间节点接另一只 $C$ 至运放输出端构成**高频正反馈**以抬升 $\omega_0$ 附近的增益；运放构成同相比例放大器，通带直流增益 $A_{vp} = 1 + \frac{R_f}{R_1}$。
 - 列写节点方程化简后得：
 
@@ -136,8 +141,8 @@ $$
 ## 10.6 RC 正弦波振荡电路（文氏电桥振荡器）
 
 <figure class="ed-figure" markdown="span">
-  ![图 10-2 二阶 Sallen-Key 有源低通滤波器与 RC 文氏电桥正弦波振荡器](../../assets/analog/a10-wien-sallenkey.svg)
-  <figcaption>图 10-2 二阶 Sallen-Key 有源低通滤波器与 RC 文氏电桥正弦波振荡器</figcaption>
+  ![图 10-3 二阶 Sallen-Key 有源低通滤波器与 RC 文氏电桥正弦波振荡器](../../assets/analog/a10-wien-sallenkey.svg)
+  <figcaption>图 10-3 二阶 Sallen-Key 有源低通滤波器与 RC 文氏电桥正弦波振荡器</figcaption>
 </figure>
 
 文氏电桥（Wien Bridge）是最经典的低频（$1\text{ Hz}\sim 1\text{ MHz}$）RC 正弦波振荡电路，由 **RC 串并联选频正反馈网络**与**同相比例放大电路**组成。
@@ -182,8 +187,8 @@ $$
 ### 2. 三点式振荡电路相位判别准则：“射同余异”
 
 <figure class="ed-figure" markdown="span">
-  ![图 10-3 哈特莱（电感三点式）、考毕兹（电容三点式）与石英晶体等效电路](../../assets/analog/a10-lc-crystal-osc.svg)
-  <figcaption>图 10-3 哈特莱（电感三点式）、考毕兹（电容三点式）与石英晶体等效电路</figcaption>
+  ![图 10-4 哈特莱（电感三点式）、考毕兹（电容三点式）与石英晶体等效电路](../../assets/analog/a10-lc-crystal-osc.svg)
+  <figcaption>图 10-4 哈特莱（电感三点式）、考毕兹（电容三点式）与石英晶体等效电路</figcaption>
 </figure>
 
 在三点式 LC 振荡电路的交流等效回路中，三个纯电抗 $X_{be}, X_{ce}, X_{cb}$ 首尾成环连接晶体管三极（对 FET 则对应 $g, s, d$）：
@@ -194,8 +199,8 @@ $$
 ### 3. 石英晶体的串/并联谐振与稳频机理
 
 <figure class="ed-figure" markdown="span">
-  ![图 10-4 石英晶体谐振器的电抗—频率特性曲线（fs 与 fp 间感性稳频区）](../../assets/analog/a10-crystal-reactance.svg)
-  <figcaption>图 10-4 石英晶体谐振器的电抗—频率特性曲线（fs 与 fp 间感性稳频区）</figcaption>
+  ![图 10-5 石英晶体谐振器的电抗—频率特性曲线（fs 与 fp 间感性稳频区）](../../assets/analog/a10-crystal-reactance.svg)
+  <figcaption>图 10-5 石英晶体谐振器的电抗—频率特性曲线（fs 与 fp 间感性稳频区）</figcaption>
 </figure>
 
 - **等效电路**：动态串联支路 $L_q, C_q, r_q$ 与静电容 $C_0$ 并联（典型 $C_q \ll C_0$）。
@@ -222,8 +227,8 @@ $$
 ### 1. 电压比较器：单限 vs 滞回
 
 <figure class="ed-figure" markdown="span">
-  ![图 10-5 反相输入滞回电压比较器（施密特触发器）电压传输特性](../../assets/analog/a10-hysteresis-comp.svg)
-  <figcaption>图 10-5 反相输入滞回电压比较器（施密特触发器）电压传输特性</figcaption>
+  ![图 10-6 反相输入滞回电压比较器（施密特触发器）电压传输特性](../../assets/analog/a10-hysteresis-comp.svg)
+  <figcaption>图 10-6 反相输入滞回电压比较器（施密特触发器）电压传输特性</figcaption>
 </figure>
 
 - **单限比较器**：运放开环工作，输入 $v_i$ 与单一参考电平 $V_{\text{REF}}$ 比较。灵敏度高，但当 $v_i$ 在 $V_{\text{REF}}$ 附近叠加工频/热噪声时，输出会产生高频抖动误翻转。
@@ -241,6 +246,11 @@ $$
 
 ### 2. 方波（矩形波）发生电路
 
+<figure class="ed-figure" markdown="span">
+  ![图 10-7 单限比较器、反相滞回比较器与单运放 RC 滞回方波发生器电路](../../assets/analog/a10-comparators-square.svg)
+  <figcaption>图 10-7 单限比较器、反相滞回比较器与单运放 RC 滞回方波发生器电路</figcaption>
+</figure>
+
 由**反相输入滞回比较器**（$V_{\text{REF}}=0$，阈值 $\pm F V_Z$）与 **$R_f C$ 充放电延迟负反馈环路**组成：
 
 - 设 $v_o = +V_Z$ 时，$v_o$ 经 $R_f$ 对 $C$ 正向指数充电，初值 $v_C(0^+) = -FV_Z$、稳态终值 $v_C(\infty) = +V_Z$；当 $v_C$ 升至 $+FV_Z$ 时，比较器翻转为 $v_o = -V_Z$，随即反向放电至 $-FV_Z$，如此周而复始。
@@ -255,8 +265,8 @@ $$
 ### 3. 三角波与锯齿波发生电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 10-6 同相滞回比较器与反相积分器闭环构成的方波—三角波发生电路](../../assets/analog/a10-square-tri-gen.svg)
-  <figcaption>图 10-6 同相滞回比较器与反相积分器闭环构成的方波—三角波发生电路</figcaption>
+  ![图 10-8 同相滞回比较器与反相积分器闭环构成的方波—三角波发生电路](../../assets/analog/a10-square-tri-gen.svg)
+  <figcaption>图 10-8 同相滞回比较器与反相积分器闭环构成的方波—三角波发生电路</figcaption>
 </figure>
 
 - **三角波发生器**：将**同相输入滞回比较器**（$A_1$，输出方波 $v_{o1} = \pm V_Z$）与**反相积分电路**（$A_2$，输入电阻 $R$、积分电容 $C$，输出三角波 $v_{o2}$）首尾闭环连接。

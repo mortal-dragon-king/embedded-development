@@ -5,6 +5,11 @@
 
 ## 1.1 信号
 
+<figure class="ed-figure" markdown="span">
+  ![图 1-1 信号的戴维南电压源等效模型与诺顿电流源等效模型](../../assets/analog/a01-signal-source-equiv.svg)
+  <figcaption>图 1-1 信号的戴维南电压源等效模型与诺顿电流源等效模型</figcaption>
+</figure>
+
 电子系统处理的电信号通常来源于传感器，按电路端口特性可分为**电压源模型**（戴维南等效）与**电流源模型**（诺顿等效）：
 
 - **戴维南等效（电压信号源）**：理想电压源 $v_s$ 与内阻 $R_s$ 串联。当信号源内阻很小（$R_s \ll R_i$）时，端口输出电压近似恒定，宜用电压源表示。
@@ -52,8 +57,8 @@ $$
 ## 1.4 放大电路模型
 
 <figure class="ed-figure" markdown="span">
-  ![图 1-1 电压放大电路等效模型与信号源/负载耦合关系](../../assets/analog/a01-amp-model.svg)
-  <figcaption>图 1-1 电压放大电路等效模型与信号源/负载耦合关系</figcaption>
+  ![图 1-2 电压放大电路等效模型与信号源/负载耦合关系](../../assets/analog/a01-amp-model.svg)
+  <figcaption>图 1-2 电压放大电路等效模型与信号源/负载耦合关系</figcaption>
 </figure>
 
 **放大的本质**：在直流电源（如 $V_{CC}$、$V_{DD}$）提供能量的基础上，利用有源器件（BJT、MOSFET）的控制作用，使微弱输入信号控制输出端产生更大能量（电压、电流或功率）的变化，且输出波形与输入波形保持线性比例关系。放大电路并非凭空产生能量，而是**能量的控制与转换**。
@@ -70,8 +75,8 @@ $$
 ### 1.4.1 四种受控源模型的物理意义与信号源耦合
 
 <figure class="ed-figure" markdown="span">
-  ![图 1-2 四种线性放大电路受控源模型（电压/电流/互阻/互导放大）](../../assets/analog/a01-four-amp-models.svg)
-  <figcaption>图 1-2 四种线性放大电路受控源模型（电压/电流/互阻/互导放大）</figcaption>
+  ![图 1-3 四种线性放大电路受控源模型（电压/电流/互阻/互导放大）](../../assets/analog/a01-four-amp-models.svg)
+  <figcaption>图 1-3 四种线性放大电路受控源模型（电压/电流/互阻/互导放大）</figcaption>
 </figure>
 
 同一放大电路的四种模型本质等价，可通过输入端欧姆定律（$v_i = i_i R_i$）与输出端戴维南-诺顿互换推导：

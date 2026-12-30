@@ -125,6 +125,11 @@ $$
 
 ## 8.4 深度负反馈条件下的近似计算
 
+<figure class="ed-figure" markdown="span">
+  ![图 8-3 分立 BJT 典型负反馈实例：射极电阻电流串联、集-基电压并联与两级级间电压串联](../../assets/analog/a08-bjt-feedback-examples.svg)
+  <figcaption>图 8-3 分立 BJT 典型负反馈实例：射极电阻电流串联、集-基电压并联与两级级间电压串联</figcaption>
+</figure>
+
 当满足深度负反馈条件 $\lvert 1+AF\rvert \gg 1$ 时，净输入量 $x_d = \frac{x_i}{1+AF} \approx 0$，即 **$x_f \approx x_i$**（串联反馈对应“虚短”$v_f \approx v_i$；并联反馈对应“虚断/虚地”$i_f \approx i_i$）。工程与考试中主要有两种等价速算法：
 
 1. **反馈系数倒数法（$1/F$ 法）**：先判别组态，由纯无源反馈网络直接求出反馈系数 $F$，令 $A_f \approx \frac{1}{F}$，最后结合外接的 $R_s$ 或 $R_L$ 换算为题目所求的电压增益 $A_{vf} = \frac{v_o}{v_i}$ 或源电压增益 $A_{vsf} = \frac{v_o}{v_s}$。
@@ -168,8 +173,8 @@ $$
 ### 8.6.2 稳定性量化指标：相位裕度（PM）与增益裕度（GM）
 
 <figure class="ed-figure" markdown="span">
-  ![图 8-3 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据](../../assets/analog/a08-feedback-stability.svg)
-  <figcaption>图 8-3 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据</figcaption>
+  ![图 8-4 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据](../../assets/analog/a08-feedback-stability.svg)
+  <figcaption>图 8-4 环路增益波特图中的相位裕度 PM 与增益裕度 GM 判据</figcaption>
 </figure>
 
 在环路增益 $\dot{A}\dot{F}(j\omega)$ 的波特图上定义两个关键特征频率与稳定裕度：
@@ -194,8 +199,8 @@ $$
 ### 8.6.3 常用频率补偿技术
 
 <figure class="ed-figure" markdown="span">
-  ![图 8-4 频率补偿效果对比：未补偿、简单主极点滞后补偿与密勒极点分裂补偿](../../assets/analog/a08-freq-comp.svg)
-  <figcaption>图 8-4 频率补偿效果对比：未补偿、简单主极点滞后补偿与密勒极点分裂补偿</figcaption>
+  ![图 8-5 频率补偿效果对比：未补偿、简单主极点滞后补偿与密勒极点分裂补偿](../../assets/analog/a08-freq-comp.svg)
+  <figcaption>图 8-5 频率补偿效果对比：未补偿、简单主极点滞后补偿与密勒极点分裂补偿</figcaption>
 </figure>
 
 频率补偿的核心思想是**破坏自激条件**——在 $\varphi_{AF}$ 到达 $-180^\circ$ 之前强制将 $\lvert \dot{A}\dot{F}\rvert$ 压低到 $1$（$0\text{ dB}$）以下。

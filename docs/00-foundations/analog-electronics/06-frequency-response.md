@@ -7,6 +7,11 @@
 
 ## 6.1 单时间常数 RC 电路的频率响应
 
+<figure class="ed-figure" markdown="span">
+  ![图 6-1 单时间常数 RC 高通/低通电路与共集-共射（CC-CE）宽带组合放大电路](../../assets/analog/a06-rc-stc-ccce.svg)
+  <figcaption>图 6-1 单时间常数 RC 高通/低通电路与共集-共射（CC-CE）宽带组合放大电路</figcaption>
+</figure>
+
 放大电路的频率响应由复电压增益（传递函数）$A_v(j\omega) = \lvert A_v(j\omega) \rvert e^{j\varphi(\omega)}$ 描述：
 - **幅频响应**：常以对数增益 $20\lg\lvert A_v \rvert$（单位 $\text{dB}$）对 $\lg f$ 绘图；当幅值下降至中频增益的 $\dfrac{1}{\sqrt{2}}$（即下降 $3\text{ dB}$）时对应的频率称为**下限截止频率 $f_L$** 和**上限截止频率 $f_H$**，**通频带** $BW = f_H - f_L \approx f_H$（$f_H \gg f_L$）。
 - **相频响应**：$\varphi(f)$ 随 $\lg f$ 变化的曲线。对数坐标下的幅频与相频折线图统称为**波特图（Bode Plot）**。
@@ -30,8 +35,8 @@
 ## 6.2 单管放大电路的低频响应
 
 <figure class="ed-figure" markdown="span">
-  ![图 6-1 阻容耦合放大电路低频、中频与高频三段完整波特图](../../assets/analog/a06-amp-bode.svg)
-  <figcaption>图 6-1 阻容耦合放大电路低频、中频与高频三段完整波特图</figcaption>
+  ![图 6-2 阻容耦合放大电路低频、中频与高频三段完整波特图](../../assets/analog/a06-amp-bode.svg)
+  <figcaption>图 6-2 阻容耦合放大电路低频、中频与高频三段完整波特图</figcaption>
 </figure>
 
 在**低频段**，晶体管内部极间电容（$\text{pF}$ 级）容抗极大可视为**开路**，而外接**耦合电容**（$C_1, C_2$）与**旁路电容**（$C_s$ 或 $C_e$，$\mu\text{F}$ 级）容抗增大不可忽略，导致增益下降与相位超前。
@@ -68,8 +73,8 @@ $$
 ### 6.3.1 高频小信号模型与特征频率 $f_T$
 
 <figure class="ed-figure" markdown="span">
-  ![图 6-2 MOSFET 与 BJT 完整高频混合 π 小信号等效模型](../../assets/analog/a06-highfreq-pi-models.svg)
-  <figcaption>图 6-2 MOSFET 与 BJT 完整高频混合 π 小信号等效模型</figcaption>
+  ![图 6-3 MOSFET 与 BJT 完整高频混合 π 小信号等效模型](../../assets/analog/a06-highfreq-pi-models.svg)
+  <figcaption>图 6-3 MOSFET 与 BJT 完整高频混合 π 小信号等效模型</figcaption>
 </figure>
 
 1. **MOSFET 高频小信号模型**：在低频模型基础上计入栅-源电容 $C_{gs}$、栅-漏交叠电容 $C_{gd}$ 与漏-衬底电容 $C_{db}$。令输出交流短路，定义电流增益 $\lvert A_i(jf) \rvert = \left\lvert \dfrac{\dot{I}_d}{\dot{I}_g} \right\rvert = 1$ 时的频率为**特征频率 $f_T$**：
@@ -96,8 +101,8 @@ $$
 ### 6.3.2 密勒定理（Miller Theorem）与单向化近似
 
 <figure class="ed-figure" markdown="span">
-  ![图 6-3 高频跨接反馈电容的密勒定理等效拆分示意](../../assets/analog/a06-highfreq-miller.svg)
-  <figcaption>图 6-3 高频跨接反馈电容的密勒定理等效拆分示意</figcaption>
+  ![图 6-4 高频跨接反馈电容的密勒定理等效拆分示意](../../assets/analog/a06-highfreq-miller.svg)
+  <figcaption>图 6-4 高频跨接反馈电容的密勒定理等效拆分示意</figcaption>
 </figure>
 
 若电容 $C$ 跨接在网络节点 1 与节点 2 之间，且节点间中频电压增益为 $K = \dfrac{\dot{V}_2}{\dot{V}_1}$，则在不改变两节点电流的前提下，可将跨接电容解耦为对地电容：
@@ -210,8 +215,8 @@ $$
 ## 6.6 单级放大电路的瞬态响应
 
 <figure class="ed-figure" markdown="span">
-  ![图 6-4 单级放大电路阶跃瞬态响应：高频上升时间 tr 与低频平顶降落 δ](../../assets/analog/a06-transient-step.svg)
-  <figcaption>图 6-4 单级放大电路阶跃瞬态响应：高频上升时间 tr 与低频平顶降落 δ</figcaption>
+  ![图 6-5 单级放大电路阶跃瞬态响应：高频上升时间 tr 与低频平顶降落 δ](../../assets/analog/a06-transient-step.svg)
+  <figcaption>图 6-5 单级放大电路阶跃瞬态响应：高频上升时间 tr 与低频平顶降落 δ</figcaption>
 </figure>
 
 给放大电路输入理想矩形脉冲（宽度 $t_p$），观测输出波形的**前沿上升时间**与**顶部降落**，可直接定量反映电路的高、低频响应特性：

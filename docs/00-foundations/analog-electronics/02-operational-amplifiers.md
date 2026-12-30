@@ -65,6 +65,11 @@ $$
 
 ## 2.3 基本线性运放电路
 
+<figure class="ed-figure" markdown="span">
+  ![图 2-2 基本线性运放电路：同相比例、电压跟随器、反相比例与 T 型反馈反相放大](../../assets/analog/a02-noninv-inv-follower.svg)
+  <figcaption>图 2-2 基本线性运放电路：同相比例、电压跟随器、反相比例与 T 型反馈反相放大</figcaption>
+</figure>
+
 ### 2.3.1 同相放大电路
 
 输入信号 $v_i$ 接同相输入端（实际电路可串入直流平衡电阻 $R' = R_1 \parallel R_f$），反相端经 $R_1$ 接地并经反馈电阻 $R_f$ 接输出端 $v_o$。
@@ -133,6 +138,11 @@ $$
 
 ### 2.4.2 求差电路（减法电路）
 
+<figure class="ed-figure" markdown="span">
+  ![图 2-3 单运放求差（减法）电路与同相求和电路](../../assets/analog/a02-diff-sub-circuit.svg)
+  <figcaption>图 2-3 单运放求差（减法）电路与同相求和电路</figcaption>
+</figure>
+
 单运放减法电路中，$v_{i1}$ 经 $R_1$ 接反相端（反馈电阻 $R_f$），$v_{i2}$ 经 $R_2$ 接同相端（同相端另经 $R_3$ 接地）。利用叠加定理分别令 $v_{i2}=0$ 与 $v_{i1}=0$，得一般输出式：
 
 $$
@@ -150,8 +160,8 @@ $$
 ### 2.4.3 仪用放大器
 
 <figure class="ed-figure" markdown="span">
-  ![图 2-2 反相求和电路与经典三运放仪用放大器（INA）](../../assets/analog/a02-opamp-sum-sub-ina.svg)
-  <figcaption>图 2-2 反相求和电路与经典三运放仪用放大器（INA）</figcaption>
+  ![图 2-4 反相求和电路与经典三运放仪用放大器（INA）](../../assets/analog/a02-opamp-sum-sub-ina.svg)
+  <figcaption>图 2-4 反相求和电路与经典三运放仪用放大器（INA）</figcaption>
 </figure>
 
 为克服单运放求差电路的缺陷，传感器前置调理普遍采用**三运放仪用放大器（Instrumentation Amplifier）**：
@@ -174,8 +184,8 @@ $$
 ### 2.4.4 积分和微分电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 2-3 理想运算放大器反相积分电路与反相微分电路](../../assets/analog/a02-opamp-int-diff.svg)
-  <figcaption>图 2-3 理想运算放大器反相积分电路与反相微分电路</figcaption>
+  ![图 2-5 理想运算放大器反相积分电路与反相微分电路](../../assets/analog/a02-opamp-int-diff.svg)
+  <figcaption>图 2-5 理想运算放大器反相积分电路与反相微分电路</figcaption>
 </figure>
 
 将反相放大电路中的电阻替换为电容，即可实现微积分运算（同相端接地或接平衡电阻）：

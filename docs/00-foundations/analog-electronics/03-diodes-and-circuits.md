@@ -153,6 +153,11 @@ $$
 
 ### 3.4.3 二极管典型基本应用电路
 
+<figure class="ed-figure" markdown="span">
+  ![图 3-3 二极管典型基本应用电路：半波整流、双向限幅、正向钳位与二极管“或”/“与”门](../../assets/analog/a03-diode-apps.svg)
+  <figcaption>图 3-3 二极管典型基本应用电路：半波整流、双向限幅、正向钳位与二极管“或”/“与”门</figcaption>
+</figure>
+
 1. **整流电路（Rectifier）**：利用单向导电性将交流电转换为单向脉动直流电。
    - **半波整流**：单二极管，仅导通半个周期；输出直流平均值 $V_O \approx 0.45 V_2$（$V_2$ 为变压器副边交流有效值），二极管承受最大反向峰值电压 $V_{RM} = \sqrt{2} V_2$。
    - **全波 / 桥式整流**：正负半周均有电流同向流过负载，$V_O \approx 0.9 V_2$，纹波频率翻倍，滤波更容易（详见第 11 章）。
@@ -169,8 +174,8 @@ $$
 ### 3.5.1 齐纳二极管（稳压管）
 
 <figure class="ed-figure" markdown="span">
-  ![图 3-3 二极管正向限幅电路与齐纳稳压管并联稳压电路](../../assets/analog/a03-diode-clip-zener.svg)
-  <figcaption>图 3-3 二极管正向限幅电路与齐纳稳压管并联稳压电路</figcaption>
+  ![图 3-4 二极管正向限幅电路与齐纳稳压管并联稳压电路](../../assets/analog/a03-diode-clip-zener.svg)
+  <figcaption>图 3-4 二极管正向限幅电路与齐纳稳压管并联稳压电路</figcaption>
 </figure>
 
 - **工作原理**：工作在**反向击穿区**。只要反向电流 $I_Z$ 处于稳定范围 $[I_{Z\min},\, I_{Z\max}]$ 内，其两端电压基本稳定在标称稳定电压 $V_Z$，动态内阻 $r_z = \frac{\Delta V_Z}{\Delta I_Z}$ 很小（数欧至数十欧）。

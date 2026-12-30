@@ -66,6 +66,11 @@ $$
 
 ### 5.2.1 基本共射极（CE）放大电路与直交流通路
 
+<figure class="ed-figure" markdown="span">
+  ![图 5-2 基本固定偏置共射极放大电路与共源-共基（CS-CB BiCMOS Cascode）电路](../../assets/analog/a05-bjt-basic-ce-cascode.svg)
+  <figcaption>图 5-2 基本固定偏置共射极放大电路与共源-共基（CS-CB BiCMOS Cascode）电路</figcaption>
+</figure>
+
 基本共射电路由电源 $V_{CC}$、基极偏置电阻 $R_b$、集电极电阻 $R_c$ 及耦合电容 $C_1, C_2$ 组成。采用**先静态、后动态**的叠加分析原则：
 
 - **直流通路**（电容开路、交流信号源置零）：估算静态工作点 $Q(I_{BQ}, I_{CQ}, V_{CEQ})$：
@@ -79,8 +84,8 @@ $$
 ### 5.2.2 图解分析法与非线性失真
 
 <figure class="ed-figure" markdown="span">
-  ![图 5-2 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解](../../assets/analog/a05-bjt-distortion.svg)
-  <figcaption>图 5-2 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解</figcaption>
+  ![图 5-3 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解](../../assets/analog/a05-bjt-distortion.svg)
+  <figcaption>图 5-3 BJT 共射放大电路静态工作点 Q 位置与截止/饱和失真图解</figcaption>
 </figure>
 
 在输出特性曲线上同时作出两条负载线，可直观判断 $Q$ 点合理性与最大动态范围：
@@ -131,8 +136,8 @@ $$
 ### 5.2.4 分压式射极稳定偏置共射极放大电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 5-3 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型](../../assets/analog/a05-bjt-ce-model.svg)
-  <figcaption>图 5-3 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型</figcaption>
+  ![图 5-4 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型](../../assets/analog/a05-bjt-ce-model.svg)
+  <figcaption>图 5-4 分压式射极稳定偏置共射放大电路与 BJT 低频混合 π 小信号模型</figcaption>
 </figure>
 
 采用 $R_{b1}, R_{b2}$ 分压提供基极电位 $V_{BQ}$，并在发射极串入 $R_e$（可并联射极旁路电容 $C_e$）。
@@ -164,8 +169,8 @@ $$
 ### 5.2.5 共集电极（CC）与共基极（CB）放大电路及三组态对比
 
 <figure class="ed-figure" markdown="span">
-  ![图 5-4 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路](../../assets/analog/a05-bjt-cc-cb-darlington.svg)
-  <figcaption>图 5-4 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路</figcaption>
+  ![图 5-5 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路](../../assets/analog/a05-bjt-cc-cb-darlington.svg)
+  <figcaption>图 5-5 共集电极（射极跟随器）、共基极及达林顿复合管（CC-CC）放大电路</figcaption>
 </figure>
 
 - **共集电极放大电路（射极跟随器）**：信号从基极输入、发射极输出（集电极交流接地）。令 $R_L' = R_e \parallel R_L$：
