@@ -6,12 +6,6 @@
     - **核心演进主线**：傅里叶变换推广 $\rightarrow$ 单边拉普拉斯变换（性质与常用变换对） $\rightarrow$ 部分分式分解求逆变换 $\rightarrow$ $s$ 域运算电路模型与**运算法** $\rightarrow$ 复频域网络函数 $H(s)$（零极点分布与稳定性判据） $\rightarrow$ $H(\mathrm{j}\omega) = H(s)\big|_{s=\mathrm{j}\omega}$ 与零极点矢量法分析频率特性。
     - **工程与后续衔接**：$s$ 域分析、传递函数 $H(s)$ 与零极点图是《信号与系统》《自动控制原理》、开关电源环路补偿（PID / Type II / III）及模拟滤波器设计的核心数学工具。
 
-
-<figure class="ed-figure" markdown="span">
-  ![图 15-1 电感/电容含初值 s 域运算模型与 s 平面极点稳定性区域](../../assets/circuits/ch15-laplace-s-plane.svg)
-  <figcaption>图 15-1 电感/电容含初值 s 域运算模型与 s 平面极点稳定性区域</figcaption>
-</figure>
-
 ---
 
 ## 15.1 拉普拉斯变换
@@ -116,6 +110,11 @@ $$
 
 ### 15.3.1 KCL、KVL 与元件的 $s$ 域运算形式
 
+<figure class="ed-figure" markdown="span">
+  ![图 15-1 电感 L 与电容 C 含 0- 初值的 s 域串联电压源与并联电流源运算模型](../../assets/circuits/fig15-s-models.svg)
+  <figcaption>图 15-1 电感 L 与电容 C 含 0- 初值的 s 域串联电压源与并联电流源运算模型</figcaption>
+</figure>
+
 对时域基尔霍夫定律取拉氏变换，由线性性质直接得 $s$ 域形式：
 
 $$
@@ -177,6 +176,11 @@ H(s) = \mathcal{L}[h(t)] \;\Longleftrightarrow\; h(t) = \mathcal{L}^{-1}[H(s)], 
 $$
 
 ### 15.4.2 零极点分布与稳定性判据
+
+<figure class="ed-figure" markdown="span">
+  ![图 15-2 复频率 s 平面极点位置与时域固有响应稳定性对应关系](../../assets/circuits/fig15-s-plane.svg)
+  <figcaption>图 15-2 复频率 s 平面极点位置与时域固有响应稳定性对应关系</figcaption>
+</figure>
 
 将集中参数线性时不变电路的 $H(s)$ 因式分解为：
 

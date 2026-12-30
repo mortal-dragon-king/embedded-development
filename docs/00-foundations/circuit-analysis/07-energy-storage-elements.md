@@ -6,12 +6,6 @@
     - **核心主线**：元件物理模型与线性时不变定义 $\rightarrow$ 微分/积分两类伏安关系（VCR） $\rightarrow$ 瞬时功率与储能表达式 $\rightarrow$ 含初始状态的等效电路与串/并联化简 $\rightarrow$ 记忆性、连续性与对偶规律。
     - **承上启下**：本章建立的**初始状态（$u_C(t_0)$、$i_L(t_0)$）**、**直流稳态特性（电容开路、电感短路）**及**能量不能跃变**的物理本质，是第8章动态电路时域分析（换路定则、三要素法）以及后续正弦相量法与复频域分析的直接基石。
 
-
-<figure class="ed-figure" markdown="span">
-  ![图 7-1 电容与电感元件的伏安关系、储能特性与严格对偶结构](../../assets/circuits/ch07-cap-ind-duality.svg)
-  <figcaption>图 7-1 电容与电感元件的伏安关系、储能特性与严格对偶结构</figcaption>
-</figure>
-
 ---
 
 ## 7.1 电容元件
@@ -195,6 +189,11 @@ $$
 ---
 
 ## 7.4 动态元件核心特性与对偶关系
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-1 电容与电感的关联参考方向及含初始状态（uC(0-) / iL(0-)）等效电路模型](../../assets/circuits/fig07-cap-ind.svg)
+  <figcaption>图 7-1 电容与电感的关联参考方向及含初始状态（uC(0-) / iL(0-)）等效电路模型</figcaption>
+</figure>
 
 ### 记忆性、连续性与状态变量
 

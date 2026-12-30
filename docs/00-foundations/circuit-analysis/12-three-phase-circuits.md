@@ -8,12 +8,6 @@
 
     **知识演进主线**：对称三相电源与 Y/$\triangle$ 接法（线量与相量间的 $\sqrt{3}$ 倍及 $\pm 30^\circ$ 关系）$\rightarrow$ 对称三相电路的单相等效计算（化三相为一相）$\rightarrow$ 不对称三相电路与中线作用（中性点位移电压）$\rightarrow$ 三相功率计算与二瓦计法测量。
 
-
-<figure class="ed-figure" markdown="span">
-  ![图 12-1 对称三相 Y0/Y0 联结单相等效与正序线相电压相量关系](../../assets/circuits/ch12-three-phase-yd.svg)
-  <figcaption>图 12-1 对称三相 Y0/Y0 联结单相等效与正序线相电压相量关系</figcaption>
-</figure>
-
 ---
 
 ## 12.1 三相电路的基本概念
@@ -65,6 +59,11 @@ $$
 
 ### 12.1.3 三相电路
 
+<figure class="ed-figure" markdown="span">
+  ![图 12-1 正序对称三相 Y 联结线电压与相电压相量关系（超前 30°）](../../assets/circuits/fig12-phasor-yd.svg)
+  <figcaption>图 12-1 正序对称三相 Y 联结线电压与相电压相量关系（超前 30°）</figcaption>
+</figure>
+
 由三相电源、输电线和三相负载组成，按接法组合可分为 $\mathrm{Y/Y}$（含三相四线制 $\mathrm{Y_0/Y_0}$ 与三相三线制 $\mathrm{Y/Y}$）、$\mathrm{Y/\triangle}$、$\mathrm{\triangle/Y}$、$\mathrm{\triangle/\triangle}$。
 
 - **线量与相量定义**：
@@ -87,6 +86,11 @@ $$
 对称三相电路（电源对称、输电线阻抗对称、负载对称）的核心分析思想是**归结为一相计算法（单相等效法）**。
 
 ### 12.2.1 对称三相四线制（$\mathrm{Y_0/Y_0}$）系统的分析
+
+<figure class="ed-figure" markdown="span">
+  ![图 12-2 对称三相四线制 Y0/Y0 供电系统原理图](../../assets/circuits/fig12-three-phase-yy.svg)
+  <figcaption>图 12-2 对称三相四线制 Y0/Y0 供电系统原理图</figcaption>
+</figure>
 
 设对称 Y 接电源（$\dot{U}_A, \dot{U}_B, \dot{U}_C$）经对称端线阻抗 $Z_l$ 及中线阻抗 $Z_N$ 接对称 Y 接负载 $Z$：
 

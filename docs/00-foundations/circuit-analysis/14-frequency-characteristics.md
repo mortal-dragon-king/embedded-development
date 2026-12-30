@@ -7,12 +7,6 @@
 
     *注：本地《电路分析（第 2 版）》PDF 缺失原书 p.346（14.1.1 网络函数的定义），本笔记已按标准电路教材体系对其进行无缝补全，并与 `ch14.txt` 中的 14.1.2–14.3 正文内容保持完全一致的符号与逻辑衔接。*
 
-
-<figure class="ed-figure" markdown="span">
-  ![图 14-1 RLC 串联谐振选频曲线（品质因数 Q/带宽）与一阶滤波器波特图](../../assets/circuits/ch14-resonance-bode.svg)
-  <figcaption>图 14-1 RLC 串联谐振选频曲线（品质因数 Q/带宽）与一阶滤波器波特图</figcaption>
-</figure>
-
 ---
 
 ## 14.1 网络函数
@@ -72,6 +66,11 @@ $$
 含电感与电容的电路在特定频率下呈现**端口纯阻性（电压与电流同相，无功功率对外互消）**的现象称为**谐振**。计及信号源内阻、负载电阻及元件损耗电阻后，合并等效为标准的 **RLC 串联**与 **RLC 并联**两种基本模型。
 
 ### 14.2.1 RLC 串联谐振电路
+
+<figure class="ed-figure" markdown="span">
+  ![图 14-1 RLC 串联谐振归一化选频曲线（不同品质因数 Q 与 -3 dB 带宽 BW）](../../assets/circuits/fig14-rlc-resonance.svg)
+  <figcaption>图 14-1 RLC 串联谐振归一化选频曲线（不同品质因数 Q 与 -3 dB 带宽 BW）</figcaption>
+</figure>
 
 串联回路复阻抗 $Z(\mathrm{j}\omega) = R + \mathrm{j}\left(\omega L - \dfrac{1}{\omega C}\right)$，激励 $\dot{U}_S = U_S\angle 0^\circ$，电流 $\dot{I} = \dot{U}_S / Z(\mathrm{j}\omega)$。
 
@@ -168,6 +167,11 @@ $$
 **滤波器**利用电抗元件阻抗随频率变化的特性，使有用频段（**通带**）顺利通过、抑制无用频段（**阻带**）。仅由 $R, L, C$ 构成者为**无源滤波器**（通带增益 $\le 1$，无需供电但带载能力受负载影响）；引入运放、晶体管者为**有源滤波器**（可提供增益与隔离，免用笨重电感）。通带与阻带的分界点取幅频特性下降至最大值的 $1/\sqrt{2}$（**$-3\text{ dB}$**）处的**截止频率 $\omega_c$**（教材亦记为 $\omega_H$）。
 
 ### 14.3.1 一阶低通与高通滤波器（RC / RL）
+
+<figure class="ed-figure" markdown="span">
+  ![图 14-2 一阶 RC 低通与高通滤波器精确波特图（幅频与相频特性）](../../assets/circuits/fig14-bode-filters.svg)
+  <figcaption>图 14-2 一阶 RC 低通与高通滤波器精确波特图（幅频与相频特性）</figcaption>
+</figure>
 
 - **低通滤波器（LPF）**：让 $\omega < \omega_c$ 的低频通过、衰减高频。RC 低通取**电容电压**输出（高频电容趋于短路），RL 低通取**电阻电压**输出（高频电感趋于开路）。
 - **高通滤波器（HPF）**：让 $\omega > \omega_c$ 的高频通过、阻断直流与低频。RC 高通取**电阻电压**输出（低频电容趋于开路），RL 高通取**电感电压**输出（低频电感趋于短路）。

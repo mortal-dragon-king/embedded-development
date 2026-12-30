@@ -8,12 +8,6 @@
     - **单口化简与匹配**：替代定理 + 叠加定理 $\Longrightarrow$ 戴维宁/诺顿定理 $\Longrightarrow$ 最大功率传输定理
     - **拓扑与对称规律**：特勒根定理（仅由 KCL/KVL 决定） $\Longrightarrow$ 互易定理（线性纯电阻无源网络）与对偶原理
 
-
-<figure class="ed-figure" markdown="span">
-  ![图 4-1 戴维南/诺顿等效变换与最大功率传输/效率特性曲线](../../assets/circuits/ch04-thevenin-norton-mpt.svg)
-  <figcaption>图 4-1 戴维南/诺顿等效变换与最大功率传输/效率特性曲线</figcaption>
-</figure>
-
 ---
 
 ## 4.1 叠加定理与齐性定理
@@ -72,6 +66,11 @@ $$
 
 ### 4.3.1 定理内容与数学表达
 
+<figure class="ed-figure" markdown="span">
+  ![图 4-1 线性含源一端口网络的戴维南等效与诺顿等效](../../assets/circuits/fig04-thevenin-norton.svg)
+  <figcaption>图 4-1 线性含源一端口网络的戴维南等效与诺顿等效</figcaption>
+</figure>
+
 - **戴维宁定理**：任何一个**线性含源单口网络 $N_S$**，对外电路而言，可用一个电压源 $u_{oc}$ 与电阻 $R_{eq}$ 的**串联**支路等效。其中 $u_{oc}$ 为 $N_S$ 的**端口开路电压**，$R_{eq}$ 为将 $N_S$ 内全部独立电源置零后所得无源单口网络 $N_0$ 的等效电阻。端口外特性（非关联方向）：
 
 $$
@@ -104,6 +103,11 @@ $$
 ---
 
 ## 4.4 最大功率传输定理
+
+<figure class="ed-figure" markdown="span">
+  ![图 4-2 归一化负载功率 PL/Pmax 与传输效率 η 随 RL/Req 的变化曲线](../../assets/circuits/fig04-max-power.svg)
+  <figcaption>图 4-2 归一化负载功率 PL/Pmax 与传输效率 η 随 RL/Req 的变化曲线</figcaption>
+</figure>
 
 将固定线性含源单口网络 $N_S$（设 $R_{eq} > 0$）化简为戴维宁/诺顿等效电路，接可变纯电阻负载 $R_L$。负载吸收功率为：
 

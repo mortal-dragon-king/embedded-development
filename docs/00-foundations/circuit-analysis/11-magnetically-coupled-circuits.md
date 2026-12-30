@@ -5,12 +5,6 @@
 
     **知识演进主线**：磁耦合与同名端（建立元件伏安关系）$\rightarrow$ 耦合电感串并联与等效去耦（化有互感为无互感）$\rightarrow$ 空心变压器（引入/反射阻抗与单侧等效）$\rightarrow$ 理想变压器（全耦合无损耗极限下的变压、变流与阻抗变换）。
 
-
-<figure class="ed-figure" markdown="span">
-  ![图 11-1 耦合电感 T 形去耦等效电路与理想变压器阻抗变换](../../assets/circuits/ch11-coupled-t-transformer.svg)
-  <figcaption>图 11-1 耦合电感 T 形去耦等效电路与理想变压器阻抗变换</figcaption>
-</figure>
-
 ---
 
 ## 11.1 磁耦合
@@ -108,6 +102,11 @@ $$
 
 ### 11.2.4 两耦合电感线圈的 T 形等效去耦
 
+<figure class="ed-figure" markdown="span">
+  ![图 11-1 同侧共端耦合电感与 T 形等效去耦电路](../../assets/circuits/fig11-coupled-t.svg)
+  <figcaption>图 11-1 同侧共端耦合电感与 T 形等效去耦电路</figcaption>
+</figure>
+
 当两耦合电感具有**一个公共连接端**（构成三端网络）时，可直接替换为无互感的 T 形电感网络：
 
 | 公共端连接方式 | 支路 1 串联臂 | 支路 2 串联臂 | 公共接地/中间臂 | 说明 |
@@ -200,6 +199,11 @@ $$
 - **功率与储能特性**：瞬时吸收功率 $p(t) = u_1 i_1 + u_2 i_2 = 0$，总储能 $W(t) = 0$。理想变压器**既不消耗能量，也不储存能量**，仅起电压、电流与阻抗变换作用。
 
 ### 11.4.3 理想变压器的阻抗变换性质
+
+<figure class="ed-figure" markdown="span">
+  ![图 11-2 理想变压器（n:1）接负载 ZL 及折合至一次侧的等效输入阻抗](../../assets/circuits/fig11-ideal-transformer.svg)
+  <figcaption>图 11-2 理想变压器（n:1）接负载 ZL 及折合至一次侧的等效输入阻抗</figcaption>
+</figure>
 
 | 折合方向 | 折合后等效阻抗 | 折合后独立电压源 / 电流源 | 核心特点 |
 | :--- | :---: | :---: | :--- |
