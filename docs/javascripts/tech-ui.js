@@ -277,9 +277,148 @@
     rafId = requestAnimationFrame(frame);
   }
 
+  let lbEl = null;
+
+  function ensureLightbox() {
+    if (lbEl && document.body.contains(lbEl)) return lbEl;
+    lbEl = document.createElement("div");
+    lbEl.className = "ed-lightbox";
+    lbEl.innerHTML = `
+      <div class="ed-lb-bar">
+        <div class="ed-lb-title" id="ed-lb-title"></div>
+        <div class="ed-lb-controls">
+          <button type="button" class="ed-lb-btn" id="ed-lb-out" title="缩小">−</button>
+          <button type="button" class="ed-lb-btn" id="ed-lb-reset" title="重置缩放">100%</button>
+          <button type="button" class="ed-lb-btn" id="ed-lb-in" title="放大">+</button>
+          <a class="ed-lb-btn" id="ed-lb-open" target="_blank" rel="noopener">新标签页打开原图 ↗</a>
+          <button type="button" class="ed-lb-btn is-close" id="ed-lb-close" title="关闭 (ESC)">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="ed-lb-stage" id="ed-lb-stage">
+        <img class="ed-lb-img" id="ed-lb-img" alt="" />
+      </div>
+      <div class="ed-lb-hint">滚轮缩放 · 按住拖拽平移 · 点击空白处或按 ESC 关闭</div>
+    `;
+    document.body.appendChild(lbEl);
+
+    const stage = lbEl.querySelector("#ed-lb-stage");
+    const img = lbEl.querySelector("#ed-lb-img");
+    const resetBtn = lbEl.querySelector("#ed-lb-reset");
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function applyTransform() {
+      img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      resetBtn.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function setZoom(next) {
+      scale = Math.max(0.5, Math.min(4.5, next));
+      if (scale <= 1) {
+        tx = 0;
+        ty = 0;
+      }
+      applyTransform();
+    }
+
+    function close() {
+      lbEl.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    lbEl._openFigure = (src, caption) => {
+      img.src = src;
+      img.alt = caption || "";
+      lbEl.querySelector("#ed-lb-title").textContent = caption || "矢量电路原理图";
+      lbEl.querySelector("#ed-lb-open").href = src;
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform();
+      lbEl.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    };
+
+    lbEl.querySelector("#ed-lb-in").addEventListener("click", () => setZoom(scale + 0.3));
+    lbEl.querySelector("#ed-lb-out").addEventListener("click", () => setZoom(scale - 0.3));
+    resetBtn.addEventListener("click", () => {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform();
+    });
+    lbEl.querySelector("#ed-lb-close").addEventListener("click", close);
+
+    stage.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.2 : -0.2;
+        setZoom(scale + delta);
+      },
+      { passive: false }
+    );
+
+    stage.addEventListener("mousedown", (e) => {
+      if (e.target === stage && scale <= 1.01) return;
+      dragging = true;
+      startX = e.clientX - tx;
+      startY = e.clientY - ty;
+      stage.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      tx = e.clientX - startX;
+      ty = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove("is-dragging");
+    });
+
+    stage.addEventListener("click", (e) => {
+      if (e.target === stage && Math.abs(tx) < 4 && Math.abs(ty) < 4) {
+        close();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lbEl.classList.contains("is-open")) {
+        close();
+      }
+    });
+
+    return lbEl;
+  }
+
+  function initFigureLightbox() {
+    const imgs = document.querySelectorAll(".md-typeset .ed-figure img");
+    if (!imgs.length) return;
+    const lb = ensureLightbox();
+    imgs.forEach((img) => {
+      if (img.dataset.edLbBound === "1") return;
+      img.dataset.edLbBound = "1";
+      img.addEventListener("click", () => {
+        const fig = img.closest("figure");
+        const cap = fig ? fig.querySelector("figcaption") : null;
+        const title = (cap && cap.textContent.trim()) || img.alt || "";
+        lb._openFigure(img.currentSrc || img.src, title);
+      });
+    });
+  }
+
   function boot() {
     initSpotlightCards();
     initSignalLab();
+    initFigureLightbox();
   }
 
   if (typeof document$ !== "undefined") {

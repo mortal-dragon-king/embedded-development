@@ -74,13 +74,13 @@
 <g stroke-width='0.84'>
 <g fill='#0f172a' stroke='#0f172a'>
 <g fill='#0f172a' stroke='#0f172a'>
-<path d='M39.83366 76.16692V63.50009H27.84378M27.84378 50.31088H39.83366V37.64406' fill='none'/>
+<path d='M39.83366 76.60518V63.65349H27.5649M27.5649 50.15749H39.83366V37.2058' fill='none'/>
 <g stroke-width='1.68'>
-<path d='M27.84378 66.3262V47.48477M24.96634 63.50009V50.31088' fill='none'/>
+<path d='M27.5649 66.54533V47.26564M24.62051 63.65349V50.15749' fill='none'/>
 </g>
-<path d='M24.96634 56.90549H15.4339' fill='none'/>
+<path d='M24.62051 56.90549H14.87611' fill='none'/>
 </g>
-<g transform='translate(41.54662,56.90549)'>
+<g transform='translate(41.58646,56.90549)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
@@ -88,25 +88,25 @@
 </g>
 </g>
 <g fill='#0f172a' stroke='#0f172a'>
-<path d='M136.57324 76.16692V63.50009H148.56313M148.56313 50.31088H136.57324V37.64406' fill='none'/>
+<path d='M136.57324 76.60518V63.65349H148.84201M148.84201 50.15749H136.57324V37.2058' fill='none'/>
 <g stroke-width='1.68'>
-<path d='M148.56313 66.3262V47.48477M151.44057 63.50009V50.31088' fill='none'/>
+<path d='M148.84201 66.54533V47.26564M151.78639 63.65349V50.15749' fill='none'/>
 </g>
-<path d='M151.44057 56.90549H160.973' fill='none'/>
+<path d='M151.78639 56.90549H161.53079' fill='none'/>
 </g>
-<g transform='matrix(-1.0,0.0,0.0,1.0,134.86029,56.90549)'>
+<g transform='matrix(-1.0,0.0,0.0,1.0,134.82045,56.90549)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
 </g>
 </g>
 </g>
-<path d='M15.8539 56.90549H9.34966M9.34966 56.90549H2.84544' fill='none'/>
+<path d='M15.29611 56.90549H9.07077M9.07077 56.90549H2.84544' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
 <g stroke-width='0.84'>
 </g>
 </g>
-<g transform='matrix(-1.0,0.0,0.0,-1.0,9.34966,56.90549)'>
+<g transform='matrix(-1.0,0.0,0.0,-1.0,9.07077,56.90549)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
@@ -141,12 +141,12 @@
 </g>
 </g>
 </g>
-<path d='M160.55301 56.90549H167.05745M167.05745 56.90549H173.5619' fill='none'/>
+<path d='M161.1108 56.90549H167.33633M167.33633 56.90549H173.5619' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
 <g stroke-width='0.84'>
 </g>
 </g>
-<g transform='translate(167.05745,56.90549)'>
+<g transform='translate(167.33633,56.90549)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
@@ -181,10 +181,10 @@
 </g>
 </g>
 </g>
-<path d='M39.83366 75.74692V82.51277L39.83365 90.00168M39.83365 114.85794L39.83366 122.34688H136.57324' fill='none'/>
+<path d='M39.83366 76.18518V82.51277L39.83365 89.68295M39.83365 115.17667L39.83366 122.34688H136.57324' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M44.49422 114.85794V90.00168H35.17308V114.85794ZM35.17308 90.00168' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M44.61375 115.17667V89.68295H35.05354V115.17667ZM35.05354 89.68295' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
@@ -210,7 +210,7 @@
 </g>
 </g>
 </g>
-<g transform='translate(17.74739,100.15858)'>
+<g transform='translate(17.6159,100.15858)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -240,10 +240,10 @@
 </g>
 </g>
 </g>
-<path d='M136.57324 75.74692V82.51277V90.00168M136.57324 114.85794V122.34688' fill='none'/>
+<path d='M136.57324 76.18518V82.51277V89.68295M136.57324 115.17667V122.34688' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M141.23381 114.85794V90.00168H131.91267V114.85794ZM131.91267 90.00168' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M141.35335 115.17667V89.68295H131.79314V115.17667ZM131.79314 89.68295' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
@@ -269,7 +269,7 @@
 </g>
 </g>
 </g>
-<g transform='translate(114.48698,100.15858)'>
+<g transform='translate(114.3555,100.15858)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -397,18 +397,18 @@
 </g>
 </g>
 </g>
-<path d='M39.83366 38.06406V31.29819H136.57324V38.06406' fill='none'/>
-<path d='M88.20367 31.29819V20.7023M88.20367 2.06V-8.5359' fill='none'/>
+<path d='M39.83366 37.6258V31.29819H136.57324V37.6258' fill='none'/>
+<path d='M88.20367 31.29819V20.94136M88.20367 1.82094V-8.5359' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M97.52483 11.38115C97.52483 16.52914 93.35167 20.7023 88.20367 20.7023C83.05568 20.7023 78.88252 16.52914 78.88252 11.38115C78.88252 6.23315 83.05568 2.06 88.20367 2.06C93.35167 2.06 97.52483 6.23315 97.52483 11.38115ZM88.20367 11.38115' fill='none'/>
-<path d='M88.20367 17.90591V4.85638' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M97.76389 11.38115C97.76389 16.66116 93.48369 20.94136 88.20367 20.94136C82.92366 20.94136 78.64346 16.66116 78.64346 11.38115S82.92366 1.82094 88.20367 1.82094C93.48369 1.82094 97.76389 6.10114 97.76389 11.38115ZM88.20367 11.38115' fill='none'/>
+<path d='M88.20367 18.07326V4.68904' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
 <g fill='#0f172a'>
-<path d='M88.20367 8.46329H86.212L88.20367 4.23099L90.19534 8.46329Z'/>
+<path d='M88.20367 8.34375H86.212L88.20367 4.11145L90.19534 8.34375Z'/>
 </g>
 </g>
-<g transform='matrix(0.0,-1.0,1.0,0.0,88.20367,6.72058)'>
+<g transform='matrix(0.0,-1.0,1.0,0.0,88.20367,6.60104)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'/>
 </g>
 <g stroke-width='0.84'>
@@ -436,7 +436,7 @@
 </g>
 </g>
 </g>
-<g transform='translate(100.1604,9.10992)'>
+<g transform='translate(100.42337,9.10992)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -470,7 +470,7 @@
 <g fill='#1d4ed8' stroke='#1d4ed8'>
 <g fill='#1d4ed8' stroke='#1d4ed8'>
 </g>
-<g transform='translate(31.4454,-33.45958)'>
+<g transform='translate(31.4454,-34.88187)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#1d4ed8'>
 <g stroke='none'>
@@ -524,8 +524,8 @@
 </g>
 </g>
 </g>
-<path d='M227.62204 75.11522H252.96782M259.18175 75.11522H284.52753L321.39116 76.03702' fill='none'/>
-<g transform='translate(216.21967,74.0323)'>
+<path d='M227.62204 76.03702L252.88814 76.037M259.26143 76.037L284.52753 76.03702H321.39116' fill='none'/>
+<g transform='translate(216.21967,74.9541)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -538,13 +538,13 @@
 </g>
 </g>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M252.96782 84.43637V65.79407M259.18175 84.43637V65.79407' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M252.88814 85.59721V66.47679M259.26143 85.59721V66.47679' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
 </g>
-<g transform='translate(256.07478,75.11522)'>
+<g transform='translate(256.07478,76.037)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
@@ -554,12 +554,12 @@
 <g fill='#0f172a' stroke='#0f172a'>
 <g fill-opacity='1.0'>
 <g fill='#fff'>
-<path d='M229.21512 75.11522C229.21512 75.99506 228.50188 76.7083 227.62204 76.7083S226.02896 75.99506 226.02896 75.11522S226.7422 73.52214 227.62204 73.52214S229.21512 74.23538 229.21512 75.11522ZM227.62204 75.11522'/>
+<path d='M229.21512 76.03702C229.21512 76.91685 228.50188 77.6301 227.62204 77.6301S226.02896 76.91685 226.02896 76.03702C226.02896 75.15718 226.7422 74.44394 227.62204 74.44394S229.21512 75.15718 229.21512 76.03702ZM227.62204 76.03702'/>
 <path d=''/>
 </g>
 </g>
 </g>
-<g transform='translate(227.62204,75.11522)'>
+<g transform='translate(227.62204,76.03702)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
@@ -569,18 +569,18 @@
 <g fill='#0f172a' stroke='#0f172a'>
 <g fill='#0f172a'>
 <g fill-opacity='1.0'>
-<path d='M286.1206 75.11522C286.1206 75.99506 285.40736 76.7083 284.52753 76.7083C283.64769 76.7083 282.93445 75.99506 282.93445 75.11522S283.64769 73.52214 284.52753 73.52214C285.40736 73.52214 286.1206 74.23538 286.1206 75.11522ZM284.52753 75.11522'/>
+<path d='M286.1206 76.03702C286.1206 76.91685 285.40736 77.6301 284.52753 77.6301C283.64769 77.6301 282.93445 76.91685 282.93445 76.03702C282.93445 75.15718 283.64769 74.44394 284.52753 74.44394C285.40736 74.44394 286.1206 75.15718 286.1206 76.03702ZM284.52753 76.03702'/>
 </g>
 </g>
 </g>
-<g transform='translate(284.52753,75.11522)'>
+<g transform='translate(284.52753,76.03702)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
 </g>
 </g>
 </g>
-<g transform='translate(250.06537,88.77538)'>
+<g transform='translate(250.06537,89.96013)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -592,22 +592,22 @@
 </g>
 </g>
 </g>
-<path d='M284.52753 75.11522V83.45767M284.52753 108.31393V116.6564' fill='none'/>
+<path d='M284.52753 76.03702V85.02235M284.52753 110.51607V119.50142' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M289.1881 108.31393V83.45767H279.86696V108.31393ZM279.86696 83.45767' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M289.30763 110.51607V85.02235H279.74742V110.51607ZM279.74742 85.02235' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
 </g>
-<g transform='matrix(0.0,1.0,-1.0,0.0,284.52753,95.8858)'>
+<g transform='matrix(0.0,1.0,-1.0,0.0,284.52753,97.76921)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
 </g>
 </g>
 </g>
-<g transform='translate(264.8574,93.61458)'>
+<g transform='translate(264.72592,95.49799)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -622,7 +622,7 @@
 <g fill='#dc2626' stroke='#dc2626'>
 <g fill='#dc2626' stroke='#dc2626'>
 </g>
-<g transform='translate(273.11703,121.66458)'>
+<g transform='translate(273.11703,124.5096)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#dc2626'>
 <g stroke='none'>
@@ -637,22 +637,22 @@
 </g>
 </g>
 </g>
-<path d='M284.52753 75.11522V59.94415M284.52753 35.08789V19.91682' fill='none'/>
+<path d='M284.52753 76.03702V60.72377M284.52753 35.23006V19.91682' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M279.86696 35.08789V59.94415H289.1881V35.08789ZM289.1881 59.94415' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M279.74742 35.23006V60.72377H289.30763V35.23006ZM289.30763 60.72377' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
 </g>
-<g transform='matrix(0.0,-1.0,1.0,0.0,284.52753,47.51602)'>
+<g transform='matrix(0.0,-1.0,1.0,0.0,284.52753,47.97691)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'/>
 </g>
 </g>
 </g>
-<g transform='translate(291.35759,45.2448)'>
+<g transform='translate(291.48907,45.70569)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -680,7 +680,7 @@
 <g fill='#b45309' stroke='#b45309'>
 <g fill='#b45309' stroke='#b45309'>
 </g>
-<g transform='translate(289.16737,65.5821)'>
+<g transform='translate(289.16737,66.5039)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#b45309'>
 <g stroke='none'>
@@ -696,10 +696,10 @@
 </g>
 </g>
 </g>
-<path d='M372.85579 65.44139H388.18063M394.39456 65.44139H409.71942' fill='none'/>
+<path d='M372.85579 65.44139H388.10095M394.47424 65.44139H409.71942' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M388.18063 74.76254V56.12024M394.39456 74.76254V56.12024' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M388.10095 75.0016V55.88118M394.47424 75.0016V55.88118' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
@@ -740,7 +740,7 @@
 </g>
 </g>
 </g>
-<g transform='translate(385.27818,79.10155)'>
+<g transform='translate(385.27818,79.36452)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -764,10 +764,10 @@
 </g>
 </g>
 </g>
-<path d='M321.39116 54.84576L310.13481 55.76755V28.45273L330.42737 28.45271M355.28363 28.45271L375.57622 28.45273V65.44139' fill='none'/>
+<path d='M321.39116 54.84576H310.13481V28.45273L330.10864 28.45271M355.60236 28.45271L375.57622 28.45273V65.44139' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M330.42737 33.11328H355.28363V23.79214H330.42737Z' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M330.10864 33.23282H355.60235V23.67261H330.10864Z' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
@@ -793,7 +793,7 @@
 </g>
 </g>
 </g>
-<g transform='translate(336.26225,10.1137)'>
+<g transform='translate(336.26225,9.98221)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -805,10 +805,10 @@
 </g>
 </g>
 </g>
-<path d='M310.13481 28.45273L310.1348 25.23198M310.1348 .37572L310.13481-2.84502L310.1348-13.25328M310.1348-19.46721L310.13481-29.87547' fill='none'/>
+<path d='M310.13481 28.45273L310.1348 25.5507M310.1348 .05699L310.13481-2.84502L310.1348-13.1736M310.1348-19.54689L310.13481-29.87547' fill='none'/>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M305.47423 .37572V25.23198H314.79536V.37572ZM314.79536 25.23198' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M305.35469 .05699V25.5507H314.9149V.05699ZM314.9149 25.5507' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
@@ -820,7 +820,7 @@
 </g>
 </g>
 </g>
-<g transform='translate(290.81618,10.53262)'>
+<g transform='translate(290.6847,10.53262)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
@@ -833,8 +833,8 @@
 </g>
 </g>
 <g fill='#0f172a' stroke='#0f172a'>
-<g stroke-width='0.924'>
-<path d='M319.45595-13.25328H300.81364M319.45595-19.46721H300.81364' fill='none'/>
+<g stroke-width='0.94078'>
+<path d='M319.695-13.1736H300.57458M319.695-19.54689H300.57458' fill='none'/>
 <g stroke-width='0.84'>
 </g>
 </g>
@@ -846,7 +846,7 @@
 </g>
 </g>
 </g>
-<g transform='translate(286.15924,-18.63147)'>
+<g transform='translate(285.89627,-18.63147)'>
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-46.622666,73.46649)scale(-1,-1)'>
 <g fill='#0f172a'>
 <g stroke='none'>
