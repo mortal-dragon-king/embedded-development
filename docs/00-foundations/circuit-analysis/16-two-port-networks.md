@@ -64,6 +64,29 @@ $$
 | **$T$** | $\dfrac{1}{Z_{21}}\begin{bmatrix}Z_{11} & \Delta_Z \\ 1 & Z_{22}\end{bmatrix}$ | $-\dfrac{1}{Y_{21}}\begin{bmatrix}Y_{22} & 1 \\ \Delta_Y & Y_{11}\end{bmatrix}$ | $\begin{bmatrix}A & B \\ C & D\end{bmatrix}$ | $-\dfrac{1}{H_{21}}\begin{bmatrix}\Delta_H & H_{11} \\ H_{22} & 1\end{bmatrix}$ |
 | **$H$** | $\dfrac{1}{Z_{22}}\begin{bmatrix}\Delta_Z & Z_{12} \\ -Z_{21} & 1\end{bmatrix}$ | $\dfrac{1}{Y_{11}}\begin{bmatrix}1 & -Y_{12} \\ Y_{21} & \Delta_Y\end{bmatrix}$ | $\dfrac{1}{D}\begin{bmatrix}B & \Delta_T \\ -1 & C\end{bmatrix}$ | $\begin{bmatrix}H_{11} & H_{12} \\ H_{21} & H_{22}\end{bmatrix}$ |
 
+??? note "教材公式推导：四套参数互易条件与 $Z \leftrightarrow T$ 矩阵换算的严格推导"
+    1. **由互易定理统一推导互易条件**：对无受控源的线性松弛二端口网络，分别施加以相同测试电流源 $\dot{I}_S$（先接端口 1、端口 2 开路测 $\dot{U}_2 = Z_{21}\dot{I}_S$；再接端口 2、端口 1 开路测 $\dot{U}_1 = Z_{12}\dot{I}_S$）。由第 4 章互易定理（形式二）知两开路响应电压相等 $\dot{U}_2 = \dot{U}_1$，立得 **$Z_{12} = Z_{21}$**。同理改用电压源短路测试得 **$Y_{12} = Y_{21}$**；用混合激励（互易定理形式三：端口 1 加电流源、端口 2 短路测 $-\dot{I}_2 = -H_{21}\dot{I}_1$ 与端口 2 加电压源、端口 1 开路测 $\dot{U}_1 = H_{12}\dot{U}_2$）立得 **$H_{12} = -H_{21}$**。
+
+    2. **$Z \leftrightarrow T$ 参数换算与 $\Delta_T = 1$ 推导**：由 $Z$ 方程第二式 $\dot{U}_2 = Z_{21}\dot{I}_1 + Z_{22}\dot{I}_2$，解出 $\dot{I}_1$ 并改写为以 $(\dot{U}_2, -\dot{I}_2)$ 为自变量：
+
+    $$
+    \dot{I}_1 = \frac{1}{Z_{21}}\dot{U}_2 + \frac{Z_{22}}{Z_{21}}(-\dot{I}_2)
+    $$
+
+    代入 $Z$ 方程第一式 $\dot{U}_1 = Z_{11}\dot{I}_1 + Z_{12}\dot{I}_2$：
+
+    $$
+    \dot{U}_1 = \frac{Z_{11}}{Z_{21}}\dot{U}_2 + \left(\frac{Z_{11}Z_{22}}{Z_{21}} - Z_{12}\right)(-\dot{I}_2) = \frac{Z_{11}}{Z_{21}}\dot{U}_2 + \frac{\Delta_Z}{Z_{21}}(-\dot{I}_2)
+    $$
+
+    对照 $T$ 参数方程，立得 $A = \dfrac{Z_{11}}{Z_{21}},\; B = \dfrac{\Delta_Z}{Z_{21}},\; C = \dfrac{1}{Z_{21}},\; D = \dfrac{Z_{22}}{Z_{21}}$。计算行列式 $\Delta_T$：
+
+    $$
+    \Delta_T = AD - BC = \frac{Z_{11}Z_{22} - (Z_{11}Z_{22} - Z_{12}Z_{21})}{Z_{21}^2} = \frac{Z_{12}}{Z_{21}}
+    $$
+
+    故互易条件 $Z_{12} = Z_{21}$ 与 **$\Delta_T = AD - BC = 1$** 完全等价！
+
 ---
 
 ## 16.3 二端口网络的特性阻抗
@@ -98,16 +121,66 @@ $$
   2. 当 $Z_{L1}=Z_{C1}$ 时，必有 $Z_{i2}=Z_{C2}$；
   3. **全匹配状态**：当 $Z_{L1}=Z_{C1}$ 且 $Z_{L2}=Z_{C2}$ 同时满足时，信号通过该二端口网络传输损耗最小。多个相同对称环节级联后，整个网络的特性阻抗仍等于单个环节的 $Z_C$。
 
+??? note "教材公式推导：影像（特性）阻抗 $Z_{C1}, Z_{C2}$ 与开/短路几何均值证明"
+    将 $Z_{L2} = Z_{C2}$ 时 $Z_{i1} = Z_{C1}$ 以及 $Z_{L1} = Z_{C1}$ 时 $Z_{i2} = Z_{C2}$ 联立方程组：
+
+    $$
+    \begin{cases}
+    Z_{C1} = \dfrac{A Z_{C2} + B}{C Z_{C2} + D} \implies C Z_{C1} Z_{C2} + D Z_{C1} - A Z_{C2} - B = 0 \\[8pt]
+    Z_{C2} = \dfrac{D Z_{C1} + B}{C Z_{C1} + A} \implies C Z_{C1} Z_{C2} + A Z_{C2} - D Z_{C1} - B = 0
+    \end{cases}
+    $$
+
+    将两式相加与相减，直接解出乘积与比值：
+
+    $$
+    2 C Z_{C1} Z_{C2} = 2 B \implies Z_{C1} Z_{C2} = \frac{B}{C}, \qquad 2 D Z_{C1} = 2 A Z_{C2} \implies \frac{Z_{C1}}{Z_{C2}} = \frac{A}{D}
+    $$
+
+    再将二式相乘与相除开方，立得：
+
+    $$
+    Z_{C1} = \sqrt{\frac{AB}{CD}} = \sqrt{\frac{B}{D}\cdot\frac{A}{C}} = \sqrt{Z_{i1}(0)\,Z_{i1}(\infty)}, \qquad Z_{C2} = \sqrt{\frac{DB}{AC}} = \sqrt{\frac{B}{A}\cdot\frac{D}{C}} = \sqrt{Z_{i2}(0)\,Z_{i2}(\infty)}
+    $$
+
 ---
 
 ## 16.4 二端口网络的等效电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 16-1 二端口标准参考方向及互易网络的 Z 参数 T 形、Y 参数 Π 形等效电路](../../assets/circuits/fig16-twoport-zy.svg)
-  <figcaption>图 16-1 二端口标准参考方向及互易网络的 Z 参数 T 形、Y 参数 Π 形等效电路</figcaption>
+  ![图 16-1 教材原图：线性松弛二端口与 Z 参数 T 形、Y 参数 Π 形等效电路（含非互易与互易）](../../assets/circuits/ch16/ct16-01-twoport-zy-equiv.png)
+  <figcaption>图 16-1 教材原图：线性松弛二端口网络符号（上）及由 Z 参数、Y 参数表征的非互易（左）与互易（右）等效电路（《电路分析》第 2 版）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 16-2 教材原图：由 T 参数和 H 参数表征的非互易与互易二端口等效电路](../../assets/circuits/ch16/ct16-02-twoport-th-equiv.png)
+  <figcaption>图 16-2 教材原图：由 T 参数（上）和 H 参数（下）表征的非互易（左）与互易（右）二端口等效电路（《电路分析》第 2 版）</figcaption>
 </figure>
 
 通过方程恒等变形，可将任意线性松弛二端口等效为不含受控源的 **$\text{T}$ 形 / $\Pi$ 形电路（互易网络）** 或 **含单个受控源的电路（非互易网络）**：
+
+??? note "教材公式推导：由 $Z$、$Y$ 方程恒等凑项导出 T 形与 $\Pi$ 形等效电路"
+    1. **$Z$ 参数 $\to$ T 形等效（图 16-1 中）**：在 $\dot{U}_1 = Z_{11}\dot{I}_1 + Z_{12}\dot{I}_2$ 与 $\dot{U}_2 = Z_{21}\dot{I}_1 + Z_{22}\dot{I}_2$ 中分别凑出公共项 $Z_{12}(\dot{I}_1 + \dot{I}_2)$：
+
+    $$
+    \begin{cases}
+    \dot{U}_1 = (Z_{11} - Z_{12})\dot{I}_1 + Z_{12}(\dot{I}_1 + \dot{I}_2) \\[4pt]
+    \dot{U}_2 = (Z_{22} - Z_{12})\dot{I}_2 + Z_{12}(\dot{I}_1 + \dot{I}_2) + (Z_{21} - Z_{12})\dot{I}_1
+    \end{cases}
+    $$
+
+    此式与图 16-1（中左）T 形电路加右侧 CCVS $(Z_{21} - Z_{12})\dot{I}_1$ 逐项一一对应；当网络互易（$Z_{21} = Z_{12}$）时受控源消失，化为无源 T 形网络。
+
+    2. **$Y$ 参数 $\to$ $\Pi$ 形等效（图 16-1 下）**：在 $\dot{I}_1 = Y_{11}\dot{U}_1 + Y_{12}\dot{U}_2$ 与 $\dot{I}_2 = Y_{21}\dot{U}_1 + Y_{22}\dot{U}_2$ 中凑出桥接支路电流 $(-Y_{12})(\dot{U}_1 - \dot{U}_2)$：
+
+    $$
+    \begin{cases}
+    \dot{I}_1 = (Y_{11} + Y_{12})\dot{U}_1 + (-Y_{12})(\dot{U}_1 - \dot{U}_2) \\[4pt]
+    \dot{I}_2 = (Y_{22} + Y_{12})\dot{U}_2 + (-Y_{12})(\dot{U}_2 - \dot{U}_1) + (Y_{21} - Y_{12})\dot{U}_1
+    \end{cases}
+    $$
+
+    对应图 16-1（下左）$\Pi$ 形电路并联 VCCS $(Y_{21} - Y_{12})\dot{U}_1$；互易（$Y_{21} = Y_{12}$）时退化为无源 $\Pi$ 形网络。$T$、$H$ 参数等效电路（图 16-2）直接将表 16-1 的 $Z(T)$、$Z(H)$ 代入上述 T 形公式即得。
 
 | 参数形式 | 互易网络（无受控源）等效拓扑 | 非互易网络附加受控源 |
 | :---: | :--- | :--- |
@@ -123,6 +196,11 @@ $$
 
 ## 16.5 二端口网络的联接
 
+<figure class="ed-figure" markdown="span">
+  ![图 16-3 教材原图：二端口网络的级联、并联与串联联接](../../assets/circuits/ch16/ct16-03-twoport-interconnect.png)
+  <figcaption>图 16-3 教材原图：二端口网络的级联（左）、并联（中）与串联（右）（《电路分析》第 2 版）</figcaption>
+</figure>
+
 复杂网络常可拆解为若干简单子二端口的组合，不同联接对应最顺手的参数矩阵运算：
 
 | 联接方式 | 首选参数 | 总参数矩阵规则 | 必须满足的前提 |
@@ -130,6 +208,26 @@ $$
 | **级联（Cascade）** | **$T$ 参数** | $\mathbf{T} = \mathbf{T}_1 \mathbf{T}_2 \cdots \mathbf{T}_n$（**不可交换顺序！**） | 相邻端口直接首尾相连，自然满足端口条件 |
 | **并联（Parallel）** | **$Y$ 参数** | $\mathbf{Y} = \mathbf{Y}_1 + \mathbf{Y}_2 + \cdots + \mathbf{Y}_n$ | 联接后各子网络**仍保持各自端口条件**（布鲁恩检验） |
 | **串联（Series）** | **$Z$ 参数** | $\mathbf{Z} = \mathbf{Z}_1 + \mathbf{Z}_2 + \cdots + \mathbf{Z}_n$ | 联接后各子网络**仍保持各自端口条件**（布鲁恩检验） |
+
+??? note "教材公式推导：级联 $\mathbf{T}_a\mathbf{T}_b$、并联 $\mathbf{Y}_a+\mathbf{Y}_b$ 与串联 $\mathbf{Z}_a+\mathbf{Z}_b$ 矩阵证明"
+    1. **级联（图 16-3 左）**：相邻接口满足 $\dot{U}_{a2} = \dot{U}_{b1}$ 且 $-\dot{I}_{a2} = \dot{I}_{b1}$，故：
+
+    $$
+    \begin{bmatrix}\dot{U}_1 \\ \dot{I}_1\end{bmatrix}
+    = \mathbf{T}_a \begin{bmatrix}\dot{U}_{a2} \\ -\dot{I}_{a2}\end{bmatrix}
+    = \mathbf{T}_a \begin{bmatrix}\dot{U}_{b1} \\ \dot{I}_{b1}\end{bmatrix}
+    = \mathbf{T}_a \mathbf{T}_b \begin{bmatrix}\dot{U}_2 \\ -\dot{I}_2\end{bmatrix} \implies \mathbf{T} = \mathbf{T}_a \mathbf{T}_b
+    $$
+
+    2. **并联（图 16-3 中）**：满足端口条件时 $\dot{U}_{a1} = \dot{U}_{b1} = \dot{U}_1$、$\dot{U}_{a2} = \dot{U}_{b2} = \dot{U}_2$，而 $\dot{I}_1 = \dot{I}_{a1} + \dot{I}_{b1}$、$\dot{I}_2 = \dot{I}_{a2} + \dot{I}_{b2}$，故：
+
+    $$
+    \begin{bmatrix}\dot{I}_1 \\ \dot{I}_2\end{bmatrix}
+    = \begin{bmatrix}\dot{I}_{a1} \\ \dot{I}_{a2}\end{bmatrix} + \begin{bmatrix}\dot{I}_{b1} \\ \dot{I}_{b2}\end{bmatrix}
+    = (\mathbf{Y}_a + \mathbf{Y}_b)\begin{bmatrix}\dot{U}_1 \\ \dot{U}_2\end{bmatrix} \implies \mathbf{Y} = \mathbf{Y}_a + \mathbf{Y}_b
+    $$
+
+    3. **串联（图 16-3 右）**：满足端口条件时 $\dot{I}_{a1} = \dot{I}_{b1} = \dot{I}_1$、$\dot{I}_{a2} = \dot{I}_{b2} = \dot{I}_2$，而 $\dot{U}_1 = \dot{U}_{a1} + \dot{U}_{b1}$、$\dot{U}_2 = \dot{U}_{a2} + \dot{U}_{b2}$，同理立得 $\mathbf{Z} = \mathbf{Z}_a + \mathbf{Z}_b$。
 
 !!! warning "联接有效性检验（极易忽略）"
     - 两个**共地**（底端直通）的三端网络**并联**时，端口条件通常自动保持；但若将其**串联**，底端导线会把下方子网络的串联支路短接，**破坏端口条件**，此时 $\mathbf{Z} \neq \mathbf{Z}_a + \mathbf{Z}_b$（除非接入 $1:1$ 理想隔离变压器）。
@@ -154,6 +252,11 @@ $$
 
 ### 16.6.2 有端接二端口网络的转移函数
 
+<figure class="ed-figure" markdown="span">
+  ![图 16-4 教材原图：单端接与双端接二端口网络模型](../../assets/circuits/ch16/ct16-04-twoport-terminated.png)
+  <figcaption>图 16-4 教材原图：单端接（左）与双端接（右）二端口网络结构（《电路分析》第 2 版）</figcaption>
+</figure>
+
 1. **单端接**（仅输出端接负载 $Z_L = 1/Y_L$，即 $U_2 = -Z_L I_2$）：
 
 $$
@@ -166,6 +269,24 @@ $$
 $$
 \frac{U_2(s)}{U_S(s)} = -\frac{Y_{21} Y_S}{D(s)}, \qquad \frac{I_2(s)}{I_S(s)} = \frac{Y_{21} Y_L}{D(s)}, \qquad \frac{U_2(s)}{I_S(s)} = -\frac{Y_{21}}{D(s)}, \qquad \frac{I_2(s)}{U_S(s)} = \frac{Y_{21} Y_S Y_L}{D(s)}
 $$
+
+??? note "教材公式推导：双端接二端口转移电压比 $U_2(s)/U_S(s)$ 的 $Y$ 参数消元证明"
+    对图 16-4（右）将输入源等效为诺顿电流源 $I_S = Y_S U_S$ 并联导纳 $Y_S$，由两端外部约束 $I_1 = Y_S U_S - Y_S U_1$ 与 $I_2 = -Y_L U_2$ 代入二端口 $Y$ 参数方程：
+
+    $$
+    \begin{cases}
+    (Y_{11} + Y_S)U_1 + Y_{12}U_2 = Y_S U_S \\[4pt]
+    Y_{21}U_1 + (Y_{22} + Y_L)U_2 = 0
+    \end{cases}
+    $$
+
+    用克拉默法则直接解出 $U_2$（系数行列式即为 $D(s) = (Y_{11}+Y_S)(Y_{22}+Y_L) - Y_{12}Y_{21}$）：
+
+    $$
+    U_2(s) = \frac{\begin{vmatrix}Y_{11}+Y_S & Y_S U_S \\ Y_{21} & 0\end{vmatrix}}{D(s)} = -\frac{Y_{21} Y_S}{D(s)} U_S(s) \implies \frac{U_2(s)}{U_S(s)} = -\frac{Y_{21} Y_S}{(Y_{11}+Y_S)(Y_{22}+Y_L) - Y_{12}Y_{21}}
+    $$
+
+    再令 $Y_S \to \infty$（理想电压源无内阻），分子分母同除以 $Y_S$ 即退化为单端接结果 $\dfrac{U_2}{U_1} = -\dfrac{Y_{21}}{Y_{22} + Y_L}$；再令 $Y_L \to 0$（输出开路），即退化为无端接公式 $-\dfrac{Y_{21}}{Y_{22}}$。
 
 ---
 

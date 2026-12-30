@@ -65,11 +65,21 @@ $$
 
 含电感与电容的电路在特定频率下呈现**端口纯阻性（电压与电流同相，无功功率对外互消）**的现象称为**谐振**。计及信号源内阻、负载电阻及元件损耗电阻后，合并等效为标准的 **RLC 串联**与 **RLC 并联**两种基本模型。
 
+<figure class="ed-figure" markdown="span">
+  ![图 14-1 教材原图：串联谐振与并联谐振基本模型及实际电感线圈并联谐振等效电路](../../assets/circuits/ch14/ct14-01-resonance-models.png)
+  <figcaption>图 14-1 教材原图：串/并联谐振电路演化模型（上、中）及实际电感线圈并联谐振等效转换（下）（《电路分析》第 2 版）</figcaption>
+</figure>
+
 ### 14.2.1 RLC 串联谐振电路
 
 <figure class="ed-figure" markdown="span">
-  ![图 14-1 RLC 串联谐振归一化选频曲线（不同品质因数 Q 与 -3 dB 带宽 BW）](../../assets/circuits/fig14-rlc-resonance.svg)
-  <figcaption>图 14-1 RLC 串联谐振归一化选频曲线（不同品质因数 Q 与 -3 dB 带宽 BW）</figcaption>
+  ![图 14-2 教材原图：RLC 串联谐振电路电流幅频/相频特性曲线与通频带示意图](../../assets/circuits/ch14/ct14-02-series-res-curves.png)
+  <figcaption>图 14-2 教材原图：RLC 串联谐振电流幅频/相频特性曲线（左）及半功率点通频带示意图（右）（《电路分析》第 2 版）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 14-3 RLC 串联谐振归一化选频曲线（不同品质因数 Q 与 -3 dB 带宽 BW）](../../assets/circuits/fig14-rlc-resonance.svg)
+  <figcaption>图 14-3 RLC 串联谐振归一化选频曲线（不同品质因数 Q 与 -3 dB 带宽 BW）</figcaption>
 </figure>
 
 串联回路复阻抗 $Z(\mathrm{j}\omega) = R + \mathrm{j}\left(\omega L - \dfrac{1}{\omega C}\right)$，激励 $\dot{U}_S = U_S\angle 0^\circ$，电流 $\dot{I} = \dot{U}_S / Z(\mathrm{j}\omega)$。
@@ -114,6 +124,43 @@ $$
 BW = \omega_2 - \omega_1 = \frac{\omega_0}{Q} = \frac{R}{L}, \qquad \frac{BW}{\omega_0} = \frac{1}{Q} \quad (\text{相对通频带})
 $$
 
+??? note "教材公式推导：串联谐振品质因数 $Q$ 的能量定义与通频带 $BW = \omega_0/Q$ 严格代数证明"
+    1. **品质因数 $Q$ 的能量推导**：谐振时回路电流 $i(t) = \sqrt{2}I_0\cos\omega_0 t$，电容电压滞后电流 $90^\circ$：$u_C(t) = \sqrt{2}\dfrac{I_0}{\omega_0 C}\sin\omega_0 t$。任一时刻电感与电容总储能为：
+
+    $$
+    W(t) = \frac{1}{2}L i^2(t) + \frac{1}{2}C u_C^2(t) = L I_0^2\cos^2\omega_0 t + \frac{I_0^2}{\omega_0^2 C}\sin^2\omega_0 t
+    $$
+
+    因谐振满足 $\omega_0^2 LC = 1 \implies \dfrac{1}{\omega_0^2 C} = L$，故任一时刻总储能恒为常数 $W = L I_0^2$（电感磁场与电容电场完美等幅互补振荡）。一个周期 $T_0 = 2\pi/\omega_0$ 内电阻耗能 $W_R = P_R T_0 = I_0^2 R\cdot\dfrac{2\pi}{\omega_0}$，代入品质因数定义：
+
+    $$
+    Q = 2\pi\frac{W}{W_R} = 2\pi\cdot\frac{L I_0^2}{I_0^2 R\,(2\pi/\omega_0)} = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 RC} = \frac{1}{R}\sqrt{\frac{L}{C}}
+    $$
+
+    2. **归一化相对抑制比与半功率点通频带推导**：将串联复阻抗提取 $R$ 并代入 $Q = \dfrac{\omega_0 L}{R} = \dfrac{1}{\omega_0 RC}$：
+
+    $$
+    Z(\mathrm{j}\omega) = R\left[1 + \mathrm{j}\left(\frac{\omega L}{R} - \frac{1}{\omega RC}\right)\right] = R\left[1 + \mathrm{j}Q\left(\frac{\omega}{\omega_0} - \frac{\omega_0}{\omega}\right)\right]
+    $$
+
+    令 $\dfrac{I(\omega)}{I(\omega_0)} = \dfrac{R}{|Z(\mathrm{j}\omega)|} = \dfrac{1}{\sqrt{2}}$，两边平方并开方得：
+
+    $$
+    Q\left(\frac{\omega}{\omega_0} - \frac{\omega_0}{\omega}\right) = \pm 1 \implies \omega^2 \mp \frac{\omega_0}{Q}\omega - \omega_0^2 = 0
+    $$
+
+    取正根：对应减号（$\omega_2 > \omega_0$）与加号（$\omega_1 < \omega_0$）分别为：
+
+    $$
+    \omega_2 = \frac{\omega_0}{2Q} + \sqrt{\left(\frac{\omega_0}{2Q}\right)^2 + \omega_0^2}, \qquad \omega_1 = -\frac{\omega_0}{2Q} + \sqrt{\left(\frac{\omega_0}{2Q}\right)^2 + \omega_0^2}
+    $$
+
+    直接相减与相乘，立得精确关系：
+
+    $$
+    BW = \omega_2 - \omega_1 = \frac{\omega_0}{Q} = \frac{R}{L}, \qquad \omega_1\omega_2 = \left[\left(\frac{\omega_0}{2Q}\right)^2 + \omega_0^2\right] - \left(\frac{\omega_0}{2Q}\right)^2 = \omega_0^2
+    $$
+
    - **选择性与通频带的矛盾**：**$Q$ 越大，谐振曲线越尖锐，通频带 $BW$ 越窄，选频选择性越好**；但过窄的通频带会截断宽带信号的边带分量导致失真，工程设计需折中选取 $Q$。
 4. **$U_L(\omega)$ 与 $U_C(\omega)$ 的频率特性**：
    - $\omega = 0$ 时 $U_L(0) = 0, U_C(0) = U_S$；$\omega = \omega_0$ 时 $U_L(\omega_0) = U_C(\omega_0) = QU_S$；$\omega \to \infty$ 时 $U_L \to U_S, U_C \to 0$。
@@ -144,6 +191,29 @@ $$
 \omega_0 = \sqrt{\frac{1}{LC} - \left(\frac{R}{L}\right)^2}, \qquad R_{\text{eq}} = \frac{1}{G_{\text{eq}}} = \frac{R^2 + (\omega_0 L)^2}{R} = \frac{L}{RC}
 $$
 
+??? note "教材公式推导：实际电感线圈并联谐振 $\omega_0$ 与等效电阻 $R_{\text{eq}} = L/(RC)$ 证明"
+    如图 14-1（下）所示，将 $R, L$ 串联支路阻抗 $R + \mathrm{j}\omega L$ 取倒数有理化后与电容导纳 $\mathrm{j}\omega C$ 相加：
+
+    $$
+    Y(\mathrm{j}\omega) = \frac{R - \mathrm{j}\omega L}{R^2 + (\omega L)^2} + \mathrm{j}\omega C = \frac{R}{R^2 + (\omega L)^2} + \mathrm{j}\left[\omega C - \frac{\omega L}{R^2 + (\omega L)^2}\right]
+    $$
+
+    令虚部电纳为零（$\omega_0 > 0$）：
+
+    $$
+    \omega_0 C = \frac{\omega_0 L}{R^2 + (\omega_0 L)^2} \implies R^2 + (\omega_0 L)^2 = \frac{L}{C}
+    $$
+
+    由此立即解出两项精确结论：
+    1. 移项解 $\omega_0$：$(\omega_0 L)^2 = \dfrac{L}{C} - R^2 \implies \omega_0 = \sqrt{\dfrac{1}{LC} - \left(\dfrac{R}{L}\right)^2}$（要求 $R < \sqrt{L/C}$ 才有实数谐振频率）；
+    2. 代回导纳实部求谐振等效电阻：
+
+    $$
+    R_{\text{eq}} = \frac{1}{G(\omega_0)} = \frac{R^2 + (\omega_0 L)^2}{R} = \frac{L/C}{R} = \frac{L}{RC}
+    $$
+
+    且线圈等效并联电感 $L_{\text{eq}} = \dfrac{R^2 + (\omega_0 L)^2}{\omega_0^2 L} = L\left(1 + \dfrac{1}{Q^2}\right)$；当高 $Q$（$Q = \omega_0 L/R \gg 1$）时，$L_{\text{eq}} \approx L$、$R_{\text{eq}} = R(1 + Q^2) \approx Q^2 R$。
+
    - **高 $Q$ 近似**（实际线圈通常满足 $Q = \omega_0 L / R \gg 1$，如 $Q \ge 10$）：$\omega_0 \approx \dfrac{1}{\sqrt{LC}}$，$R_{\text{eq}} \approx Q^2 R = \dfrac{L}{RC}$，$Q \approx \dfrac{\omega_0 L}{R} = \dfrac{R_{\text{eq}}}{\omega_0 L}$。若再外并负载电阻 $R_L$，总等效电阻变为 $R'_{\text{eq}} = R_{\text{eq}} \parallel R_L$，有载品质因数下降为 $Q' = R'_{\text{eq}}/(\omega_0 L)$。
 
 ### RLC 串联谐振与并联谐振核心特性对比表
@@ -169,12 +239,35 @@ $$
 ### 14.3.1 一阶低通与高通滤波器（RC / RL）
 
 <figure class="ed-figure" markdown="span">
-  ![图 14-2 一阶 RC 低通与高通滤波器精确波特图（幅频与相频特性）](../../assets/circuits/fig14-bode-filters.svg)
-  <figcaption>图 14-2 一阶 RC 低通与高通滤波器精确波特图（幅频与相频特性）</figcaption>
+  ![图 14-4 一阶 RC 低通与高通滤波器精确波特图（幅频与相频特性）](../../assets/circuits/fig14-bode-filters.svg)
+  <figcaption>图 14-4 一阶 RC 低通与高通滤波器精确波特图（幅频与相频特性）</figcaption>
 </figure>
 
 - **低通滤波器（LPF）**：让 $\omega < \omega_c$ 的低频通过、衰减高频。RC 低通取**电容电压**输出（高频电容趋于短路），RL 低通取**电阻电压**输出（高频电感趋于开路）。
 - **高通滤波器（HPF）**：让 $\omega > \omega_c$ 的高频通过、阻断直流与低频。RC 高通取**电阻电压**输出（低频电容趋于开路），RL 高通取**电感电压**输出（低频电感趋于短路）。
+
+??? note "教材公式推导：一阶 RC 低通/高通与文氏电桥网络函数及 $-3\text{ dB}$ 截止频率推导"
+    1. **一阶 RC 低通（取电容电压 $\dot{U}_2 = \dot{U}_C$）**：由复阻抗分压公式，令 $\omega_c = \dfrac{1}{RC}$：
+
+    $$
+    H_{\text{LP}}(\mathrm{j}\omega) = \frac{\dot{U}_2}{\dot{U}_1} = \frac{\dfrac{1}{\mathrm{j}\omega C}}{R + \dfrac{1}{\mathrm{j}\omega C}} = \frac{1}{1 + \mathrm{j}\omega RC} = \frac{1}{1 + \mathrm{j}(\omega/\omega_c)}
+    $$
+
+    其幅频 $|H_{\text{LP}}| = \dfrac{1}{\sqrt{1 + (\omega/\omega_c)^2}}$，令 $|H_{\text{LP}}| = \dfrac{1}{\sqrt{2}}$ 得 $\omega/\omega_c = 1 \implies \omega = \omega_c = \dfrac{1}{RC}$，此时相移 $\theta(\omega_c) = -\arctan 1 = -45^\circ$。
+
+    2. **一阶 RC 高通（取电阻电压 $\dot{U}_2 = \dot{U}_R$）**：
+
+    $$
+    H_{\text{HP}}(\mathrm{j}\omega) = \frac{R}{R + \dfrac{1}{\mathrm{j}\omega C}} = \frac{1}{1 + \dfrac{1}{\mathrm{j}\omega RC}} = \frac{1}{1 - \mathrm{j}(\omega_c/\omega)}
+    $$
+
+    3. **文氏电桥选频网络**：上臂串联 $Z_1 = R + \dfrac{1}{\mathrm{j}\omega C}$，下臂并联 $Z_2 = R \parallel \dfrac{1}{\mathrm{j}\omega C} = \dfrac{R}{1 + \mathrm{j}\omega RC}$，分压得：
+
+    $$
+    H_{\text{Wien}}(\mathrm{j}\omega) = \frac{Z_2}{Z_1 + Z_2} = \frac{1}{1 + \dfrac{Z_1}{Z_2}} = \frac{1}{1 + \left(R + \dfrac{1}{\mathrm{j}\omega C}\right)\left(\dfrac{1}{R} + \mathrm{j}\omega C\right)} = \frac{1}{3 + \mathrm{j}\!\left(\omega RC - \dfrac{1}{\omega RC}\right)}
+    $$
+
+    显然当 $\omega_0 = \dfrac{1}{RC}$ 时虚部为零，幅值达极大值 $\dfrac{1}{3}$ 且输出与输入同相（$\theta = 0^\circ$）。
 
 ### 14.3.2 带通滤波器（RLC 与文氏电桥）
 
@@ -192,6 +285,11 @@ $$
 3. **高低通级联法**：将截止频率满足 $f_{c,\text{LP}} > f_{c,\text{HP}}$ 的低通与高通滤波器级联（需注意级间缓冲隔离），通带为 $f_{c,\text{HP}} < f < f_{c,\text{LP}}$。
 
 ### 14.3.3 带阻、谐振陷波与全通滤波器简介
+
+<figure class="ed-figure" markdown="span">
+  ![图 14-5 教材原图：无源低通、高通、截止（陷波）与选频滤波器电路汇总](../../assets/circuits/ch14/ct14-03-filters-summary.png)
+  <figcaption>图 14-5 教材原图：多种无源低通（上）、高通（中）及谐振截止/选频滤波器典型拓扑（下）（《电路分析》第 2 版）</figcaption>
+</figure>
 
 - **带阻滤波器（BSF / 陷波器）**：抑制特定频段 $\omega_1 < \omega < \omega_2$，可通过将低通与高通滤波器**并联**（满足 $f_{c,\text{LP}} < f_{c,\text{HP}}$）实现，或在 RLC 串联电路中取 **LC 串联支路电压**作为输出（在 $\omega_0 = 1/\sqrt{LC}$ 处幅值降为零）。
 - **谐振截止与选频滤波器**：利用 LC 串联谐振短路、LC 并联谐振开路的特性——将串联 LC 支路**并联**于输出端（或并联 LC 支路**串联**于主路）构成**截止（陷波）滤波器**，精确滤除某次谐波 $\omega_k = 1/\sqrt{LC}$；反之则构成**选频滤波器**，令该次谐波无衰减通过。

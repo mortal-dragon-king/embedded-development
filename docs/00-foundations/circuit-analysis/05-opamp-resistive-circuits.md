@@ -31,6 +31,11 @@ $$
 
 ### 3. 实际线性运放的电路模型
 
+<figure class="ed-figure" markdown="span">
+  ![图 5-1 运放电压转移特性曲线（左）与实际线性运放受控源电路模型（右，教材图 5-2 & 图 5-3）](../../assets/circuits/ch05/ct05-01-opamp-char-model.png)
+  <figcaption>图 5-1 运算放大器的电压转移特性曲线（左，教材图 5-2）与实际线性运放的 VCVS 电路模型（右，教材图 5-3）</figcaption>
+</figure>
+
 在输入端用输入电阻 $R_{\text{in}}$ 连接 $a, b$ 两端，输出端用受控电压源 $A(u_+ - u_-)$ 与输出电阻 $R_o$ 串联（戴维南形式 VCVS 模型），其典型参数数量级如下：
 
 - 开环电压增益：$A = 10^5 \sim 10^7$（极高）
@@ -98,13 +103,28 @@ $$
 
 输入信号 $u_{\text{in}}$ 经电阻 $R_1$ 接反相端 $a$，输出 $u_o$ 经反馈电阻 $R_2$ 接回 $a$ 端，同相端 $b$ 接地（$u_+ = 0$）。
 
-- **极限验证（非理想模型 $\to$ 理想模型）**：若用图 5-3 实际运放模型对节点 $a$、$o$ 列写节点电压方程（控制量 $u_- = u_{na}$）：
+- **极限验证（非理想模型 $\to$ 理想模型完整推导）**：用图 5-1 右侧实际运放模型对节点 $a$、$o$ 列写节点电压方程（同相端接地 $u_+ = 0$，故差动电压 $u_d = -u_{na}$）：
 
-$$
-\left(\frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_{\text{in}}}\right) u_{na} - \frac{1}{R_2} u_o = \frac{u_{\text{in}}}{R_1}, \qquad -\frac{1}{R_2} u_{na} + \left(\frac{1}{R_2} + \frac{1}{R_o}\right) u_o = -\frac{A u_{na}}{R_o}
-$$
+    $$
+    \begin{cases}
+    \left(\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dfrac{1}{R_{\text{in}}}\right) u_{na} - \dfrac{1}{R_2} u_o = \dfrac{u_{\text{in}}}{R_1} \\[10pt]
+    -\dfrac{1}{R_2} u_{na} + \left(\dfrac{1}{R_2} + \dfrac{1}{R_o}\right) u_o = -\dfrac{A u_{na}}{R_o}
+    \end{cases}
+    $$
 
-  联立解得精确增益后，代入理想条件 $A \to \infty$、$R_{\text{in}} \to \infty$、$R_o \to 0$，即严格收敛至闭环增益 $-R_2/R_1$。
+    由第二式解出 $u_{na}$ 与 $u_o$ 之比：
+
+    $$
+    \left(\frac{A}{R_o} - \frac{1}{R_2}\right) u_{na} = -\left(\frac{1}{R_2} + \frac{1}{R_o}\right) u_o \;\Longrightarrow\; u_{na} = -\frac{R_2 + R_o}{A R_2 - R_o} u_o
+    $$
+
+    代入第一式消去 $u_{na}$ 并整理，即得精确闭环增益：
+
+    $$
+    K_u = \frac{u_o}{u_{\text{in}}} = -\frac{R_2}{R_1} \cdot \frac{1 - \dfrac{R_o}{A R_2}}{1 + \dfrac{1}{A}\left[1 + \dfrac{R_o}{R_2} + \dfrac{R_2 + R_o}{R_1} + \dfrac{R_2 + R_o}{R_{\text{in}}}\right]}
+    $$
+
+    令理想条件 $A \to \infty$、$R_{\text{in}} \to \infty$、$R_o \to 0$，右端分数项严格收敛于 $1$，即证得理想闭环增益 $K_u = -\dfrac{R_2}{R_1}$。
 - **虚地 + 虚断速解**：由虚地得 $u_- = u_+ = 0$，故 $i_1 = \dfrac{u_{\text{in}}}{R_1}$，$i_2 = -\dfrac{u_o}{R_2}$；由虚断对 $a$ 点列 KCL 得 $i_1 = i_2$，即：
 
 $$
@@ -128,51 +148,55 @@ $$
 
 #### （3）电压跟随器与缓冲隔离（教材例 5-4 推论）
 
+<figure class="ed-figure" markdown="span">
+  ![图 5-2 电压跟随器的前后级隔离缓冲作用说明（教材图 5-9）](../../assets/circuits/ch05/ct05-03-follower-isolation.png)
+  <figcaption>图 5-2 电压跟随器消除负载效应的隔离作用对比（左：直接接 $R_L$ 导致分压跌落；右：插入跟随器保持空载分压，教材图 5-9）</figcaption>
+</figure>
+
 在同相比例电路中令 $R_1 \to \infty$（开路）、$R_2 = 0$（输出直接短接至反相端），即得**电压跟随器**：
 
 $$
 u_o = u_{\text{in}}, \qquad K_u = 1
 $$
 
-**核心工程价值——消除负载效应**：以分压电路 $R_1, R_2$ 为例，空载输出电压为 $u_2 = \dfrac{R_2}{R_1+R_2}u_1$；若直接并联负载 $R_L$，输出跌落为：
+**核心工程价值——消除负载效应**：如图 5-2 (a) 所示分压电路，空载输出电压为 $u_2 = \dfrac{R_2}{R_1+R_2}u_1$；若直接并联负载 $R_L$，输出跌落为：
 
 $$
 u_2' = \frac{R_2 \parallel R_L}{R_1 + (R_2 \parallel R_L)} u_1 < u_2
 $$
 
-在分压端与 $R_L$ 之间插入电压跟随器后，因 $i_+ = 0$ 不向分压网络取流，前级仍维持空载分压 $u_2$，同时由低阻输出端直接驱动 $R_L$，实现了完美的**前后级阻抗隔离**。
+在分压端与 $R_L$ 之间插入电压跟随器（图 5-2 (b)）后，因 $i_+ = 0$ 不向分压网络取流，前级仍维持空载分压 $u_2$，同时由低阻输出端直接驱动 $R_L$，实现了完美的**前后级阻抗隔离**。
 
-#### （4）加法器（教材例 5-2、例 5-8）
+#### （4）加法器与减法器（教材例 5-2、例 5-3、例 5-8、例 5-9）
 
-- **反相加法器**：多路输入 $u_1, u_2, u_3$ 分别经 $R_1, R_2, R_3$ 汇入反相端（虚地 $u_- = 0$），反馈电阻为 $R_f$。由节点 $a$ 的 KCL $i_f = i_1 + i_2 + i_3$ 得：
+<figure class="ed-figure" markdown="span">
+  ![图 5-3 反相加法器（左，教材图 5-6）与差分减法器（右，教材图 5-7）](../../assets/circuits/ch05/ct05-02-adder-subtractor.png)
+  <figcaption>图 5-3 反相求和加法器（左，教材图 5-6）与单运放差分减法器（右，教材图 5-7）</figcaption>
+</figure>
 
-$$
-u_o = -\left(\frac{R_f}{R_1} u_1 + \frac{R_f}{R_2} u_2 + \frac{R_f}{R_3} u_3\right)
-$$
+- **反相加法器推导**：多路输入 $u_1, u_2, u_3$ 分别经 $R_1, R_2, R_3$ 汇入反相端 $a$（虚地 $u_- = u_+ = 0$），反馈电阻为 $R_f$。由虚断得 $i_- = 0$，对节点 $a$ 列 KCL：
 
-  当 $R_1 = R_2 = R_3 = R_f$ 时，退化为等权反相求和 $u_o = -(u_1 + u_2 + u_3)$。各输入支路因虚地彼此隔离、互不串扰。
-- **同相加法器**：多路输入 $U_{S1}, U_{S2}, U_{S3}$ 经 $R_1, R_2, R_3$ 汇于同相端（若有下拉电阻 $R_4$ 接地），反相端接比例网络 $R_5, R_f$。先由同相端 KCL 求 $u_+$，再按同相比例放大：
+    $$
+    i_f = i_1 + i_2 + i_3 \;\Longrightarrow\; \frac{0 - u_o}{R_f} = \frac{u_1}{R_1} + \frac{u_2}{R_2} + \frac{u_3}{R_3} \;\Longrightarrow\; u_o = -\left(\frac{R_f}{R_1} u_1 + \frac{R_f}{R_2} u_2 + \frac{R_f}{R_3} u_3\right)
+    $$
 
-$$
-u_o = \left(1 + \frac{R_f}{R_5}\right) \frac{\dfrac{U_{S1}}{R_1} + \dfrac{U_{S2}}{R_2} + \dfrac{U_{S3}}{R_3}}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dfrac{1}{R_3} + \dfrac{1}{R_4}}
-$$
+    当 $R_1 = R_2 = R_3 = R_f$ 时，退化为等权反相求和 $u_o = -(u_1 + u_2 + u_3)$。各输入支路因虚地彼此隔离、互不串扰。
+- **同相加法器推导**：多路输入 $U_{S1}, U_{S2}, U_{S3}$ 经 $R_1, R_2, R_3$ 汇于同相端（下拉电阻 $R_4$ 接地），对同相端列 KCL（虚断 $i_+ = 0$）：
 
-#### （5）减法器 / 差分放大器（教材例 5-3、例 5-9）
+    $$
+    \frac{U_{S1} - u_+}{R_1} + \frac{U_{S2} - u_+}{R_2} + \frac{U_{S3} - u_+}{R_3} = \frac{u_+}{R_4} \;\Longrightarrow\; u_+ = \frac{\dfrac{U_{S1}}{R_1} + \dfrac{U_{S2}}{R_2} + \dfrac{U_{S3}}{R_3}}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dfrac{1}{R_3} + \dfrac{1}{R_4}}
+    $$
 
-反相支路输入 $U_{S1}$ 经 $R_1$ 接 $a$ 端、反馈电阻为 $R_f$；同相支路输入 $U_{S2}$ 经 $R_2$ 接 $b$ 端、下拉电阻 $R_3$ 接地。
+    再由反相端比例反馈网络（$R_5, R_f$）得 $u_o = \left(1 + \dfrac{R_f}{R_5}\right) u_+$。
 
-- 由同相端分压与虚短得 $u_- = u_+ = \dfrac{R_3}{R_2 + R_3} U_{S2}$；
-- 由反相端 KCL $\dfrac{U_{S1} - u_-}{R_1} = \dfrac{u_- - u_o}{R_f}$ 整理得一般表达式：
+- **减法器 / 差分放大器推导**：如图 5-3 右，反相支路输入 $U_{S1}$ 经 $R_1$ 接 $a$ 端、反馈电阻为 $R_f$；同相支路输入 $U_{S2}$ 经 $R_2$ 接 $b$ 端、下拉电阻 $R_3$ 接地。
+    1. 由同相端虚断分压及虚短得：$u_- = u_+ = \dfrac{R_3}{R_2 + R_3} U_{S2}$；
+    2. 对反相端 $a$ 列 KCL：$\dfrac{U_{S1} - u_-}{R_1} = \dfrac{u_- - u_o}{R_f} \;\Longrightarrow\; u_o = \left(1 + \dfrac{R_f}{R_1}\right) u_- - \dfrac{R_f}{R_1} U_{S1}$；
+    3. 代入 $u_-$ 得一般表达式，再代入电阻配比对称条件 $\dfrac{R_f}{R_1} = \dfrac{R_3}{R_2}$（即 $\dfrac{R_3}{R_2+R_3} = \dfrac{R_f}{R_1+R_f}$）：
 
-$$
-u_o = \left(1 + \frac{R_f}{R_1}\right)\frac{R_3}{R_2 + R_3} U_{S2} - \frac{R_f}{R_1} U_{S1}
-$$
-
-- **电阻配比对称条件**：当 $\dfrac{R_f}{R_1} = \dfrac{R_3}{R_2}$（典型如 $R_1 = R_2$ 且 $R_f = R_3$）时，化简为纯差分放大：
-
-$$
-u_o = \frac{R_f}{R_1}\left(U_{S2} - U_{S1}\right)
-$$
+    $$
+    u_o = \left(1 + \frac{R_f}{R_1}\right)\frac{R_3}{R_2 + R_3} U_{S2} - \frac{R_f}{R_1} U_{S1} \;\xrightarrow{\frac{R_f}{R_1}=\frac{R_3}{R_2}}\; \frac{R_f}{R_1}\left(U_{S2} - U_{S1}\right)
+    $$
 
 ### 3. 典型基本运算电路横向对比
 

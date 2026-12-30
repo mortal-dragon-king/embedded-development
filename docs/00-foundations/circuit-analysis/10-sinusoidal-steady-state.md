@@ -46,6 +46,47 @@ $$
 
 将 $R$、$L$、$C$ 串联或并联后，可直接对偶对比其相量模型、三角形关系与端口性质：
 
+<figure class="ed-figure" markdown="span">
+  ![图 10-1 教材原图：RLC 串联电路相量模型、阻抗/电压三角形与感性/容性相量图](../../assets/circuits/ch10/ct10-01-rlc-series-model-tri.png)
+  <figcaption>图 10-1 教材原图：RLC 串联电路时域与相量模型、阻抗/电压三角形及感性/容性相量图（《电路分析》第 2 版）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 10-2 教材原图：RLC 并联电路相量模型、导纳三角形与电流相量图](../../assets/circuits/ch10/ct10-02-rlc-parallel-model-tri.png)
+  <figcaption>图 10-2 教材原图：RLC 并联电路时域与相量模型、导纳三角形及电流相量图（《电路分析》第 2 版）</figcaption>
+</figure>
+
+??? note "教材公式推导：$RLC$ 串/并联复阻抗与复导纳及 $Z \leftrightarrow Y$ 互换证明"
+    1. **$RLC$ 串联**：设电流相量 $\dot{I}$ 为公共参考相量，由相量 KVL 及元件相量 VCR：
+
+    $$
+    \dot{U} = \dot{U}_R + \dot{U}_L + \dot{U}_C = R\dot{I} + \mathrm{j}\omega L\dot{I} + \frac{1}{\mathrm{j}\omega C}\dot{I} = \left[R + \mathrm{j}\!\left(\omega L - \frac{1}{\omega C}\right)\right]\dot{I}
+    $$
+
+    记 $X_L = \omega L$、$X_C = \dfrac{1}{\omega C}$、$X = X_L - X_C$，得端口复阻抗：
+
+    $$
+    Z = \frac{\dot{U}}{\dot{I}} = R + \mathrm{j}X = \sqrt{R^2 + X^2}\,\angle\arctan\frac{X}{R} = |Z|\angle\varphi_z
+    $$
+
+    电压有效值满足 $U = |Z|I = \sqrt{(RI)^2 + (X_L I - X_C I)^2} = \sqrt{U_R^2 + (U_L - U_C)^2}$，即电压三角形与阻抗三角形完全相似。
+
+    2. **$RLC$ 并联**：设端口电压相量 $\dot{U}$ 为公共参考相量，由相量 KCL 及导纳 VCR：
+
+    $$
+    \dot{I} = \dot{I}_R + \dot{I}_L + \dot{I}_C = G\dot{U} + \frac{1}{\mathrm{j}\omega L}\dot{U} + \mathrm{j}\omega C\dot{U} = \left[G + \mathrm{j}\!\left(\omega C - \frac{1}{\omega L}\right)\right]\dot{U}
+    $$
+
+    记 $B_C = \omega C$、$B_L = \dfrac{1}{\omega L}$、$B = B_C - B_L$，得端口复导纳 $Y = \dfrac{\dot{I}}{\dot{U}} = G + \mathrm{j}B = |Y|\angle\varphi_y$，电流有效值 $I = \sqrt{I_R^2 + (I_C - I_L)^2}$。
+
+    3. **$Z \leftrightarrow Y$ 互换（分母有理化）**：对任意无源一端口 $Z = R + \mathrm{j}X$，分子分母同乘共轭复数 $R - \mathrm{j}X$：
+
+    $$
+    Y = \frac{1}{R + \mathrm{j}X} = \frac{R - \mathrm{j}X}{(R + \mathrm{j}X)(R - \mathrm{j}X)} = \frac{R}{R^2 + X^2} + \mathrm{j}\!\left(-\frac{X}{R^2 + X^2}\right) \triangleq G + \mathrm{j}B
+    $$
+
+    可见并联等效电导 $G \ne \dfrac{1}{R}$、等效电纳 $B$ 与原电抗 $X$ **符号相反**。
+
 | 对比维度 | $RLC$ 串联电路（以 $\dot{I}$ 为参考） | $RLC$ 并联电路（以 $\dot{U}$ 为参考） |
 | :--- | :--- | :--- |
 | **相量方程** | $\dot{U} = \dot{U}_R + \dot{U}_L + \dot{U}_C = \left[R + \mathrm{j}\!\left(\omega L - \frac{1}{\omega C}\right)\right]\dot{I}$ | $\dot{I} = \dot{I}_R + \dot{I}_L + \dot{I}_C = \left[G + \mathrm{j}\!\left(\omega C - \frac{1}{\omega L}\right)\right]\dot{U}$ |
@@ -105,6 +146,11 @@ $$
 
 ### 10.2.1 瞬时功率
 
+<figure class="ed-figure" markdown="span">
+  ![图 10-3 教材原图：无源一端口电路、瞬时功率波形与功率三角形](../../assets/circuits/ch10/ct10-03-inst-power-triangle.png)
+  <figcaption>图 10-3 教材原图：无源一端口电路、瞬时功率波形及功率三角形（《电路分析》第 2 版）</figcaption>
+</figure>
+
 $$
 p(t) = u(t)i(t) = 2UI\cos(\omega t+\varphi_u)\cos(\omega t+\varphi_i) = UI\cos(\varphi_u-\varphi_i) + UI\cos(2\omega t+\varphi_u+\varphi_i)
 $$
@@ -114,6 +160,33 @@ $$
 $$
 p(t) = UI\cos\varphi\,(1 + \cos 2\omega t) - UI\sin\varphi\,\sin 2\omega t = P(1 + \cos 2\omega t) - Q\sin 2\omega t
 $$
+
+??? note "教材公式推导：瞬时功率分解、有功功率积分与复功率守恒证明"
+    1. **瞬时功率的积化和差与分量分解**：令 $u(t)=\sqrt{2}U\cos(\omega t+\varphi_u)$、$i(t)=\sqrt{2}I\cos(\omega t+\varphi_i)$，由 $2\cos\alpha\cos\beta = \cos(\alpha-\beta)+\cos(\alpha+\beta)$：
+
+    $$
+    p(t) = u(t)i(t) = 2UI\cos(\omega t+\varphi_u)\cos(\omega t+\varphi_i) = UI\cos(\varphi_u-\varphi_i) + UI\cos(2\omega t + \varphi_u + \varphi_i)
+    $$
+
+    取计时起点使 $\varphi_i = 0$，则 $\varphi_u = \varphi$，对第二项展开 $\cos(2\omega t+\varphi) = \cos 2\omega t\cos\varphi - \sin 2\omega t\sin\varphi$：
+
+    $$
+    p(t) = UI\cos\varphi + UI\cos\varphi\cos 2\omega t - UI\sin\varphi\sin 2\omega t = \underbrace{UI\cos\varphi(1+\cos 2\omega t)}_{\ge 0\text{，单向消耗}} \underbrace{- UI\sin\varphi\sin 2\omega t}_{\text{正负对称，周期均值}=0}
+    $$
+
+    2. **有功功率的周期积分**：在一个周期 $T = 2\pi/\omega$ 内，二倍频余弦项积分恒为零：
+
+    $$
+    P = \frac{1}{T}\int_0^T p(t)\,\mathrm{d}t = \frac{1}{T}\int_0^T UI\cos\varphi\,\mathrm{d}t + \frac{UI}{T}\underbrace{\int_0^T \cos(2\omega t+\varphi_u+\varphi_i)\,\mathrm{d}t}_{=0} = UI\cos\varphi
+    $$
+
+    3. **复功率与全电路守恒性**：由相量形式特勒根定理（相量电压 $\dot{U}_k$ 满足 KVL，而共轭电流相量 $\dot{I}_k^*$ 仍满足 KCL $\sum \dot{I}_k^* = (\sum \dot{I}_k)^* = 0$），立刻得：
+
+    $$
+    \sum_{k=1}^{b} \tilde{S}_k = \sum_{k=1}^{b} \dot{U}_k \dot{I}_k^* = 0 \implies \sum_{k=1}^{b} P_k + \mathrm{j}\sum_{k=1}^{b} Q_k = 0 \implies \sum_{k=1}^{b} P_k = 0,\quad \sum_{k=1}^{b} Q_k = 0
+    $$
+
+    即全电路中各元件（含电源）的有功功率与无功功率分别严格守恒。
 
 - 瞬时功率由**恒定分量** $UI\cos\varphi$ 和**二倍频（$2\omega$）交变分量**组成。
 - 只要 $\varphi \ne 0$，在一个周期内会出现两次 $p(t)<0$ 的区间，表明电路中的储能元件（$L$ 或 $C$）将吸收的能量送回电源。
@@ -159,8 +232,8 @@ $$
 ### 10.2.4 功率因数及其提高
 
 <figure class="ed-figure" markdown="span">
-  ![图 10-1 复阻抗/功率三角形与感性负载并联电容提高功率因数相量图](../../assets/circuits/fig10-power-pf.svg)
-  <figcaption>图 10-1 复阻抗/功率三角形与感性负载并联电容提高功率因数相量图</figcaption>
+  ![图 10-4 教材原图：并联电容提高功率因数电路与相量图及最大功率传输戴维宁模型](../../assets/circuits/ch10/ct10-04-pf-comp-match.png)
+  <figcaption>图 10-4 教材原图：感性负载并联电容补偿电路（左）、补偿相量图（中）及正弦稳态最大功率传输戴维宁模型（右）（《电路分析》第 2 版）</figcaption>
 </figure>
 
 **功率因数**定义为 $\lambda = \cos\varphi = P/S$，决定负载从电源容量 $S$ 中有效利用有功功率的比例。
@@ -176,6 +249,23 @@ $$
 $$
 C = \frac{P(\tan\varphi - \tan\varphi')}{\omega U^2}
 $$
+
+??? note "教材公式推导：并联电容补偿公式的相量与无功平衡双重推导"
+    设感性负载 $RL$ 两端电压 $\dot{U} = U\angle 0^\circ$ 恒定，补偿前负载电流为 $\dot{I}_1$（滞后 $\dot{U}$ 角度 $\varphi$），有功功率 $P = UI_1\cos\varphi$、感性无功功率 $Q_1 = UI_1\sin\varphi = P\tan\varphi$。
+
+    并联电容 $C$ 后，电容支路吸收（实际为发出）的无功功率为 $Q_C = -\omega C U^2$，且不消耗有功功率（$P_C = 0$）。由有功、无功可叠加性：
+
+    $$
+    P' = P + P_C = P, \qquad Q' = Q_1 + Q_C = P\tan\varphi - \omega C U^2
+    $$
+
+    另一方面，补偿后总功率因数角变为 $\varphi'$，须满足 $Q' = P'\tan\varphi' = P\tan\varphi'$。联立消去 $Q'$：
+
+    $$
+    P\tan\varphi - \omega C U^2 = P\tan\varphi' \implies \omega C U^2 = P(\tan\varphi - \tan\varphi') \implies C = \frac{P(\tan\varphi - \tan\varphi')}{\omega U^2}
+    $$
+
+    用相量图几何亦同：有功电流分量 $I_P = I_1\cos\varphi = I\cos\varphi' = \dfrac{P}{U}$ 保持不变，补偿电容电流 $I_2 = \omega C U$ 恰好等于无功电流的减小量 $I_Q - I_Q' = I_P(\tan\varphi - \tan\varphi')$，立得同一公式。
 
 > 注：实际工程中通常将感性负载的功率因数补偿至接近 $1$（如 $0.9\sim 0.98$）的**欠补偿**状态，一般不采用过补偿（避免电路转为容性增大电流或引发谐振与电压升高）。
 
@@ -194,6 +284,36 @@ $$
 | **仅 $X_{\mathrm{L}}$ 可调**（$R_{\mathrm{L}}$ 固定） | $X_{\mathrm{L}} = -X_{\mathrm{eq}}$ | $\dfrac{R_{\mathrm{L}} U_{\mathrm{oc}}^2}{(R_{\mathrm{eq}} + R_{\mathrm{L}})^2}$ | 回路总电抗为零，发生**串联谐振** |
 | **$R_{\mathrm{L}}$ 与 $X_{\mathrm{L}}$ 均可调（共轭匹配）** | $R_{\mathrm{L}} = R_{\mathrm{eq}},\; X_{\mathrm{L}} = -X_{\mathrm{eq}}$ 即 **$Z_{\mathrm{L}} = Z_{\mathrm{eq}}^*$** | $\dfrac{U_{\mathrm{oc}}^2}{4 R_{\mathrm{eq}}}$ | 称为**最佳匹配 / 共轭匹配**，传输效率 $\eta = 50\%$ |
 | **仅纯电阻负载 $R_{\mathrm{L}}$ 可调**（$X_{\mathrm{L}}=0$） | $R_{\mathrm{L}} = \lvert Z_{\mathrm{eq}}\rvert = \sqrt{R_{\mathrm{eq}}^2 + X_{\mathrm{eq}}^2}$ | $\dfrac{U_{\mathrm{oc}}^2}{2(R_{\mathrm{eq}} + \lvert Z_{\mathrm{eq}}\rvert)}$ | 称为**模匹配**（$P_{\mathrm{Lmax}}$ 小于共轭匹配值） |
+
+??? note "教材公式推导：共轭匹配（$Z_{\mathrm{L}}=Z_{\mathrm{eq}}^*$）与模匹配（$R_{\mathrm{L}}=|Z_{\mathrm{eq}}|$）的微积分严格证明"
+    如图 10-4（右）所示，回路电流有效值 $I = \dfrac{U_{\mathrm{oc}}}{\sqrt{(R_{\mathrm{eq}} + R_{\mathrm{L}})^2 + (X_{\mathrm{eq}} + X_{\mathrm{L}})^2}}$，负载有功功率为：
+
+    $$
+    P_{\mathrm{L}}(R_{\mathrm{L}}, X_{\mathrm{L}}) = R_{\mathrm{L}} I^2 = \frac{R_{\mathrm{L}} U_{\mathrm{oc}}^2}{(R_{\mathrm{eq}} + R_{\mathrm{L}})^2 + (X_{\mathrm{eq}} + X_{\mathrm{L}})^2}
+    $$
+
+    1. **$R_{\mathrm{L}}, X_{\mathrm{L}}$ 均独立可调（共轭匹配）**：
+       首先固定 $R_{\mathrm{L}}$，分母中 $(X_{\mathrm{eq}} + X_{\mathrm{L}})^2 \ge 0$，显然当且仅当 **$X_{\mathrm{L}} = -X_{\mathrm{eq}}$** 时分母最小、$P_{\mathrm{L}}$ 极大（等价于 $\dfrac{\partial P_{\mathrm{L}}}{\partial X_{\mathrm{L}}} = 0$），此时退化为单变量函数：
+
+    $$
+    P_{\mathrm{L}}(R_{\mathrm{L}}, -X_{\mathrm{eq}}) = \frac{R_{\mathrm{L}} U_{\mathrm{oc}}^2}{(R_{\mathrm{eq}} + R_{\mathrm{L}})^2}
+    $$
+
+    再对 $R_{\mathrm{L}}$ 求导并令导数为零：
+
+    $$
+    \frac{\mathrm{d}P_{\mathrm{L}}}{\mathrm{d}R_{\mathrm{L}}} = U_{\mathrm{oc}}^2 \cdot \frac{(R_{\mathrm{eq}} + R_{\mathrm{L}})^2 - 2R_{\mathrm{L}}(R_{\mathrm{eq}} + R_{\mathrm{L}})}{(R_{\mathrm{eq}} + R_{\mathrm{L}})^4} = U_{\mathrm{oc}}^2 \cdot \frac{R_{\mathrm{eq}} - R_{\mathrm{L}}}{(R_{\mathrm{eq}} + R_{\mathrm{L}})^3} = 0 \implies R_{\mathrm{L}} = R_{\mathrm{eq}}
+    $$
+
+    综上得共轭匹配条件 $Z_{\mathrm{L}} = R_{\mathrm{eq}} - \mathrm{j}X_{\mathrm{eq}} = Z_{\mathrm{eq}}^*$，代回得 $P_{\mathrm{Lmax}} = \dfrac{U_{\mathrm{oc}}^2}{4R_{\mathrm{eq}}}$；此时电源内阻耗散功率 $P_{\mathrm{eq}} = R_{\mathrm{eq}} I^2 = P_{\mathrm{Lmax}}$，传输效率 $\eta = \dfrac{P_{\mathrm{Lmax}}}{P_{\mathrm{Lmax}} + P_{\mathrm{eq}}} = 50\%$。
+
+    2. **仅纯电阻 $R_{\mathrm{L}}$ 可调（$X_{\mathrm{L}} = 0$，模匹配）**：
+
+    $$
+    P_{\mathrm{L}}(R_{\mathrm{L}}) = \frac{R_{\mathrm{L}} U_{\mathrm{oc}}^2}{(R_{\mathrm{eq}} + R_{\mathrm{L}})^2 + X_{\mathrm{eq}}^2} = \frac{U_{\mathrm{oc}}^2}{R_{\mathrm{L}} + 2R_{\mathrm{eq}} + \dfrac{R_{\mathrm{eq}}^2 + X_{\mathrm{eq}}^2}{R_{\mathrm{L}}}}
+    $$
+
+    对分母应用均值不等式 $R_{\mathrm{L}} + \dfrac{|Z_{\mathrm{eq}}|^2}{R_{\mathrm{L}}} \ge 2|Z_{\mathrm{eq}}|$，当且仅当 **$R_{\mathrm{L}} = |Z_{\mathrm{eq}}| = \sqrt{R_{\mathrm{eq}}^2 + X_{\mathrm{eq}}^2}$** 时取等号，最大功率为 $P_{\mathrm{Lmax}} = \dfrac{U_{\mathrm{oc}}^2}{2(R_{\mathrm{eq}} + |Z_{\mathrm{eq}}|)}$。
 
 **工程应用边界**：共轭匹配时效率仅为 $50\%$ 且电流极大，**电力系统严禁工作在共轭匹配状态**（追求高效率）；而**通信工程与射频/小信号电子电路**中信号微弱，常采用共轭匹配以获取最大信号功率。
 

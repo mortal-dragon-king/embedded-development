@@ -43,17 +43,21 @@ $$
 | $e^{\alpha t}$ | $\alpha \ne s_k$ 时取 $Q_0 e^{\alpha t}$；$\alpha$ 为单特征根取 $(Q_1 t + Q_0)e^{\alpha t}$ |
 | $t^m$ | $Q_m t^m + Q_{m-1} t^{m-1} + \dots + Q_1 t + Q_0$ |
 
-### 8.1.3 换路定则与电路初始值的求解
+### 8.1.3 换路定则（严格积分证明）与电路初始值的求解
 
-由电容、电感积分 VCR 在 $[0_-, 0_+]$ 区间积分可得**换路定则**：
+对电容和电感的积分 VCR 在换路极短区间 $[0_-, 0_+]$ 上积分：
 
-- **电容**：在电容电流 $i_C$ 为**有限值**的条件下，换路瞬间端电压保持不变：
+$$
+u_C(0_+) = u_C(0_-) + \frac{1}{C}\int_{0_-}^{0_+} i_C(t)\,\mathrm{d}t, \qquad i_L(0_+) = i_L(0_-) + \frac{1}{L}\int_{0_-}^{0_+} u_L(t)\,\mathrm{d}t
+$$
+
+- **电容**：当电容电流 $i_C(t)$ 为**有限值**（不含冲激函数 $\delta(t)$）时，无穷小区间上的定积分 $\int_{0_-}^{0_+} i_C(t)\,\mathrm{d}t = 0$，故换路瞬间端电压保持不变：
 
 $$
 u_C(0_+) = u_C(0_-)
 $$
 
-- **电感**：在电感电压 $u_L$ 为**有限值**的条件下，换路瞬间电流保持不变：
+- **电感**：当电感电压 $u_L(t)$ 为**有限值**（不含冲激函数 $\delta(t)$）时，定积分 $\int_{0_-}^{0_+} u_L(t)\,\mathrm{d}t = 0$，故换路瞬间电流保持不变：
 
 $$
 i_L(0_+) = i_L(0_-)
@@ -73,22 +77,34 @@ $$
 ## 8.2 一阶电路的零输入响应与时间常数 $\tau$
 
 <figure class="ed-figure" markdown="span">
-  ![图 8-1 一阶动态电路零输入与零状态指数响应曲线及时间常数 τ 的几何意义](../../assets/circuits/fig08-first-order.svg)
-  <figcaption>图 8-1 一阶动态电路零输入与零状态指数响应曲线及时间常数 τ 的几何意义</figcaption>
+  ![图 8-1 一阶 RC 零输入（上，教材图 8-7）与零状态（下，教材图 8-15）换路等效电路演进](../../assets/circuits/ch08/ct08-01-rc-zir-zsr.png)
+  <figcaption>图 8-1 一阶 RC 零输入放电（上，教材图 8-7）与零状态充电（下，教材图 8-15）的 $0_+$、$t \ge 0_+$ 及直流稳态等效电路</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 8-2 一阶动态电路零输入与零状态指数响应曲线及时间常数 τ 的几何意义](../../assets/circuits/fig08-first-order.svg)
+  <figcaption>图 8-2 一阶动态电路零输入与零状态指数响应曲线及时间常数 $\tau$ 的几何意义</figcaption>
 </figure>
 
 换路后无外施激励，仅由动态元件**初始储能**引起的响应称为**零输入响应**（自然/固有响应），记为 $y_{\mathrm{zi}}(t)$。
 
-- **典型一阶 RC 放电电路**（$u_C(0_+) = U_0$）：
+- **典型一阶 RC 放电电路微分方程严格求解**（图 8-1 上，$u_C(0_+) = U_0$）：
+    1. 换路后（$t \ge 0_+$）由 KVL 与 VCR $i_C = C\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$ 列一阶齐次微分方程：
+
+    $$
+    u_C + R i_C = 0 \;\Longrightarrow\; RC\frac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = 0
+    $$
+
+    2. 特征方程 $RCs + 1 = 0 \implies s = -\dfrac{1}{RC} = -\dfrac{1}{\tau}$，通解 $u_C(t) = A e^{-t/\tau}$；代入初值 $u_C(0_+) = A = U_0$，立得：
+
+    $$
+    u_C(t) = U_0 e^{-t/\tau}, \qquad i_C(t) = C\frac{\mathrm{d}u_C}{\mathrm{d}t} = -\frac{U_0}{R} e^{-t/\tau}, \qquad \tau = RC
+    $$
+
+- **典型一阶 RL 放电电路**（对偶列 $L\dfrac{\mathrm{d}i_L}{\mathrm{d}t} + R i_L = 0$，$i_L(0_+) = I_0$）：
 
 $$
-u_C(t) = U_0 e^{-t/\tau}, \qquad i_C(t) = -\frac{U_0}{R} e^{-t/\tau}, \qquad \tau = RC
-$$
-
-- **典型一阶 RL 放电电路**（$i_L(0_+) = I_0$）：
-
-$$
-i_L(t) = I_0 e^{-t/\tau}, \qquad u_L(t) = -RI_0 e^{-t/\tau}, \qquad \tau = \frac{L}{R}
+i_L(t) = I_0 e^{-t/\tau}, \qquad u_L(t) = L\frac{\mathrm{d}i_L}{\mathrm{d}t} = -RI_0 e^{-t/\tau}, \qquad \tau = \frac{L}{R}
 $$
 
 - **一般一阶无源网络的统一形式与时间常数 $\tau$**：
@@ -117,24 +133,40 @@ $$
 
 原始储能为零（$u_C(0_-)=0$ 或 $i_L(0_-)=0$），仅由 $t \ge 0_+$ **外施激励**引起的响应称为**零状态响应**，记为 $y_{\mathrm{zs}}(t)$。
 
-- **直流激励典型 RC 充电电路**（接通直流电压源 $U_S$）：
+- **直流激励典型 RC 充电电路微分方程求解**（图 8-1 下，$u_C(0_+) = 0$）：
+    由 KVL 列非齐次方程 $RC\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = U_S$。齐次通解 $u_{Ch} = A e^{-t/\tau}$，直流特解 $u_{Cp} = U_S$，故 $u_C(t) = A e^{-t/\tau} + U_S$；代入 $u_C(0_+) = A + U_S = 0 \implies A = -U_S$，即得：
 
-$$
-u_C(t) = U_S\left(1 - e^{-t/\tau}\right), \qquad i_C(t) = \frac{U_S}{R} e^{-t/\tau}, \qquad \tau = RC
-$$
+    $$
+    u_C(t) = U_S\left(1 - e^{-t/\tau}\right), \qquad i_C(t) = C\frac{\mathrm{d}u_C}{\mathrm{d}t} = \frac{U_S}{R} e^{-t/\tau}, \qquad \tau = RC
+    $$
 
-- **直流激励典型 RL 建流电路**（接通直流电流源 $I_S$）：
+- **直流激励典型 RL 建流电路**（对偶接通直流电流源 $I_S$）：
 
 $$
 i_L(t) = I_S\left(1 - e^{-t/\tau}\right), \qquad u_L(t) = R I_S e^{-t/\tau}, \qquad \tau = \frac{L}{R}
 $$
 
-- **直流充电能量分配（50% 效率规律）**：恒压源 $U_S$ 对零状态 RC 电路充电至稳态，电源共提供能量 $W_S = CU_S^2$，其中电容储能 $W_C = \frac{1}{2}CU_S^2$，电阻发热耗散 $W_R = \frac{1}{2}CU_S^2$——**与 $R$、$C$ 数值无关，充电效率恒为 $50\%$**。
+- **直流充电能量分配严格积分证明（50% 效率规律）**：恒压源 $U_S$ 对零状态 RC 电路充电至稳态，分别对功率积分计算电源供给总能 $W_S$、电阻耗能 $W_R$ 与电容储能 $W_C$：
+
+    $$
+    W_S = \int_0^\infty U_S i_C(t)\,\mathrm{d}t = \frac{U_S^2}{R}\int_0^\infty e^{-t/(RC)}\,\mathrm{d}t = \frac{U_S^2}{R}\cdot RC = C U_S^2
+    $$
+
+    $$
+    W_R = \int_0^\infty R i_C^2(t)\,\mathrm{d}t = \frac{U_S^2}{R}\int_0^\infty e^{-2t/(RC)}\,\mathrm{d}t = \frac{U_S^2}{R}\cdot\frac{RC}{2} = \frac{1}{2} C U_S^2, \qquad W_C = \frac{1}{2} C U_S^2
+    $$
+
+    因此 $\eta = \dfrac{W_C}{W_S} = 50\%$——**与 $R$、$C$ 数值无关，直流恒压阶跃充电效率恒为 $50\%$**。
 - **核心系统性质**：线性时不变电路的**零状态响应**对外部激励满足**线性性（齐次性 + 可加性）**与**时不变性**（激励延迟 $t_0$，零状态响应同样延迟 $t_0$）。
 
 ---
 
 ## 8.4 一阶电路的全响应与三要素法
+
+<figure class="ed-figure" markdown="span">
+  ![图 8-3 线性动态电路各种响应关系框图（上，教材图 8-24）与一般一阶电路戴维宁/诺顿全响应求解用图（下，教材图 8-25）](../../assets/circuits/ch08/ct08-02-response-relations.png)
+  <figcaption>图 8-3 线性动态电路全响应双分解关系框图（上，教材图 8-24）与一般一阶电路降阶求解用图（下，教材图 8-25）</figcaption>
+</figure>
 
 ### 全响应的两种分解视角
 
@@ -149,20 +181,26 @@ $$
 | **自由 + 强制** | $y_h(t) + y_p(t)$ | 微分方程通解 + 特解；反映“暂态过渡 + 新稳态” | 直观体现过渡过程长短与最终稳态；直流/正弦激励下 $y_p$ 称**稳态分量** |
 | **零输入 + 零状态** | $y_{\mathrm{zi}}(t) + y_{\mathrm{zs}}(t)$ | 初始储能单独作用 + 外部激励单独作用（**动态电路叠加定理**） | 清晰分离内因与外因；复杂时变/分段信号叠加分析时极其高效 |
 
-### 一阶电路三要素法（核心解题工具）
+### 一阶电路三要素法（严格推导与核心公式）
 
-对**任意一阶线性时不变电路**中的**任意电压或电流响应 $y(t)$**：
-
-- **直流激励三要素公式**（适用于零输入、零状态及全响应）：
+对任意一阶线性时不变电路（图 8-3 下），任意支路响应 $y(t)$ 均满足标准一阶线性微分方程：
 
 $$
-y(t) = y(\infty) + \left[y(0_+) - y(\infty)\right] e^{-t/\tau} \qquad (t \ge 0_+)
+a_1 \frac{\mathrm{d}y(t)}{\mathrm{d}t} + a_0 y(t) = f(t) \qquad (t \ge 0_+)
 $$
 
-- **任意激励广义三要素公式**（$y_p(t)$ 为对应强制分量/特解）：
+1. 齐次特征方程 $a_1 s + a_0 = 0 \implies s = -\dfrac{a_0}{a_1} = -\dfrac{1}{\tau}$（定义时间常数 $\tau = \dfrac{a_1}{a_0}$），齐次通解为 $y_h(t) = A e^{-t/\tau}$；
+2. 设非齐次方程特解（强制分量）为 $y_p(t)$，则全响应为 $y(t) = A e^{-t/\tau} + y_p(t)$；
+3. 令 $t = 0_+$ 代入初值 $y(0_+)$ 定出积分常数：$y(0_+) = A + y_p(0_+) \implies A = y(0_+) - y_p(0_+)$，即严格推出**广义三要素公式**：
 
 $$
 y(t) = y_p(t) + \left[y(0_+) - y_p(0_+)\right] e^{-t/\tau} \qquad (t \ge 0_+)
+$$
+
+4. 当换路后外施激励均为**直流电源**（或零输入）时，强制分量即为常数稳态值 $y_p(t) \equiv y(\infty)$，立得最常用的**直流三要素公式**：
+
+$$
+y(t) = y(\infty) + \left[y(0_+) - y(\infty)\right] e^{-t/\tau} \qquad (t \ge 0_+)
 $$
 
 **三个要素的求法**：
@@ -181,6 +219,11 @@ $$
 ---
 
 ## 8.5 一阶电路的阶跃响应
+
+<figure class="ed-figure" markdown="span">
+  ![图 8-4 阶跃函数（上，教材图 8-29）与由窄脉冲演变到单位冲激函数 δ(t)（下，教材图 8-40）](../../assets/circuits/ch08/ct08-03-step-impulse-def.png)
+  <figcaption>图 8-4 阶跃函数及其延时/倍乘形式（上，教材图 8-29）与由矩形脉冲取极限定义冲激函数 $\delta(t)$（下，教材图 8-40）</figcaption>
+</figure>
 
 ### 8.5.1 阶跃函数与信号分解
 
@@ -223,25 +266,36 @@ $$
 
 - **冲激源引起状态跃变**：单位冲激电流 $\delta(t)$（强度 $1\,\mathrm{C}$）注入电容，使 $u_C$ 在 $t=0$ 跃变 $\Delta u_C = \frac{1}{C}$；单位冲激电压 $\delta(t)$（强度 $1\,\mathrm{Wb}$）施加电感，使 $i_L$ 在 $t=0$ 跃变 $\Delta i_L = \frac{1}{L}$。此时**换路定则失效**（因不再满足电流/电压有限条件）。
 
-### 8.6.2 冲激响应 $h(t)$ 与阶跃响应的关系
+### 8.6.2 冲激响应 $h(t)$（两阶段严格推导）与阶跃响应的关系
 
-**定义**：电路在单位冲激激励 $\delta(t)$ 下的**零状态响应**，记为 $h(t)$。
+<figure class="ed-figure" markdown="span">
+  ![图 8-5 一阶 RC 并联电路冲激响应与波形（上、中，教材图 8-45 & 图 8-46）及一阶 RL 串联冲激响应（下，教材图 8-47）](../../assets/circuits/ch08/ct08-04-impulse-rc-rl.png)
+  <figcaption>图 8-5 单位冲激激励下的一阶 RC 并联电路及波形（上、中，教材图 8-45、8-46）与一阶 RL 串联电路两阶段等效（下，教材图 8-47）</figcaption>
+</figure>
 
-- **两阶段分析法**：
-    1. **$0_- \to 0_+$ 阶段**：冲激电流全部流入电容（电阻分流必导致矛盾，零态电容视作短路），冲激电压全部加在电感（零态电感视作开路），建立跃变后的初始状态 $u_C(0_+)$ 或 $i_L(0_+)$；
-    2. **$t \ge 0_+$ 阶段**：$\delta(t) = 0$（冲激电流源开路、冲激电压源短路），电路退化为**零输入响应**。
-- **典型结果（互为对偶）**：
-    - 单位冲激电流激励 RC 并联电路：
+**定义**：电路在单位冲激激励 $\delta(t)$ 下的**零状态响应**，记为 $h(t)$。以单位冲激电流 $\delta(t)$ 激励一阶 RC 并联电路（图 8-5 上）为例作两阶段严格推导：
 
-$$
-h_u(t) = u_C(t) = \frac{1}{C}e^{-t/(RC)}\varepsilon(t), \qquad h_i(t) = i_C(t) = \delta(t) - \frac{1}{RC}e^{-t/(RC)}\varepsilon(t)
-$$
+1. **$0_- \to 0_+$ 充电跃变阶段**：若冲激电流流过电阻 $R$，电阻两端必产生冲激电压，进而在电容两端也产生冲激电压导致 $i_C = C\mathrm{d}u_C/\mathrm{d}t$ 为冲激偶，与 KCL 矛盾；故冲激电流必**全部流入电容**（零态电容对冲激瞬时等效短路）。对电容积分 VCR 在 $[0_-, 0_+]$ 积分：
 
-    - 单位冲激电压激励 RL 串联电路：
+    $$
+    u_C(0_+) = u_C(0_-) + \frac{1}{C}\int_{0_-}^{0_+} \delta(t)\,\mathrm{d}t = 0 + \frac{1}{C} = \frac{1}{C}
+    $$
 
-$$
-h_i(t) = i_L(t) = \frac{1}{L}e^{-Rt/L}\varepsilon(t), \qquad h_u(t) = u_L(t) = \delta(t) - \frac{R}{L}e^{-Rt/L}\varepsilon(t)
-$$
+2. **$t \ge 0_+$ 零输入放电阶段**：$t > 0$ 时 $\delta(t) = 0$，冲激电流源相当于开路，电路退化为初值 $u_C(0_+) = \dfrac{1}{C}$ 的 RC 零输入响应，故全时间域（$t \ge 0_-$）电容电压与电流冲激响应为（由乘积求导法则及 $f(t)\delta(t) = f(0)\delta(t)$）：
+
+    $$
+    h_u(t) = u_C(t) = \frac{1}{C}e^{-t/(RC)}\varepsilon(t)
+    $$
+
+    $$
+    h_i(t) = i_C(t) = C\frac{\mathrm{d}}{\mathrm{d}t}\left[\frac{1}{C}e^{-t/(RC)}\varepsilon(t)\right] = e^{-t/(RC)}\delta(t) - \frac{1}{RC}e^{-t/(RC)}\varepsilon(t) = \delta(t) - \frac{1}{RC}e^{-t/(RC)}\varepsilon(t)
+    $$
+
+3. **对偶结果（单位冲激电压激励 RL 串联电路，图 8-5 下）**：
+
+    $$
+    h_i(t) = i_L(t) = \frac{1}{L}e^{-Rt/L}\varepsilon(t), \qquad h_u(t) = u_L(t) = \delta(t) - \frac{R}{L}e^{-Rt/L}\varepsilon(t)
+    $$
 
 - **捷径——与阶跃响应的互推关系**（线性时不变电路普遍成立）：
 
@@ -272,16 +326,22 @@ $$
   <figcaption>图 8-2 二阶串联 RLC 电路零输入响应：过阻尼、临界阻尼与欠阻尼振荡对比</figcaption>
 </figure>
 
-以串联 RLC 零输入电路为例（已知 $u_C(0_+)=U_0,\; i_L(0_+)=I_0$），由 8.1.2 节建立齐次二阶微分方程：
+以串联 RLC 零输入电路为例（已知 $u_C(0_+)=U_0,\; i_L(0_+)=I_0$），列回路 KVL $u_L + u_R + u_C = 0$ 并代入 $i = i_C = C\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$、$u_L = L\dfrac{\mathrm{d}i}{\mathrm{d}t} = LC\dfrac{\mathrm{d}^2 u_C}{\mathrm{d}t^2}$，即建立标准齐次二阶微分方程：
 
 $$
-LC\frac{\mathrm{d}^2 u_C}{\mathrm{d}t^2} + RC\frac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = 0 \implies \frac{\mathrm{d}^2 u_C}{\mathrm{d}t^2} + 2\alpha\frac{\mathrm{d}u_C}{\mathrm{d}t} + \omega_0^2 u_C = 0
+LC\frac{\mathrm{d}^2 u_C}{\mathrm{d}t^2} + RC\frac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = 0 \;\Longrightarrow\; \frac{\mathrm{d}^2 u_C}{\mathrm{d}t^2} + 2\alpha\frac{\mathrm{d}u_C}{\mathrm{d}t} + \omega_0^2 u_C = 0
 $$
 
-定义**衰减系数 $\alpha$** 与**无阻尼固有谐振角频率 $\omega_0$**（对偶地，并联 GLC 电路中 $\alpha = \frac{1}{2RC}$）：
+令特征方程 $s^2 + 2\alpha s + \omega_0^2 = 0$，求根公式直接给出特征根（定义**衰减系数 $\alpha$** 与**无阻尼固有谐振角频率 $\omega_0$**；对偶地，并联 GLC 电路 $\alpha = \dfrac{1}{2RC}$）：
 
 $$
 \alpha = \frac{R}{2L} \quad (\text{串联}), \qquad \omega_0 = \frac{1}{\sqrt{LC}}, \qquad s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}
+$$
+
+特别地，当欠阻尼 $0 < \alpha < \omega_0$ 时，记阻尼振荡角频率 $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$，特征根为共轭复根 $s_{1,2} = -\alpha \pm \mathrm{j}\omega_d$。利用欧拉公式 $e^{\pm \mathrm{j}\omega_d t} = \cos\omega_d t \pm \mathrm{j}\sin\omega_d t$ 化简通解：
+
+$$
+u_{Ch}(t) = K_1 e^{(-\alpha + \mathrm{j}\omega_d)t} + K_2 e^{(-\alpha - \mathrm{j}\omega_d)t} = e^{-\alpha t}\big[(K_1 + K_2)\cos\omega_d t + \mathrm{j}(K_1 - K_2)\sin\omega_d t\big] = e^{-\alpha t}(A_1\cos\omega_d t + A_2\sin\omega_d t)
 $$
 
 特征根性质取决于 $\alpha$ 与 $\omega_0$ 的大小关系（即串联电阻 $R$ 与**临界电阻 $R_c = 2\sqrt{L/C}$** 的比较）：

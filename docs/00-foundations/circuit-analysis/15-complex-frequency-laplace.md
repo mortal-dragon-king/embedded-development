@@ -45,6 +45,35 @@ $$
 | **初值定理** | $f(0_+) = \lim_{t \to 0_+} f(t)$ | $\lim_{s \to \infty} sF(s)$ | 要求 $F(s)$ 为真分式（$f(t)$ 在 $t=0$ 处无冲激项） |
 | **终值定理** | $f(\infty) = \lim_{t \to \infty} f(t)$ | $\lim_{s \to 0} sF(s)$ | 要求 $sF(s)$ **全部极点位于左半 $s$ 平面**（$\mathrm{Re}(p_i) < 0$） |
 
+??? note "教材公式推导：单边拉普拉斯变换微分、时移与初/终值定理严格证明"
+    1. **时域一阶微分性质（分部积分法）**：
+
+    $$
+    \mathcal{L}\!\left[\frac{\mathrm{d}f(t)}{\mathrm{d}t}\right] = \int_{0_-}^{\infty} \frac{\mathrm{d}f(t)}{\mathrm{d}t}\mathrm{e}^{-st}\,\mathrm{d}t = \Bigl[f(t)\mathrm{e}^{-st}\Bigr]_{0_-}^{\infty} + s\int_{0_-}^{\infty} f(t)\mathrm{e}^{-st}\,\mathrm{d}t
+    $$
+
+    在收敛域内 $\lim_{t\to\infty} f(t)\mathrm{e}^{-st} = 0$，下限处 $\mathrm{e}^{-s\cdot 0_-} = 1$，故直接得：
+
+    $$
+    \mathcal{L}[f'(t)] = sF(s) - f(0_-)
+    $$
+
+    2. **时域平移（延时）性质**：设 $t_0 > 0$，令 $\tau = t - t_0$（当 $t < t_0$ 时 $\varepsilon(t - t_0) = 0$，积分下限变为 $t_0$）：
+
+    $$
+    \mathcal{L}\bigl[f(t - t_0)\varepsilon(t - t_0)\bigr] = \int_{t_0}^{\infty} f(t - t_0)\mathrm{e}^{-st}\,\mathrm{d}t = \int_{0_-}^{\infty} f(\tau)\mathrm{e}^{-s(\tau + t_0)}\,\mathrm{d}\tau = \mathrm{e}^{-st_0} F(s)
+    $$
+
+    3. **初值定理与终值定理**：将微分性质的积分拆为 $[0_-, 0_+]$ 与 $[0_+, \infty)$：
+
+    $$
+    sF(s) - f(0_-) = \int_{0_-}^{0_+} f'(t)\mathrm{e}^{-st}\,\mathrm{d}t + \int_{0_+}^{\infty} f'(t)\mathrm{e}^{-st}\,\mathrm{d}t = \bigl[f(0_+) - f(0_-)\bigr] + \int_{0_+}^{\infty} f'(t)\mathrm{e}^{-st}\,\mathrm{d}t
+    $$
+
+    消去两端 $-f(0_-)$ 得 $sF(s) = f(0_+) + \int_{0_+}^{\infty} f'(t)\mathrm{e}^{-st}\,\mathrm{d}t$。
+    - 令 $s \to \infty$（假设 $f(t)$ 在 $t=0$ 处无冲激）：积分项因 $\mathrm{e}^{-st} \to 0$ 而消失 $\implies f(0_+) = \lim_{s\to\infty} sF(s)$；
+    - 令 $s \to 0$（假设 $f(\infty)$ 存在，即 $sF(s)$ 全部极点在左半平面）：右边化为 $f(0_+) + \int_{0_+}^{\infty} f'(t)\,\mathrm{d}t = f(\infty) \implies f(\infty) = \lim_{s\to 0} sF(s)$。
+
 ### 15.1.3 常用函数的拉普拉斯变换对
 
 | 原函数 $f(t)\;(t \ge 0_-)$ | 象函数 $F(s)$ | 原函数 $f(t)\;(t \ge 0_-)$ | 象函数 $F(s)$ |
@@ -104,6 +133,27 @@ $$
 f_0(t) = \left[\frac{k_0}{(r-1)!}\,t^{r-1} + \frac{k_1}{(r-2)!}\,t^{r-2} + \dots + k_{r-1}\right]\mathrm{e}^{p_0 t}\varepsilon(t)
 $$
 
+??? note "教材公式推导：共轭复极点实数合并与 $r$ 重极点求导留数公式证明"
+    1. **共轭复极点合并**：设 $k_1 = P + \mathrm{j}Q = |k_1|\mathrm{e}^{\mathrm{j}\theta}$，对应共轭对 $p_{1,2} = -\alpha \pm \mathrm{j}\beta$ 的反演为：
+
+    $$
+    f_c(t) = k_1\mathrm{e}^{(-\alpha + \mathrm{j}\beta)t} + k_1^*\mathrm{e}^{(-\alpha - \mathrm{j}\beta)t} = \mathrm{e}^{-\alpha t}\bigl[|k_1|\mathrm{e}^{\mathrm{j}(\beta t + \theta)} + |k_1|\mathrm{e}^{-\mathrm{j}(\beta t + \theta)}\bigr] = 2|k_1|\mathrm{e}^{-\alpha t}\cos(\beta t + \theta)
+    $$
+
+    展开 $\cos(\beta t + \theta) = \cos\theta\cos\beta t - \sin\theta\sin\beta t$，并代入 $|k_1|\cos\theta = P$、$|k_1|\sin\theta = Q$，立得：
+
+    $$
+    f_c(t) = 2\mathrm{e}^{-\alpha t}(P\cos\beta t - Q\sin\beta t)
+    $$
+
+    2. **$r$ 重极点系数公式**：将 $F(s) = \dfrac{k_0}{(s-p_0)^r} + \dfrac{k_1}{(s-p_0)^{r-1}} + \cdots + \dfrac{k_{r-1}}{s-p_0} + G(s)$ 两边同乘 $(s - p_0)^r$，得辅助函数：
+
+    $$
+    F_1(s) = (s - p_0)^r F(s) = k_0 + k_1(s - p_0) + k_2(s - p_0)^2 + \cdots + k_{r-1}(s - p_0)^{r-1} + (s - p_0)^r G(s)
+    $$
+
+    这正是 $F_1(s)$ 在 $s = p_0$ 处的泰勒展开！对 $F_1(s)$ 连续求 $i$ 阶导数再令 $s = p_0$，所有低于 $i$ 次的项求导后为零，高于 $i$ 次的项代入 $s = p_0$ 为零，仅剩 $i!\,k_i$，故 $k_i = \dfrac{1}{i!}\left.\dfrac{\mathrm{d}^i F_1(s)}{\mathrm{d}s^i}\right|_{s=p_0}$。
+
 ---
 
 ## 15.3 线性电路的 $s$ 域运算模型
@@ -111,8 +161,13 @@ $$
 ### 15.3.1 KCL、KVL 与元件的 $s$ 域运算形式
 
 <figure class="ed-figure" markdown="span">
-  ![图 15-1 电感 L 与电容 C 含 0- 初值的 s 域串联电压源与并联电流源运算模型](../../assets/circuits/fig15-s-models.svg)
-  <figcaption>图 15-1 电感 L 与电容 C 含 0- 初值的 s 域串联电压源与并联电流源运算模型</figcaption>
+  ![图 15-1 教材原图：电阻、电感与电容元件的时域模型及含 0- 初值的 s 域运算模型](../../assets/circuits/ch15/ct15-01-s-domain-rlc-models.png)
+  <figcaption>图 15-1 教材原图：R、L、C 元件时域模型与串联电压源/并联电流源 s 域运算电路模型（《电路分析》第 2 版）</figcaption>
+</figure>
+
+<figure class="ed-figure" markdown="span">
+  ![图 15-2 教材原图：耦合电感元件的时域模型及含 0- 初始储能的 s 域运算电路模型](../../assets/circuits/ch15/ct15-02-s-coupled-inductor.png)
+  <figcaption>图 15-2 教材原图：耦合电感时域模型与 s 域串联附加电源运算模型（《电路分析》第 2 版）</figcaption>
 </figure>
 
 对时域基尔霍夫定律取拉氏变换，由线性性质直接得 $s$ 域形式：
@@ -120,6 +175,48 @@ $$
 $$
 \text{KCL: } \sum I(s) = 0, \qquad \text{KVL: } \sum U(s) = 0
 $$
+
+??? note "教材公式推导：由时域 VCR 直接导出 $L$、$C$ 与耦合电感的 $s$ 域串联/并联模型"
+    在关联参考方向下，对各元件的时域微积分 VCR 应用单边拉氏变换的微分性质 $\mathcal{L}[f'(t)] = sF(s) - f(0_-)$：
+
+    1. **电感元件 $u_L(t) = L\dfrac{\mathrm{d}i_L}{\mathrm{d}t}$**：
+
+    $$
+    U_L(s) = L\bigl[s I_L(s) - i_L(0_-)\bigr] = sL I_L(s) - L i_L(0_-)
+    $$
+
+    此式即图 15-1 中（b）串联模型：阻抗 $sL$ 串联附加电压源 $L i_L(0_-)$（因前为减号，极性与 $U_L(s)$ **相反**）。两边同除以 $sL$ 并移项：
+
+    $$
+    I_L(s) = \frac{1}{sL}U_L(s) + \frac{i_L(0_-)}{s}
+    $$
+
+    即图 15-1 中（c）并联模型：导纳 $\dfrac{1}{sL}$ 并联附加电流源 $\dfrac{i_L(0_-)}{s}$（方向与 $I_L(s)$ **相同**）。
+
+    2. **电容元件 $i_C(t) = C\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$**：
+
+    $$
+    I_C(s) = C\bigl[s U_C(s) - u_C(0_-)\bigr] = sC U_C(s) - C u_C(0_-)
+    $$
+
+    即图 15-1 下（c）并联模型：导纳 $sC$ 并联与 $I_C(s)$ **反向**的附加电流源 $C u_C(0_-)$。两边同除以 $sC$ 并移项：
+
+    $$
+    U_C(s) = \frac{1}{sC}I_C(s) + \frac{u_C(0_-)}{s}
+    $$
+
+    即图 15-1 下（b）串联模型：阻抗 $\dfrac{1}{sC}$ 串联与 $U_C(s)$ **同极性**的附加电压源 $\dfrac{u_C(0_-)}{s}$。
+
+    3. **耦合电感**（图 15-2 同进同名端）：对 $u_1 = L_1 i_1' + M i_2'$ 与 $u_2 = L_2 i_2' + M i_1'$ 两边取单边拉氏变换，直接得：
+
+    $$
+    \begin{cases}
+    U_1(s) = sL_1 I_1(s) + sM I_2(s) - L_1 i_1(0_-) - M i_2(0_-) \\
+    U_2(s) = sL_2 I_2(s) + sM I_1(s) - L_2 i_2(0_-) - M i_1(0_-)
+    \end{cases}
+    $$
+
+    可见每个线圈不仅存在自感初始电源 $L_k i_k(0_-)$，还额外串接互感初始电源 $M i_j(0_-)$，二者极性均与端口电压相反。
 
 对各线性时不变元件的时域 VCR（均取**关联参考方向**，耦合电感取同名端同流入）取单边拉氏变换，可得其**运算阻抗 / 导纳**及反映 $0_-$ 初始储能的**串联电压源模型**与**并联电流源模型**：
 
@@ -178,8 +275,8 @@ $$
 ### 15.4.2 零极点分布与稳定性判据
 
 <figure class="ed-figure" markdown="span">
-  ![图 15-2 复频率 s 平面极点位置与时域固有响应稳定性对应关系](../../assets/circuits/fig15-s-plane.svg)
-  <figcaption>图 15-2 复频率 s 平面极点位置与时域固有响应稳定性对应关系</figcaption>
+  ![图 15-3 复频率 s 平面极点位置与时域固有响应稳定性对应关系](../../assets/circuits/fig15-s-plane.svg)
+  <figcaption>图 15-3 复频率 s 平面极点位置与时域固有响应稳定性对应关系</figcaption>
 </figure>
 
 将集中参数线性时不变电路的 $H(s)$ 因式分解为：

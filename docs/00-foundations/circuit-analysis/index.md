@@ -47,6 +47,13 @@
 
 ---
 
+## 全课程知识体系思维导图（高清总览）
+
+<figure class="ed-figure" markdown="span">
+  ![图 0-1 电路理论全课程核心知识思维导图](../../assets/circuits/ct-mindmap.png)
+  <figcaption>图 0-1 电路理论核心知识全景导图（点击可放大查看全书概念、公式与分析方法脉络）</figcaption>
+</figure>
+
 ## 全课程方法论全景图
 
 ```mermaid

@@ -29,6 +29,11 @@ $$
 
 - **实际电容器模型与额定值**：实际电介质存在微弱漏电，其电路模型为**理想电容 $C$ 与大漏电阻 $R_p$ 并联**；选型时除标称电容 $C$ 外，还必须严格遵守**额定工作电压**（耐压值），防止介质击穿。
 
+<figure class="ed-figure" markdown="span">
+  ![图 7-1 线性时不变电容（上）与电感（下）图形符号、特性曲线及实际元件损耗模型](../../assets/circuits/ch07/ct07-01-cap-ind-models.png)
+  <figcaption>图 7-1 理想电容/电感图形符号、$q\text{-}u$ 与 $\Psi\text{-}i$ 特性曲线及实际损耗模型（教材图 7-2、7-3、7-8、7-9）</figcaption>
+</figure>
+
 ### 7.1.2 电容元件的伏安关系（VCR）
 
 设电容电压 $u(t)$ 与电流 $i(t)$ 取**关联参考方向**，由 $i = \mathrm{d}q/\mathrm{d}t$（引线传导电流等于介质中的位移电流）与 $q = Cu$，可得微分与积分两种形式的 VCR：
@@ -164,7 +169,32 @@ $$
 
 ## 7.3 电容、电感的串、并联等效
 
-### 7.3.1 电容的串、并联等效
+### 7.3.1 电容的串、并联等效（严格推导）
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-2 含初始电压电容串联（上，教材图 7-15）与并联（下，教材图 7-16）及其等效电路](../../assets/circuits/ch07/ct07-02-cap-series-parallel.png)
+  <figcaption>图 7-2 初始电压不为零的电容串联（上，教材图 7-15）与初始电压相同电容并联（下，教材图 7-16）的等效变换推导过程</figcaption>
+</figure>
+
+1. **$n$ 个电容串联推导**（共电流 $i(t)$）：由 KVL 及各电容积分 VCR：
+
+    $$
+    u(t) = \sum_{k=1}^{n} u_k(t) = \sum_{k=1}^{n} \left[u_k(t_0) + \frac{1}{C_k}\int_{t_0}^{t} i(t')\,\mathrm{d}t'\right] = \underbrace{\sum_{k=1}^{n} u_k(t_0)}_{U_{\mathrm{eq}}} + \underbrace{\left(\sum_{k=1}^{n}\frac{1}{C_k}\right)}_{1/C_{\mathrm{eq}}}\int_{t_0}^{t} i(t')\,\mathrm{d}t'
+    $$
+
+    由此得 $\dfrac{1}{C_{\mathrm{eq}}} = \displaystyle\sum_{k=1}^{n}\dfrac{1}{C_k}$ 且 $U_{\mathrm{eq}} = \displaystyle\sum_{k=1}^{n} u_k(t_0)$。两零初始电容串联时，变化电压按**电容倒数分压**（电容越小分压越大！）：
+
+    $$
+    u_1(t) = \frac{C_2}{C_1 + C_2} u(t), \qquad u_2(t) = \frac{C_1}{C_1 + C_2} u(t)
+    $$
+
+2. **$n$ 个电容并联推导**（共电压 $u(t)$，须初始电压相等 $u_1(t_0)=\cdots=u_n(t_0)=U$）：由 KCL 及各电容微分 VCR：
+
+    $$
+    i(t) = \sum_{k=1}^{n} i_k(t) = \sum_{k=1}^{n} C_k \frac{\mathrm{d}u(t)}{\mathrm{d}t} = \left(\sum_{k=1}^{n} C_k\right)\frac{\mathrm{d}u(t)}{\mathrm{d}t} = C_{\mathrm{eq}}\frac{\mathrm{d}u(t)}{\mathrm{d}t}
+    $$
+
+    故 $C_{\mathrm{eq}} = \displaystyle\sum_{k=1}^{n} C_k$，且两并联电容按电容正比分流：$i_1 = \dfrac{C_1}{C_1+C_2} i$。
 
 电容串、并联等效公式与**电导 $G$** 完全同形（与电阻 $R$ 恰好相反）：
 
@@ -173,9 +203,21 @@ $$
 | **$n$ 个电容串联** | $\dfrac{1}{C_{\mathrm{eq}}} = \displaystyle\sum_{k=1}^{n} \frac{1}{C_k}$ | 两电容串联：$C_{\mathrm{eq}} = \dfrac{C_1 C_2}{C_1 + C_2}$，越串越小 | **无限制条件**；各等效电压源串联相加：$U_{\mathrm{eq}} = \displaystyle\sum_{k=1}^{n} u_k(t_0)$ |
 | **$n$ 个电容并联** | $C_{\mathrm{eq}} = \displaystyle\sum_{k=1}^{n} C_k$ | 总电容为各电容之和，越并越大 | **要求各电容初始电压相等**：$u_1(t_0) = u_2(t_0) = \dots = u_n(t_0) = U$，合并后 $U_{\mathrm{eq}} = U$ |
 
-> **推导本质**：利用“含初始电压的电容 = 理想电压源 $u_k(t_0)$ 串联零初始状态电容 $C_k$”的等效模型，再合并串联/并联的独立电压源与零初始电容即可。
+### 7.3.2 电感的串、并联等效（严格推导）
 
-### 7.3.2 电感的串、并联等效
+<figure class="ed-figure" markdown="span">
+  ![图 7-3 含初始电流电感串联（上，教材图 7-19）与并联（下，教材图 7-20）及其等效电路](../../assets/circuits/ch07/ct07-03-ind-series-parallel.png)
+  <figcaption>图 7-3 初始电流相同电感串联（上，教材图 7-19）与初始电流不为零电感并联（下，教材图 7-20）等效变换推导过程</figcaption>
+</figure>
+
+1. **$n$ 个无耦合电感串联推导**（共电流 $i(t)$，须初始电流相等 $i_1(t_0)=\cdots=i_n(t_0)=I$）：由 KVL 得 $u(t) = \sum_{k=1}^n L_k\dfrac{\mathrm{d}i}{\mathrm{d}t} = \left(\sum_{k=1}^n L_k\right)\dfrac{\mathrm{d}i}{\mathrm{d}t} \implies L_{\mathrm{eq}} = \displaystyle\sum_{k=1}^{n} L_k$，两串联电感按电感正比分压：$u_1 = \dfrac{L_1}{L_1+L_2}u$。
+2. **$n$ 个无耦合电感并联推导**（共电压 $u(t)$）：由 KCL 与积分 VCR 得：
+
+    $$
+    i(t) = \sum_{k=1}^{n} i_k(t) = \sum_{k=1}^{n}\left[i_k(t_0) + \frac{1}{L_k}\int_{t_0}^{t} u(t')\,\mathrm{d}t'\right] = \underbrace{\sum_{k=1}^{n} i_k(t_0)}_{I_{\mathrm{eq}}} + \underbrace{\left(\sum_{k=1}^{n}\frac{1}{L_k}\right)}_{1/L_{\mathrm{eq}}}\int_{t_0}^{t} u(t')\,\mathrm{d}t'
+    $$
+
+    两零初态并联电感按电感倒数分流：$i_1 = \dfrac{L_2}{L_1+L_2}i$。
 
 无互感（无磁耦合）情况下，电感串、并联等效公式与**电阻 $R$** 完全同形：
 
@@ -183,8 +225,6 @@ $$
 | :--- | :--- | :--- | :--- |
 | **$n$ 个电感串联** | $L_{\mathrm{eq}} = \displaystyle\sum_{k=1}^{n} L_k$ | 总电感为各电感之和，越串越大 | **要求各电感初始电流相等**：$i_1(t_0) = i_2(t_0) = \dots = i_n(t_0) = I$，合并后 $I_{\mathrm{eq}} = I$ |
 | **$n$ 个电感并联** | $\dfrac{1}{L_{\mathrm{eq}}} = \displaystyle\sum_{k=1}^{n} \frac{1}{L_k}$ | 两电感并联：$L_{\mathrm{eq}} = \dfrac{L_1 L_2}{L_1 + L_2}$，越并越小 | **无限制条件**；各等效电流源并联相加：$I_{\mathrm{eq}} = \displaystyle\sum_{k=1}^{n} i_k(t_0)$ |
-
-> **推导本质**：利用“含初始电流的电感 = 理想电流源 $i_k(t_0)$ 并联零初始状态电感 $L_k$”的等效模型，再合并并联/串联的独立电流源与零初始电感即可。
 
 ---
 

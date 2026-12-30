@@ -28,6 +28,11 @@
 
 #### 1. 按伏安特性的单值函数关系分类
 
+<figure class="ed-figure" markdown="span">
+  ![图 6-1 流控非线性电阻与压控非线性电阻的典型伏安特性曲线（教材图 6-2 & 图 6-3）](../../assets/circuits/ch06/ct06-01-vcr-ccr-curves.png)
+  <figcaption>图 6-1 流控电阻（S 形负阻，左，教材图 6-2）与压控电阻（N 形负阻，右，教材图 6-3）的典型伏安特性曲线</figcaption>
+</figure>
+
 | 分类 | 子类 | 数学定义 | 特性曲线与典型器件 | 测绘方式与方程适配 |
 | :--- | :--- | :--- | :--- | :--- |
 | **非单调型** | **流控电阻** | $u = f(i)$ 单值，$i$ 对 $u$ 多值 | 呈 **S 形（微分负阻）**，如充气二极管 | 须外加**电流源**测电压；宜用**回路法** |
@@ -57,6 +62,14 @@ $$
 | :--- | :--- | :--- | :--- |
 | **静态电阻 $R_Q$** | $R_Q = \dfrac{U_Q}{I_Q}$ | 原点到 $Q$ 点割线斜率的倒数（$\propto \tan\alpha$） | 表征直流稳态电压电流比值，仅对恒定直流有意义 |
 | **动态电阻 $R_d$** | $R_d = \left.\dfrac{\mathrm{d}u}{\mathrm{d}i}\right\rvert_Q = \dfrac{1}{G_d}$ | $Q$ 点处曲线切线斜率的倒数（$\propto \tan\beta$） | 表征工作点附近微小增量的线性化阻抗（微分负阻区 $R_d < 0$），用于**小信号交流分析** |
+
+> **PN 结二极管动态电阻 $R_d$ 推导**：对 $i = I_S\left(e^{u/V_T} - 1\right)$（室温 $V_T = \dfrac{kT}{q} \approx 25\text{--}26\,\text{mV}$）在工作点 $Q(U_Q, I_Q)$ 求导：
+>
+> $$
+> G_d = \left.\frac{\mathrm{d}i}{\mathrm{d}u}\right|_Q = \frac{I_S}{V_T} e^{U_Q / V_T} = \frac{I_Q + I_S}{V_T} \approx \frac{I_Q}{V_T} \;\Longrightarrow\; R_d = \frac{1}{G_d} \approx \frac{V_T}{I_Q}
+> $$
+>
+> 可见正偏二极管的动态电阻随直流工作电流 $I_Q$ 增大而减小（如 $I_Q = 1\,\text{mA}$ 时 $R_d \approx 26\,\Omega$）。
 
 ---
 
@@ -105,8 +118,13 @@ u = U_{oc} - R_{eq} i
 $$
 
 3. 在同一坐标系内绘出非线性电阻特性曲线与负载线，交点坐标即直流工作点 $Q(U_Q, I_Q)$。
-   - **解的多样性**：交点可能为 $1$ 个、多个甚至 $0$ 个（多值性或简化模型导致）；实际物理电路在任一时刻只存在唯一工作点，须依据工作象限与物理条件剔除不合理交点。
-   - **回求线性电路其他电量**：确定 $U_Q$ 或 $I_Q$ 后，应用**替代定理**将非线性电阻替换为恒压源 $U_Q$（或恒流源 $I_Q$），原电路变为线性电路，再用线性方法求解其余支路电流、电压与功率。
+    - **解的多样性（图 6-3）**：交点可能为 $1$ 个、多个甚至 $0$ 个（多值性或简化模型导致）；实际物理电路在任一时刻只存在唯一工作点，须依据工作象限与物理条件剔除不合理交点。
+    - **回求线性电路其他电量**：确定 $U_Q$ 或 $I_Q$ 后，应用**替代定理**将非线性电阻替换为恒压源 $U_Q$（或恒流源 $I_Q$），原电路变为线性电路，再用线性方法求解其余支路电流、电压与功率。
+
+<figure class="ed-figure" markdown="span">
+  ![图 6-3 非线性电阻电路直流工作点的多样性图示（教材图 6-9）](../../assets/circuits/ch06/ct06-02-multi-q-points.png)
+  <figcaption>图 6-3 不同偏置电压下 N 形压控非线性电阻电路呈现单工作点、多工作点（$Q_2, Q_3, Q_4$）与无交点的多样性（教材图 6-9）</figcaption>
+</figure>
 
 #### 2. 曲线相加法求一端口 DP 图
 
@@ -154,19 +172,27 @@ $$
 
 ### 6.4.3 小信号分析法
 
+<figure class="ed-figure" markdown="span">
+  ![图 6-4 小信号分析法原理图示（左，教材图 6-14）与小信号微变等效电路（右，教材图 6-15）](../../assets/circuits/ch06/ct06-03-small-signal-method.png)
+  <figcaption>图 6-4 小信号分析法静态切线线性化原理（左，教材图 6-14）与对应小信号线性等效电路（右，教材图 6-15）</figcaption>
+</figure>
+
 当电路同时受**直流偏置源 $U_S$** 与**微弱时变信号源 $u_s(t)$** 激励，满足 $|u_s(t)| \ll U_S$（引起的增量 $|\Delta u| \ll |U_Q|, |\Delta i| \ll |I_Q|$）时，工作点仅在静态工作点 $Q_0(U_Q, I_Q)$ 极小邻域内变动，可用 $Q_0$ 处的切线代替局部特性曲线。
 
-- **泰勒展开一阶线性化推导**：将 $u = U_Q + \Delta u$、$i = I_Q + \Delta i$ 代入压控特性 $i = g(u)$ 并在 $Q_0$ 处展开，忽略二次及以上高阶无穷小项：
+- **泰勒展开与小信号回路方程完整推导（图 6-4）**：
+    1. 原电路总 KVL 方程：$R_s i + u = U_S + u_s(t)$；静态工作点满足 $R_s I_Q + U_Q = U_S$ 且 $I_Q = g(U_Q)$；
+    2. 令 $u = U_Q + \Delta u$、$i = I_Q + \Delta i$ 代入总 KVL 并减去静态 KVL，得纯增量 KVL：$R_s \Delta i + \Delta u = u_s(t)$；
+    3. 将 $u = U_Q + \Delta u$ 代入压控特性 $i = g(u)$ 并在 $Q_0$ 处作泰勒展开，忽略高阶无穷小项 $O((\Delta u)^2)$：
 
-$$
-I_Q + \Delta i = g(U_Q + \Delta u) \approx g(U_Q) + \left.\frac{\mathrm{d}g}{\mathrm{d}u}\right|_{Q_0} \Delta u
-$$
+    $$
+    I_Q + \Delta i = g(U_Q + \Delta u) = g(U_Q) + \left.\frac{\mathrm{d}g}{\mathrm{d}u}\right|_{Q_0} \Delta u + \frac{1}{2!}\left.\frac{\mathrm{d}^2 g}{\mathrm{d}u^2}\right|_{Q_0}(\Delta u)^2 + \cdots \approx I_Q + G_d \Delta u
+    $$
 
-  因 $I_Q = g(U_Q)$，直接得到增量线性关系（流控型完全同理）：
+    4. 消去 $I_Q$ 即得小信号线性化 VCR（流控型完全同理），联立增量 KVL 直接解得小信号响应：
 
-$$
-\Delta i = G_d \Delta u \qquad \text{或} \qquad \Delta u = R_d \Delta i \qquad \left(G_d = \frac{1}{R_d} = \left.\frac{\mathrm{d}i}{\mathrm{d}u}\right|_{Q_0}\right)
-$$
+    $$
+    \Delta i = G_d \Delta u \;\Longleftrightarrow\; \Delta u = R_d \Delta i \quad \Longrightarrow \quad \Delta i = \frac{u_s(t)}{R_s + R_d}, \qquad \Delta u = \frac{R_d}{R_s + R_d} u_s(t)
+    $$
 
 - **小信号分析标准四步法（教材例 6-7）**：
   1. **求静态工作点 $Q_0(U_Q, I_Q)$**：将所有小信号独立源置零（电压源短路、电流源开路），仅保留直流偏置电源，求解非线性直流电路。

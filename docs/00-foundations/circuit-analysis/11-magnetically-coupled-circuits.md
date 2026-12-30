@@ -45,6 +45,39 @@ $$
 M \le \sqrt{L_1 L_2} \le \frac{L_1 + L_2}{2}, \qquad X_M = k\sqrt{X_{L1} X_{L2}}
 $$
 
+??? note "教材公式推导：耦合电感磁场储能 $W_{\mathrm{m}}$ 与 $k = M/\sqrt{L_1 L_2} \le 1$ 严格证明"
+    设两耦合线圈初始电流为零，先后将电流从 $0$ 建立到终值 $i_1, i_2$：
+
+    1. **第一步**：保持 $i_2 = 0$，将 $i_1$ 从 $0$ 增至 $i_1$。此时 $u_1 = L_1\dfrac{\mathrm{d}i_1}{\mathrm{d}t}$，消耗（储存）的能量为：
+
+    $$
+    W_1 = \int_0^{t_1} u_1 i_1\,\mathrm{d}t = \int_0^{i_1} L_1 i_1'\,\mathrm{d}i_1' = \frac{1}{2}L_1 i_1^2
+    $$
+
+    2. **第二步**：保持 $i_1$ 恒定不变（$\dfrac{\mathrm{d}i_1}{\mathrm{d}t}=0$），将 $i_2$ 从 $0$ 增至 $i_2$。此时线圈 2 电压 $u_2 = L_2\dfrac{\mathrm{d}i_2}{\mathrm{d}t}$，而线圈 1 亦感应出互感电压 $u_1 = \pm M\dfrac{\mathrm{d}i_2}{\mathrm{d}t}$（两电流同进同名端取 $+$，否则取 $-$），两端口共输入能量：
+
+    $$
+    W_2 = \int_{t_1}^{t_2} (u_1 i_1 + u_2 i_2)\,\mathrm{d}t = \int_0^{i_2} \bigl(\pm M i_1 + L_2 i_2'\bigr)\,\mathrm{d}i_2' = \pm M i_1 i_2 + \frac{1}{2}L_2 i_2^2
+    $$
+
+    合并得线性耦合电感总磁场储能：
+
+    $$
+    W_{\mathrm{m}}(i_1, i_2) = W_1 + W_2 = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2
+    $$
+
+    3. **耦合系数上界证明**：无源线性耦合电感在任意实数电流 $(i_1, i_2)$ 下的储能必为非负（$W_{\mathrm{m}} \ge 0$）。对上式关于 $i_1$ 配方：
+
+    $$
+    W_{\mathrm{m}} = \frac{1}{2}L_1\left(i_1 \pm \frac{M}{L_1}i_2\right)^2 + \frac{1}{2}\left(L_2 - \frac{M^2}{L_1}\right)i_2^2 \ge 0
+    $$
+
+    由于该不等式对任意 $i_1, i_2$ 恒成立（特别取 $i_1 = \mp \dfrac{M}{L_1}i_2$ 时第一项为零），必有：
+
+    $$
+    L_2 - \frac{M^2}{L_1} \ge 0 \implies M^2 \le L_1 L_2 \implies k = \frac{M}{\sqrt{L_1 L_2}} \le 1
+    $$
+
 - **耦合程度分类**：
   - $k = 1$：**全耦合**（无漏磁通，$\Phi_{12}=\Phi_{22}$ 且 $\Phi_{21}=\Phi_{11}$）；
   - $0.5 < k < 1$：**紧耦合**（如铁心变压器）；
@@ -71,6 +104,11 @@ $$
 
 ### 11.2.1 两耦合电感线圈的串联
 
+<figure class="ed-figure" markdown="span">
+  ![图 11-1 教材原图：耦合电感的顺接串联、反接串联与同侧/异侧并联](../../assets/circuits/ch11/ct11-01-dots-series-parallel.png)
+  <figcaption>图 11-1 教材原图：耦合电感线圈的顺接/反接串联（上、中）与同侧/异侧并联（下）（《电路分析》第 2 版）</figcaption>
+</figure>
+
 - **顺接串联**（异名端相连，电流同进同名端）：$L_{\text{顺}} = L_1 + L_2 + 2M$
 - **反接串联**（同名端相连，电流一进一出同名端）：$L_{\text{反}} = L_1 + L_2 - 2M$
 
@@ -85,6 +123,38 @@ $$
 - **同侧并联**（同名端相接并联）：$L_{\text{同}} = \dfrac{L_1 L_2 - M^2}{L_1 + L_2 - 2M}$
 - **异侧并联**（异名端相接并联）：$L_{\text{异}} = \dfrac{L_1 L_2 - M^2}{L_1 + L_2 + 2M}$
 
+??? note "教材公式推导：耦合电感串联与并联等效电感 $L_{\mathrm{eq}}$ 的严格消元推导"
+    1. **串联等效电感**：两线圈流过同一电流 $\dot{I}$，顺串时 $\dot{I}$ 同进同名端（取 $+$），反串时一进一出同名端（取 $-$）：
+
+    $$
+    \dot{U} = \dot{U}_1 + \dot{U}_2 = (\mathrm{j}\omega L_1 \dot{I} \pm \mathrm{j}\omega M\dot{I}) + (\mathrm{j}\omega L_2\dot{I} \pm \mathrm{j}\omega M\dot{I}) = \mathrm{j}\omega(L_1 + L_2 \pm 2M)\dot{I}
+    $$
+
+    故 $L_{\text{eq}} = L_1 + L_2 \pm 2M$。
+
+    2. **并联等效电感**：两线圈两端电压相等（$\dot{U}_1 = \dot{U}_2 = \dot{U}$），总电流 $\dot{I} = \dot{I}_1 + \dot{I}_2$。同侧并联时两支路电流同进同名端（互感取 $+$），异侧并联时一进一出（互感取 $-$）：
+
+    $$
+    \begin{cases}
+    \mathrm{j}\omega L_1\dot{I}_1 \pm \mathrm{j}\omega M\dot{I}_2 = \dot{U} \\[4pt]
+    \pm\mathrm{j}\omega M\dot{I}_1 + \mathrm{j}\omega L_2\dot{I}_2 = \dot{U}
+    \end{cases}
+    $$
+
+    由克拉默法则解出 $\dot{I}_1, \dot{I}_2$（系数组行列式 $\Delta = (\mathrm{j}\omega)^2(L_1 L_2 - M^2)$）：
+
+    $$
+    \dot{I}_1 = \frac{(L_2 \mp M)\dot{U}}{\mathrm{j}\omega(L_1 L_2 - M^2)}, \qquad \dot{I}_2 = \frac{(L_1 \mp M)\dot{U}}{\mathrm{j}\omega(L_1 L_2 - M^2)}
+    $$
+
+    两式相加求总电流 $\dot{I} = \dot{I}_1 + \dot{I}_2 = \dfrac{L_1 + L_2 \mp 2M}{\mathrm{j}\omega(L_1 L_2 - M^2)}\dot{U}$，取端口复阻抗 $\dfrac{\dot{U}}{\dot{I}} = \mathrm{j}\omega L_{\text{eq}}$ 立得：
+
+    $$
+    L_{\text{eq}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 \mp 2M}
+    $$
+
+    （同侧并联取减号“$-$”，异侧并联取加号“$+$”）。
+
 | 连接方式 | 接线特征 | 等效电感 $L_{\text{eq}}$ | 物理约束与特点 |
 | :--- | :--- | :--- | :--- |
 | **顺接串联** | 异名端相接 | $L_1 + L_2 + 2M$ | 磁通相助，$L_{\text{eq}}$ 最大 |
@@ -93,6 +163,11 @@ $$
 | **异侧并联** | 异名端并接 | $\dfrac{L_1 L_2 - M^2}{L_1 + L_2 + 2M}$ | 若 $L_1=L_2=L$，化简为 $\dfrac{L-M}{2}$ |
 
 ### 11.2.3 两耦合电感线圈的受控源等效去耦
+
+<figure class="ed-figure" markdown="span">
+  ![图 11-2 教材原图：两耦合电感线圈的受控电压源等效去耦电路](../../assets/circuits/ch11/ct11-02-ctrl-src-decouple.png)
+  <figcaption>图 11-2 教材原图：不同同名端位置下耦合电感的受控源等效去耦电路（《电路分析》第 2 版）</figcaption>
+</figure>
 
 将两线圈的互感电压项等效为串联在各自支路中的**电流控制电压源（CCVS）**：
 
@@ -103,11 +178,32 @@ $$
 ### 11.2.4 两耦合电感线圈的 T 形等效去耦
 
 <figure class="ed-figure" markdown="span">
-  ![图 11-1 同侧共端耦合电感与 T 形等效去耦电路](../../assets/circuits/fig11-coupled-t.svg)
-  <figcaption>图 11-1 同侧共端耦合电感与 T 形等效去耦电路</figcaption>
+  ![图 11-3 教材原图：同名端相连与异名端相连耦合电感的 T 形等效去耦电路](../../assets/circuits/ch11/ct11-03-t-decouple.png)
+  <figcaption>图 11-3 教材原图：同名端/异名端相连的耦合电感及其 T 形等效去耦电路（《电路分析》第 2 版）</figcaption>
 </figure>
 
 当两耦合电感具有**一个公共连接端**（构成三端网络）时，可直接替换为无互感的 T 形电感网络：
+
+??? note "教材公式推导：T 形等效去耦电路的恒等变换证明"
+    以**同名端（同侧）相连**为例（图 11-3 上）：两端口电流 $i_1, i_2$ 均从非公共端流入（即同时流入各自异名端，等同于同时流入同名端），其端口方程为：
+
+    $$
+    \begin{cases}
+    u_1 = L_1\dfrac{\mathrm{d}i_1}{\mathrm{d}t} + M\dfrac{\mathrm{d}i_2}{\mathrm{d}t} \\[6pt]
+    u_2 = M\dfrac{\mathrm{d}i_1}{\mathrm{d}t} + L_2\dfrac{\mathrm{d}i_2}{\mathrm{d}t}
+    \end{cases}
+    $$
+
+    将第一式凑项 $\pm M\dfrac{\mathrm{d}i_1}{\mathrm{d}t}$、第二式凑项 $\pm M\dfrac{\mathrm{d}i_2}{\mathrm{d}t}$，作恒等变形：
+
+    $$
+    \begin{cases}
+    u_1 = (L_1 - M)\dfrac{\mathrm{d}i_1}{\mathrm{d}t} + M\dfrac{\mathrm{d}(i_1 + i_2)}{\mathrm{d}t} \\[6pt]
+    u_2 = (L_2 - M)\dfrac{\mathrm{d}i_2}{\mathrm{d}t} + M\dfrac{\mathrm{d}(i_1 + i_2)}{\mathrm{d}t}
+    \end{cases}
+    $$
+
+    此方程恰好对应无互感 T 形网络：两串联臂分别为 $L_1 - M$ 与 $L_2 - M$，公共并联臂（流过电流 $i_1 + i_2$）为 $+M$。同理，**异名端相连**时端口方程互感项为负，凑项立得串联臂 $L_1 + M$、$L_2 + M$ 与公共臂 $-M$。
 
 | 公共端连接方式 | 支路 1 串联臂 | 支路 2 串联臂 | 公共接地/中间臂 | 说明 |
 | :--- | :---: | :---: | :---: | :--- |
@@ -127,6 +223,11 @@ $$
 
 空心变压器以非铁磁材料为心子，耦合较松（$k$ 较小），无磁饱和与铁损，广泛用于高频电子电路与测量仪器。设一次侧自阻抗 $Z_{11} = R_1 + \mathrm{j}\omega L_1$，二次侧回路总阻抗 $Z_{22} = R_2 + \mathrm{j}\omega L_2 + Z_L = R_{22} + \mathrm{j}X_{22}$，互感阻抗 $Z_M = \mathrm{j}\omega M = \mathrm{j}X_M$。
 
+<figure class="ed-figure" markdown="span">
+  ![图 11-4 教材原图：空心变压器电路模型及一次侧引入阻抗等效电路](../../assets/circuits/ch11/ct11-04-aircore-transformer.png)
+  <figcaption>图 11-4 教材原图：空心变压器电路模型（左）及一次侧等效电路（右）（《电路分析》第 2 版）</figcaption>
+</figure>
+
 取 $\dot{I}_1$ 从一次侧同名端**流入**、$\dot{I}_2$ 从二次侧同名端**流出**（工程上电源送入、负载取出的标准方向），列写回路方程：
 
 $$
@@ -140,6 +241,27 @@ Z_{11}\dot{I}_1 - \mathrm{j}\omega M \dot{I}_2 = \dot{U}_1 \\[4pt]
 \dot{I}_2 = \dfrac{\mathrm{j}\omega M}{Z_{11}}\dot{U}_1 \cdot \dfrac{1}{Z_{22} + \dfrac{(\omega M)^2}{Z_{11}}}
 \end{cases}
 $$
+
+??? note "教材公式推导：空心变压器引入阻抗与能量传递等式证明"
+    由二次侧回路方程 $-\mathrm{j}\omega M\dot{I}_1 + Z_{22}\dot{I}_2 = 0$，解得 $\dot{I}_2 = \dfrac{\mathrm{j}\omega M}{Z_{22}}\dot{I}_1$。代入一次侧方程：
+
+    $$
+    \dot{U}_1 = Z_{11}\dot{I}_1 - \mathrm{j}\omega M\left(\frac{\mathrm{j}\omega M}{Z_{22}}\dot{I}_1\right) = \left[Z_{11} - \frac{(\mathrm{j}\omega M)^2}{Z_{22}}\right]\dot{I}_1 = \left[Z_{11} + \frac{(\omega M)^2}{Z_{22}}\right]\dot{I}_1
+    $$
+
+    从而一次侧输入阻抗为 $Z_{\mathrm{in}} = Z_{11} + Z'_1$，其中引入阻抗有理化后为：
+
+    $$
+    Z'_1 = \frac{(\omega M)^2}{R_{22} + \mathrm{j}X_{22}} = \frac{(\omega M)^2 R_{22}}{R_{22}^2 + X_{22}^2} - \mathrm{j}\frac{(\omega M)^2 X_{22}}{R_{22}^2 + X_{22}^2} \triangleq R'_1 + \mathrm{j}X'_1
+    $$
+
+    **功率传递守恒检验**：由 $|\dot{I}_2| = \dfrac{\omega M}{|Z_{22}|}|\dot{I}_1| = \dfrac{\omega M}{\sqrt{R_{22}^2 + X_{22}^2}}I_1$，计算二次侧总有功功率：
+
+    $$
+    P_2 = I_2^2 R_{22} = \frac{(\omega M)^2 R_{22}}{R_{22}^2 + X_{22}^2} I_1^2 = I_1^2 R'_1
+    $$
+
+    这严格证明：引入电阻 $R'_1$ 消耗的“等效功率”恰好等于通过磁耦合传递给二次侧并被 $R_2 + R_L$ 消耗的总有功功率！
 
 ### 11.3.1 空心变压器的一次侧等效电路
 
@@ -201,9 +323,36 @@ $$
 ### 11.4.3 理想变压器的阻抗变换性质
 
 <figure class="ed-figure" markdown="span">
-  ![图 11-2 理想变压器（n:1）接负载 ZL 及折合至一次侧的等效输入阻抗](../../assets/circuits/fig11-ideal-transformer.svg)
-  <figcaption>图 11-2 理想变压器（n:1）接负载 ZL 及折合至一次侧的等效输入阻抗</figcaption>
+  ![图 11-5 教材原图：理想变压器模型及阻抗、电源折合等效电路](../../assets/circuits/ch11/ct11-05-ideal-xfmr-reflect.png)
+  <figcaption>图 11-5 教材原图：理想变压器电路符号（上）、阻抗双向折合（中）及含源一次侧折合至二次侧（下）（《电路分析》第 2 版）</figcaption>
 </figure>
+
+??? note "教材公式推导：由耦合电感极限导出理想变压器 VCR 与阻抗折合 $Z_i = n^2 Z_L$"
+    1. **由耦合电感取极限导理想变压器方程**：在无损耗（$R_1=R_2=0$）且全耦合（$M=\sqrt{L_1 L_2}$，$\sqrt{L_1/L_2}=N_1/N_2=n$）条件下，设 $\dot{I}_1, \dot{I}_2$ 同进同名端：
+
+    $$
+    \dot{U}_1 = \mathrm{j}\omega L_1 \dot{I}_1 + \mathrm{j}\omega\sqrt{L_1 L_2}\dot{I}_2 = \mathrm{j}\omega\sqrt{L_1}\bigl(\sqrt{L_1}\dot{I}_1 + \sqrt{L_2}\dot{I}_2\bigr)
+    $$
+
+    $$
+    \dot{U}_2 = \mathrm{j}\omega\sqrt{L_1 L_2}\dot{I}_1 + \mathrm{j}\omega L_2\dot{I}_2 = \mathrm{j}\omega\sqrt{L_2}\bigl(\sqrt{L_1}\dot{I}_1 + \sqrt{L_2}\dot{I}_2\bigr)
+    $$
+
+    两式相除直接消去公因式得变压关系：$\dfrac{\dot{U}_1}{\dot{U}_2} = \sqrt{\dfrac{L_1}{L_2}} = n \implies \dot{U}_1 = n\dot{U}_2$。
+
+    将第二式改写为 $\dot{I}_1 + \dfrac{1}{n}\dot{I}_2 = \dfrac{\dot{U}_2}{\mathrm{j}\omega\sqrt{L_1 L_2}}$；令 $L_1, L_2 \to \infty$（且 $\dot{U}_2$ 为有限值），右边趋于 $0$，立得变流关系：
+
+    $$
+    \dot{I}_1 = -\frac{1}{n}\dot{I}_2
+    $$
+
+    2. **阻抗折合证明**：二次侧接负载 $Z_L$，按图 11-5（中左）参考方向有 $\dot{U}_2 = -Z_L\dot{I}_2$（因 $\dot{I}_2$ 流入变压器、流出负载），结合 $\dot{U}_1 = n\dot{U}_2$、$\dot{I}_1 = -\dot{I}_2/n$：
+
+    $$
+    Z_i = \frac{\dot{U}_1}{\dot{I}_1} = \frac{n\dot{U}_2}{-\dot{I}_2 / n} = n^2\left(\frac{\dot{U}_2}{-\dot{I}_2}\right) = n^2 Z_L
+    $$
+
+    同理，一次侧接阻抗 $Z_1$ 与电压源 $\dot{U}_S$ 时，从二次侧看入的开路电压为 $\dot{U}_{2\mathrm{oc}} = \dot{U}_S / n$，等效输出阻抗 $Z_o = Z_1 / n^2$（如图 11-5 下）。
 
 | 折合方向 | 折合后等效阻抗 | 折合后独立电压源 / 电流源 | 核心特点 |
 | :--- | :---: | :---: | :--- |

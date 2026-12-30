@@ -71,6 +71,30 @@ $$
 U = \frac{U_{\mathrm{m}}}{\sqrt{2}} \approx 0.707\,U_{\mathrm{m}}, \qquad I = \frac{I_{\mathrm{m}}}{\sqrt{2}} \approx 0.707\,I_{\mathrm{m}}
 $$
 
+??? note "教材公式推导：正弦量有效值 $I = I_{\mathrm{m}}/\sqrt{2}$ 的热效应严格积分证明"
+    将 $i(t) = I_{\mathrm{m}}\cos(\omega t + \varphi_i)$ 代入均方根定义式，并利用余弦降幂（倍角）公式 $\cos^2\alpha = \dfrac{1 + \cos 2\alpha}{2}$：
+
+    $$
+    I^2 = \frac{1}{T}\int_0^T I_{\mathrm{m}}^2 \cos^2(\omega t + \varphi_i)\,\mathrm{d}t
+    = \frac{I_{\mathrm{m}}^2}{2T}\int_0^T \bigl[1 + \cos(2\omega t + 2\varphi_i)\bigr]\,\mathrm{d}t
+    $$
+
+    由于 $2\omega T = 4\pi$，$\cos(2\omega t + 2\varphi_i)$ 在 $[0, T]$ 内恰好经历两个完整周期，其定积分为零：
+
+    $$
+    \int_0^T \cos(2\omega t + 2\varphi_i)\,\mathrm{d}t
+    = \left.\frac{\sin(2\omega t + 2\varphi_i)}{2\omega}\right|_0^T
+    = \frac{\sin(4\pi + 2\varphi_i) - \sin 2\varphi_i}{2\omega} = 0
+    $$
+
+    因此仅剩常数项积分：
+
+    $$
+    I^2 = \frac{I_{\mathrm{m}}^2}{2T}\cdot T = \frac{I_{\mathrm{m}}^2}{2} \implies I = \frac{I_{\mathrm{m}}}{\sqrt{2}}
+    $$
+
+    由此可见，正弦量的有效值**仅取决于幅值 $I_{\mathrm{m}}$，与角频率 $\omega$ 和初相 $\varphi_i$ 无关**。
+
 由此，正弦量的瞬时表达式常写作**有效值形式**：
 
 $$
@@ -137,6 +161,11 @@ $$
 
 **核心辨析**：相量与正弦量是**一一对应的变换关系**，二者**绝不相等**（即 $u(t) \leftrightarrow \dot{U}$，切忌写成 $u(t) = \dot{U}$）；已知 $\dot{U}$ 还原瞬时值时必须补充 $\sqrt{2}$ 与 $\cos(\omega t + \cdot)$，即 $u(t) = \mathrm{Re}[\sqrt{2}\dot{U}\mathrm{e}^{\mathrm{j}\omega t}]$。
 
+<figure class="ed-figure" markdown="span">
+  ![图 9-1 教材原图：正弦量旋转矢量与时域波形对应关系及相量图](../../assets/circuits/ch09/ct09-01-phasor-wave-rotate.png)
+  <figcaption>图 9-1 教材原图：正弦量旋转矢量与时域波形对应关系及相量图（《电路分析》第 2 版）</figcaption>
+</figure>
+
 ### 9.2.3 相量的基本运算与相量图
 
 由于 $\mathrm{Re}[\cdot]$ 算子与线性组合、微积分均可交换，正弦量的时域运算直接映射为相量域代数运算：
@@ -146,6 +175,31 @@ $$
 | **线性叠加**：$u_1(t) \pm u_2(t)$ | $\dot{U}_1 \pm \dot{U}_2$ | 同频正弦量叠加 $\leftrightarrow$ 复数代数加减 / 平行四边形法则 |
 | **微分运算**：$\dfrac{\mathrm{d}u(t)}{\mathrm{d}t}$ | $\mathrm{j}\omega\dot{U}$ | 微分 $\leftrightarrow$ 乘以 $\mathrm{j}\omega$（模放大 $\omega$ 倍，相位超前 $90^\circ$） |
 | **积分运算**：$\displaystyle\int i(t)\,\mathrm{d}t$ | $\dfrac{1}{\mathrm{j}\omega}\dot{I} = -\mathrm{j}\dfrac{1}{\omega}\dot{I}$ | 积分 $\leftrightarrow$ 除以 $\mathrm{j}\omega$（模缩小 $\omega$ 倍，相位滞后 $90^\circ$） |
+
+??? note "教材公式推导：相量微分与积分性质的严格推导"
+    设正弦量 $u(t) = \sqrt{2}U\cos(\omega t + \varphi_u) = \mathrm{Re}\!\left[\sqrt{2}\dot{U}\mathrm{e}^{\mathrm{j}\omega t}\right]$，其中 $\dot{U} = U\mathrm{e}^{\mathrm{j}\varphi_u}$ 为与时间 $t$ 无关的常复数。
+
+    1. **微分性质**：对 $u(t)$ 关于时间 $t$ 求导，利用实部运算与求导运算的可交换性：
+
+    $$
+    \frac{\mathrm{d}u(t)}{\mathrm{d}t}
+    = \frac{\mathrm{d}}{\mathrm{d}t}\mathrm{Re}\!\left[\sqrt{2}\dot{U}\mathrm{e}^{\mathrm{j}\omega t}\right]
+    = \mathrm{Re}\!\left[\sqrt{2}\dot{U}\frac{\mathrm{d}(\mathrm{e}^{\mathrm{j}\omega t})}{\mathrm{d}t}\right]
+    = \mathrm{Re}\!\left[\sqrt{2}\bigl(\mathrm{j}\omega\dot{U}\bigr)\mathrm{e}^{\mathrm{j}\omega t}\right]
+    $$
+
+    对照相量定义，立得 $\dfrac{\mathrm{d}u(t)}{\mathrm{d}t} \longleftrightarrow \mathrm{j}\omega\dot{U} = \omega U\angle(\varphi_u + 90^\circ)$。
+
+    2. **积分性质**：对正弦稳态量求不含直流常数的不定积分：
+
+    $$
+    \int i(t)\,\mathrm{d}t
+    = \int \mathrm{Re}\!\left[\sqrt{2}\dot{I}\mathrm{e}^{\mathrm{j}\omega t}\right]\mathrm{d}t
+    = \mathrm{Re}\!\left[\sqrt{2}\dot{I}\int \mathrm{e}^{\mathrm{j}\omega t}\,\mathrm{d}t\right]
+    = \mathrm{Re}\!\left[\sqrt{2}\left(\frac{\dot{I}}{\mathrm{j}\omega}\right)\mathrm{e}^{\mathrm{j}\omega t}\right]
+    $$
+
+    故 $\displaystyle\int i(t)\,\mathrm{d}t \longleftrightarrow \dfrac{\dot{I}}{\mathrm{j}\omega} = -\mathrm{j}\dfrac{\dot{I}}{\omega} = \dfrac{I}{\omega}\angle(\varphi_i - 90^\circ)$。正因如此，线性常系数微积分方程在相量域内彻底代数化。
 
 **相量图**：将同一电路中**同频率**的各电压、电流相量绘制在同一复平面上所形成的有向线段图。由于所有旋转矢量均以同一角速度 $\omega$ 旋转，彼此间相对静止，因此可在 $t=0$（或任选某参考相量置为 $0^\circ$）定格绘出。绘制相量图时，须先定好**参考相量**，再依据各相量的模长与相位超前/滞后关系（逆时针为超前，顺时针为滞后）按几何关系作图。
 
@@ -170,11 +224,43 @@ $$
 ### 9.3.2 $R$、$L$、$C$ 元件的相量模型与 VCR
 
 <figure class="ed-figure" markdown="span">
-  ![图 9-1 关联参考方向下 R、L、C 元件的电压与电流相量相位关系](../../assets/circuits/fig09-phasor-rlc.svg)
-  <figcaption>图 9-1 关联参考方向下 R、L、C 元件的电压与电流相量相位关系</figcaption>
+  ![图 9-2 教材原图：R、C、L 元件的相量模型与关联参考方向相量图](../../assets/circuits/ch09/ct09-02-rlc-phasor-models.png)
+  <figcaption>图 9-2 教材原图：电阻、电容、电感元件的相量模型及对应相量图（《电路分析》第 2 版）</figcaption>
 </figure>
 
 在**电压、电流取关联参考方向**的前提下，结合微分/积分的相量性质，导出三种线性时不变基本元件的相量模型（统称**相量形式的欧姆定律**）：
+
+??? note "教材公式推导：由时域 VCR 导出 $R$、$L$、$C$ 相量模型与 $90^\circ$ 相位差"
+    设电压与电流均取**关联参考方向**，并设 $i_L(t) = \sqrt{2}I_L\cos(\omega t + \varphi_i) \leftrightarrow \dot{I}_L = I_L\angle\varphi_i$、$u_C(t) = \sqrt{2}U_C\cos(\omega t + \varphi_u) \leftrightarrow \dot{U}_C = U_C\angle\varphi_u$：
+
+    1. **电阻元件**：$u_R(t) = R i_R(t) = \sqrt{2}R I_R\cos(\omega t + \varphi_i)$，两边取相量得 $\dot{U}_R = R\dot{I}_R$，故 $U_R = R I_R$、$\varphi_u = \varphi_i$（同相）。
+    2. **电感元件**：由 $u_L(t) = L\dfrac{\mathrm{d}i_L}{\mathrm{d}t}$：
+
+    $$
+    u_L(t) = -\sqrt{2}\omega L I_L \sin(\omega t + \varphi_i) = \sqrt{2}\omega L I_L \cos(\omega t + \varphi_i + 90^\circ)
+    $$
+
+    其对应有效值相量为：
+
+    $$
+    \dot{U}_L = \omega L I_L \angle(\varphi_i + 90^\circ) = \omega L\mathrm{e}^{\mathrm{j}90^\circ}\cdot I_L\mathrm{e}^{\mathrm{j}\varphi_i} = \mathrm{j}\omega L\dot{I}_L = \mathrm{j}X_L\dot{I}_L
+    $$
+
+    即电感电压超前电流 $90^\circ$，感抗 $X_L = \omega L$。
+
+    3. **电容元件**：由 $i_C(t) = C\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$：
+
+    $$
+    i_C(t) = -\sqrt{2}\omega C U_C \sin(\omega t + \varphi_u) = \sqrt{2}\omega C U_C \cos(\omega t + \varphi_u + 90^\circ)
+    $$
+
+    其对应有效值相量为：
+
+    $$
+    \dot{I}_C = \omega C U_C\angle(\varphi_u + 90^\circ) = \mathrm{j}\omega C\dot{U}_C \implies \dot{U}_C = \frac{1}{\mathrm{j}\omega C}\dot{I}_C = -\mathrm{j}\frac{1}{\omega C}\dot{I}_C = -\mathrm{j}X_C\dot{I}_C
+    $$
+
+    即电容电流超前电压 $90^\circ$（电压滞后电流 $90^\circ$），容抗 $X_C = \dfrac{1}{\omega C}$。
 
 | 对比维度 | 电阻元件 $R$ | 电感元件 $L$ | 电容元件 $C$ |
 | :--- | :--- | :--- | :--- |

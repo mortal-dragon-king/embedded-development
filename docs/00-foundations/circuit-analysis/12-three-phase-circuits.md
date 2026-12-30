@@ -77,6 +77,32 @@ $$
 | **Y 形接法** | $U_l = \sqrt{3}\,U_p$ | 线电压**超前**对应相电压 $30^\circ$：$\dot{U}_{AB} = \sqrt{3}\,\dot{U}_A \angle +30^\circ$ | $I_l = I_p$ | 线电流与相电流**同相**：$\dot{I}_A = \dot{I}_{pA}$ |
 | **$\triangle$ 形接法** | $U_l = U_p$ | 线电压与相电压**同相**：$\dot{U}_{AB} = \dot{U}_{pAB}$ | $I_l = \sqrt{3}\,I_p$ | 线电流**滞后**对应相电流 $30^\circ$：$\dot{I}_A = \sqrt{3}\,\dot{I}_{AB} \angle -30^\circ$ |
 
+??? note "教材公式推导：对称正序 Y 接 $\sqrt{3}\angle +30^\circ$ 与 $\triangle$ 接 $\sqrt{3}\angle -30^\circ$ 的复数严格证明"
+    1. **Y 形接法线电压推导**：设正序对称相电压 $\dot{U}_A = U_p\angle 0^\circ$、$\dot{U}_B = U_p\angle -120^\circ$、$\dot{U}_C = U_p\angle +120^\circ$。由 KVL 得线电压 $\dot{U}_{AB} = \dot{U}_A - \dot{U}_B$：
+
+    $$
+    \dot{U}_{AB} = U_p(1 - \mathrm{e}^{-\mathrm{j}120^\circ})
+    = U_p\!\left[1 - \left(-\frac{1}{2} - \mathrm{j}\frac{\sqrt{3}}{2}\right)\right]
+    = U_p\!\left(\frac{3}{2} + \mathrm{j}\frac{\sqrt{3}}{2}\right)
+    = \sqrt{3}\,U_p\!\left(\frac{\sqrt{3}}{2} + \mathrm{j}\frac{1}{2}\right)
+    = \sqrt{3}\,U_p\angle +30^\circ = \sqrt{3}\,\dot{U}_A\angle +30^\circ
+    $$
+
+    同理可得 $\dot{U}_{BC} = \sqrt{3}\,\dot{U}_B\angle +30^\circ$、$\dot{U}_{CA} = \sqrt{3}\,\dot{U}_C\angle +30^\circ$。
+
+    2. **$\triangle$ 形接法线电流推导**：设对称 $\triangle$ 负载相电流 $\dot{I}_{AB} = I_p\angle\varphi_1$、$\dot{I}_{BC} = I_p\angle(\varphi_1 - 120^\circ)$、$\dot{I}_{CA} = I_p\angle(\varphi_1 + 120^\circ)$。在节点 A 列 KCL 得线电流 $\dot{I}_A = \dot{I}_{AB} - \dot{I}_{CA}$：
+
+    $$
+    \dot{I}_A = \dot{I}_{AB}\bigl(1 - \mathrm{e}^{+\mathrm{j}120^\circ}\bigr)
+    = \dot{I}_{AB}\!\left[1 - \left(-\frac{1}{2} + \mathrm{j}\frac{\sqrt{3}}{2}\right)\right]
+    = \dot{I}_{AB}\!\left(\frac{3}{2} - \mathrm{j}\frac{\sqrt{3}}{2}\right)
+    = \sqrt{3}\,\dot{I}_{AB}\angle -30^\circ
+    $$
+
+    同理可得 $\dot{I}_B = \sqrt{3}\,\dot{I}_{BC}\angle -30^\circ$、$\dot{I}_C = \sqrt{3}\,\dot{I}_{CA}\angle -30^\circ$。
+
+    3. **对称负载 Y–$\triangle$ 等效互换与降压起动证明**：同一组阻抗 $Z$ 接于同一线电压 $U_l$ 时，Y 接相电压 $U_{p\mathrm{Y}} = U_l/\sqrt{3}$，线电流 $I_{l\mathrm{Y}} = \dfrac{U_l}{\sqrt{3}|Z|}$；$\triangle$ 接相电压 $U_{p\triangle} = U_l$，相电流 $I_{p\triangle} = \dfrac{U_l}{|Z|}$，故线电流 $I_{l\triangle} = \sqrt{3}I_{p\triangle} = \dfrac{\sqrt{3}U_l}{|Z|} = 3 I_{l\mathrm{Y}}$。欲使二者端口外特性完全等效（$I_{l\mathrm{Y}} = I_{l\triangle}$），必须令 $\dfrac{U_l}{\sqrt{3}Z_{\mathrm{Y}}} = \dfrac{\sqrt{3}U_l}{Z_{\triangle}} \implies Z_{\mathrm{Y}} = \dfrac{1}{3}Z_{\triangle}$。
+
 > 若相序变为**负序（$\mathrm{A-C-B}$）**，上述表中的 $+30^\circ$ 与 $-30^\circ$ 全部**反号**（Y 接变为线电压滞后相电压 $30^\circ$；$\triangle$ 接变为线电流超前相电流 $30^\circ$）。
 
 ---
@@ -161,6 +187,27 @@ $$
 
    三相瞬时功率的二倍频脉动分量相互抵消，总瞬时功率恒等于总有功功率 $P$，这是三相电动机转矩平稳无振动的根本原因。
 
+??? note "教材公式推导：对称三相瞬时功率恒定不变的严格三角证明"
+    设对称三相每相负载电压与电流（相角差 $\varphi$）分别为：
+
+    $$
+    u_A = \sqrt{2}U_p\cos\omega t,\quad i_A = \sqrt{2}I_p\cos(\omega t - \varphi)
+    $$
+
+    B、C 相依次滞后 $120^\circ$ 和超前 $120^\circ$。由单相瞬时功率公式 $p_k(t) = U_p I_p\cos\varphi + U_p I_p\cos(2\omega t_k - \varphi)$，三相之和为：
+
+    $$
+    p(t) = 3 U_p I_p\cos\varphi + U_p I_p\Bigl[\cos(2\omega t - \varphi) + \cos(2\omega t - \varphi - 240^\circ) + \cos(2\omega t - \varphi + 240^\circ)\Bigr]
+    $$
+
+    令 $\alpha = 2\omega t - \varphi$，利用和差化积 $\cos(\alpha - 240^\circ) + \cos(\alpha + 240^\circ) = 2\cos\alpha\cos 240^\circ = 2\cos\alpha\left(-\dfrac{1}{2}\right) = -\cos\alpha$，方括号内三项恒为零！故：
+
+    $$
+    p(t) \equiv 3 U_p I_p\cos\varphi = P
+    $$
+
+    再代入 Y 接（$U_p = U_l/\sqrt{3}, I_p = I_l$）或 $\triangle$ 接（$U_p = U_l, I_p = I_l/\sqrt{3}$），均得 $3U_p I_p = \sqrt{3}U_l I_l$，故两种接法统一为 $P = \sqrt{3}U_l I_l\cos\varphi$。
+
 2. **三相有功、无功、视在功率与复功率**（无论负载为 Y 接或 $\triangle$ 接，形式完全统一）：
 
 $$
@@ -202,6 +249,30 @@ $$
 $$
 P = P_1 + P_2 = \sqrt{3}\,U_l I_l \cos\varphi, \qquad Q = \sqrt{3}(P_2 - P_1) = \sqrt{3}\,U_l I_l \sin\varphi, \qquad \tan\varphi = \sqrt{3}\,\frac{P_2 - P_1}{P_2 + P_1}
 $$
+
+??? note "教材公式推导：对称二瓦计法 $P_1, P_2$ 夹角及 $Q = \sqrt{3}(P_2 - P_1)$ 严格证明"
+    将对称负载等效为 Y 接，取 $\dot{U}_A = U_p\angle 0^\circ$，每相阻抗角为 $\varphi$，则三线电流为：
+
+    $$
+    \dot{I}_A = I_l\angle -\varphi, \qquad \dot{I}_B = I_l\angle(-120^\circ - \varphi), \qquad \dot{I}_C = I_l\angle(120^\circ - \varphi)
+    $$
+
+    正序线电压为 $\dot{U}_{AB} = U_l\angle 30^\circ$、$\dot{U}_{BC} = U_l\angle -90^\circ$，故 C 对 B 的电压 $\dot{U}_{CB} = -\dot{U}_{BC} = U_l\angle 90^\circ$。计算两表电压与电流相量夹角：
+
+    - 表 1（承受 $\dot{U}_{AB}, \dot{I}_A$）：夹角 $\theta_1 = 30^\circ - (-\varphi) = \varphi + 30^\circ \implies P_1 = U_l I_l\cos(\varphi + 30^\circ)$；
+    - 表 2（承受 $\dot{U}_{CB}, \dot{I}_C$）：夹角 $\theta_2 = 90^\circ - (120^\circ - \varphi) = \varphi - 30^\circ \implies P_2 = U_l I_l\cos(\varphi - 30^\circ)$。
+
+    将两式相加与相减，利用余弦和差展开 $\cos(\varphi \mp 30^\circ) = \dfrac{\sqrt{3}}{2}\cos\varphi \pm \dfrac{1}{2}\sin\varphi$：
+
+    $$
+    P_1 + P_2 = U_l I_l\bigl[\cos(\varphi + 30^\circ) + \cos(\varphi - 30^\circ)\bigr] = \sqrt{3}\,U_l I_l\cos\varphi = P
+    $$
+
+    $$
+    P_2 - P_1 = U_l I_l\bigl[\cos(\varphi - 30^\circ) - \cos(\varphi + 30^\circ)\bigr] = U_l I_l\sin\varphi = \frac{Q}{\sqrt{3}} \implies Q = \sqrt{3}(P_2 - P_1)
+    $$
+
+    两式相除即得 $\tan\varphi = \dfrac{Q}{P} = \sqrt{3}\,\dfrac{P_2 - P_1}{P_2 + P_1}$。
 
 *(注：若改用 A/B 线串电流线圈、C 线作电压公共端，则 $P_1 = U_l I_l \cos(\varphi - 30^\circ)$、$P_2 = U_l I_l \cos(\varphi + 30^\circ)$，此时 $Q = \sqrt{3}(P_1 - P_2)$。)*
 

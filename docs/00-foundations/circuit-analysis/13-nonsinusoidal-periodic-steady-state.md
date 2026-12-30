@@ -61,6 +61,30 @@ $$
 | **偶对称 + 半波对称** | 同时满足偶对称与半波对称 | $a_0=0,\; b_k=0,\; a_{2n}=0$ | **仅含奇次余弦项** | $a_k = \dfrac{8}{T}\int_0^{T/4} f(t)\cos(k\omega_1 t)\,\mathrm{d}t\;(k\text{ 奇})$ |
 | **奇对称 + 半波对称** | 同时满足奇对称与半波对称 | $a_0=0,\; a_k=0,\; b_{2n}=0$ | **仅含奇次正弦项** | $b_k = \dfrac{8}{T}\int_0^{T/4} f(t)\sin(k\omega_1 t)\,\mathrm{d}t\;(k\text{ 奇})$ |
 
+??? note "教材公式推导：波形对称性简化与周期矩形脉冲（PWM）频谱的严格积分推导"
+    1. **半波奇谐对称 $f(t + T/2) = -f(t)$ 为何消除直流与全部偶次谐波**：
+       将周期积分 $[0, T]$ 拆为 $[0, T/2]$ 与 $[T/2, T]$，对后段作变量替换 $t = \tau + T/2$（注意 $k\omega_1(T/2) = k\pi$，$\cos(k\omega_1\tau + k\pi) = (-1)^k\cos k\omega_1\tau$）：
+
+    $$
+    a_k = \frac{2}{T}\int_0^{T/2} f(t)\cos(k\omega_1 t)\,\mathrm{d}t + \frac{2}{T}\int_0^{T/2} \underbrace{f(\tau + T/2)}_{-f(\tau)}\cdot (-1)^k\cos(k\omega_1\tau)\,\mathrm{d}\tau
+    = \frac{2}{T}\bigl[1 - (-1)^k\bigr]\int_0^{T/2} f(t)\cos(k\omega_1 t)\,\mathrm{d}t
+    $$
+
+    当 $k$ 为偶数（含 $k=0$）时 $1 - (-1)^k = 0 \implies a_0 = 0,\; a_{2n} = 0$（同理 $b_{2n}=0$）；当 $k$ 为奇数时 $1 - (-1)^k = 2 \implies a_k = \dfrac{4}{T}\int_0^{T/2} f(t)\cos(k\omega_1 t)\,\mathrm{d}t$。偶对称/奇对称同理在 $[-T/2, T/2]$ 上利用奇偶函数积分性质立得。
+
+    2. **周期矩形脉冲复指数傅里叶系数推导**：
+       取偶对称原点，一个周期 $[-T/2, T/2]$ 内仅在 $[-\tau/2, \tau/2]$ 上 $f(t) = E$，其余为零：
+
+    $$
+    F_k = \frac{1}{T}\int_{-\tau/2}^{\tau/2} E\,\mathrm{e}^{-\mathrm{j}k\omega_1 t}\,\mathrm{d}t
+    = \frac{E}{T}\left.\frac{\mathrm{e}^{-\mathrm{j}k\omega_1 t}}{-\mathrm{j}k\omega_1}\right|_{-\tau/2}^{\tau/2}
+    = \frac{E}{T}\cdot\frac{\mathrm{e}^{\mathrm{j}k\omega_1\tau/2} - \mathrm{e}^{-\mathrm{j}k\omega_1\tau/2}}{\mathrm{j}k\omega_1}
+    = \frac{2E}{k\omega_1 T}\sin\!\left(\frac{k\omega_1\tau}{2}\right)
+    = \frac{E\tau}{T}\,\operatorname{Sa}\!\left(\frac{k\omega_1\tau}{2}\right)
+    $$
+
+    当 $k = 0$ 时 $\operatorname{Sa}(0) = 1$，得直流分量 $F_0 = E\tau/T = ED$（幅值乘占空比）。
+
 > **吉布斯（Gibbs）现象**：在存在跳变间断点（如方波）的信号中，用有限项傅里叶级数合成时，间断点附近始终存在约 $9\%$ 的过冲振铃；但随截断项数增大，振铃宽度趋于零，均方能量误差趋于零。
 
 ### 13.1.2 周期信号的频谱
@@ -144,6 +168,29 @@ $$
 $$
 P = \frac{1}{T}\int_0^T u(t)i(t)\,\mathrm{d}t = U_0 I_0 + \sum_{k=1}^{\infty} U_k I_k \cos\varphi_k = P_0 + P_1 + P_2 + \cdots
 $$
+
+??? note "教材公式推导：正交积分证明非正弦周期信号有效值与平均功率"
+    1. **三角函数系正交性验证**：对任意正整数 $m, n$，利用积化和差 $2\cos\alpha\cos\beta = \cos(\alpha - \beta) + \cos(\alpha + \beta)$：
+
+    $$
+    \frac{1}{T}\int_0^T 2\cos(m\omega_1 t + \alpha)\cos(n\omega_1 t + \beta)\,\mathrm{d}t
+    = \frac{1}{T}\int_0^T \cos\!\bigl[(m-n)\omega_1 t + \alpha - \beta\bigr]\mathrm{d}t
+    + \frac{1}{T}\int_0^T \cos\!\bigl[(m+n)\omega_1 t + \alpha + \beta\bigr]\mathrm{d}t
+    $$
+
+    因 $(m+n) \ge 2$，第二项在 $[0, T]$ 上跨整数个周期，积分恒为 $0$；第一项当 $m \ne n$ 时同样跨非零整数个周期而积分为 $0$，仅当 $m = n$ 时退化为常数 $\cos(\alpha - \beta)$，积分结果为 $\cos(\alpha - \beta)$。且任意余弦项与直流项乘积在一个周期上的积分亦恒为 $0$。
+
+    2. **平均功率推导**：将 $u(t) = U_0 + \sum_{m=1}^{\infty}\sqrt{2}U_m\cos(m\omega_1 t+\varphi_{um})$ 与 $i(t) = I_0 + \sum_{n=1}^{\infty}\sqrt{2}I_n\cos(n\omega_1 t+\varphi_{in})$ 相乘后逐项在 $[0, T]$ 取均值：所有直流与交流交叉项、所有 $m \ne n$ 的异频交叉项积分全为零，仅余直流项与 $m=n=k$ 的同频项：
+
+    $$
+    P = \frac{1}{T}\int_0^T u(t)i(t)\,\mathrm{d}t = U_0 I_0 + \sum_{k=1}^{\infty} U_k I_k\cdot\frac{1}{T}\int_0^T 2\cos(k\omega_1 t + \varphi_{uk})\cos(k\omega_1 t + \varphi_{ik})\,\mathrm{d}t = U_0 I_0 + \sum_{k=1}^{\infty} U_k I_k\cos(\varphi_{uk} - \varphi_{ik})
+    $$
+
+    3. **有效值（帕塞瓦尔恒等式）推导**：在上式中令 $u(t) = i(t) = f(t)$（此时 $U_k = I_k = F_k,\; \varphi_k = 0,\; \cos 0 = 1$），立得：
+
+    $$
+    F^2 = \frac{1}{T}\int_0^T f^2(t)\,\mathrm{d}t = F_0^2 + \sum_{k=1}^{\infty} F_k^2 \implies F = \sqrt{F_0^2 + \sum_{k=1}^{\infty} F_k^2}
+    $$
 
 其中 $\varphi_k = \varphi_{uk} - \varphi_{ik}$ 为第 $k$ 次谐波的阻抗角。端口的**视在功率**与**功率因数**定义为：
 
