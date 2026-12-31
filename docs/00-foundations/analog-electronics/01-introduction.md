@@ -256,6 +256,111 @@ $$
     - **求 $R_o$ 时误删 $R_s$ 或误将受控源置零**：$R_s$ 属于无源电阻必须保留（除非电路输入输出完全单向隔离）；受控源随测试激励响应，绝对不能置零。
     - **线性失真与非线性失真判据混淆**：单一频率正弦波通过线性网络不会发生波形畸变（仅改变幅度和相位），只有多频复合信号才会出现线性失真；而单一正弦波出现削波、交越变形则必然是非线性失真。
 
+## 常见疑难问题解答（辅导书精粹）
+
+### Q1：频率失真（线性失真）与非线性失真对信号造成的影响有何本质差别？
+
+<figure class="ed-figure" markdown="span">
+  ![图 1-6 辅导书原图：非线性失真与频率失真（幅度失真、相位失真）波形对比](../../assets/analog/guide/g01-01-distortion.png)
+  <figcaption>图 1-6 辅导书原图：（a）（b）非线性传输特性与削波失真；（c）幅度失真；（d）相位失真（《学习辅导与习题解答》图 1.2.1）</figcaption>
+</figure>
+
+- **非线性失真（图 1-6 a、b）**：源于半导体器件伏安特性弯曲或动态范围超限（截止/饱和削波）。对**单一正弦输入**，输出波形不再是正弦波，由傅里叶级数可知输出中**产生了原输入不含有的高次谐波分量**。
+- **频率失真 / 线性失真（图 1-6 c、d）**：源于电抗元件（电容、电感）使放大电路对不同频率分量的增益不同（幅度失真）或相移与频率不成线性比例（相位失真，群延时不等）。它**绝不会产生新的频率分量**——因此，**单一频率正弦波通过线性电路只会缩放幅度与整体平移，绝不会发生频率失真**；只有含多个谐波分量的复杂波形（如音频、方波）才会发生频率失真。
+
+## 经典习题与综合例题精解
+
+<figure class="ed-figure" markdown="span">
+  ![图 1-7 辅导书原图：第 1 章经典习题电路（题 1.4.1、题 1.5.6 与题 1.5.5 三级级联模型）](../../assets/analog/guide/g01-02-amp-models-ex.png)
+  <figcaption>图 1-7 辅导书原图：电压放大模型（题 1.4.1）、反馈电流放大模型（题 1.5.6）与三级级联匹配放大器（题 1.5.5）</figcaption>
+</figure>
+
+??? example "题 1.4.1：输入/输出电阻匹配对源电压增益 $A_{vs}$ 的定量影响"
+    **题目**：电压放大电路如图 1-7（左上，图题 1.4.1），已知开路电压增益 $A_{vo} = 10$，分别求以下 4 种阻抗关系下的源电压增益 $A_{vs} = v_o / v_s$：
+    （1）$R_i = 10 R_{si},\; R_L = 10 R_o$；（2）$R_i = R_{si},\; R_L = R_o$；（3）$R_i = R_{si}/10,\; R_L = R_o/10$；（4）$R_i = 10 R_{si},\; R_L = R_o/10$。
+
+    **解答**：由电压放大模型两级分压公式：
+
+    $$
+    A_{vs} = \frac{v_i}{v_s}\cdot A_{vo}\cdot\frac{v_o}{A_{vo}v_i} = \frac{R_i}{R_{si} + R_i}\cdot A_{vo}\cdot\frac{R_L}{R_o + R_L}
+    $$
+
+    - （1）$A_{vs} = \dfrac{10}{11}\times 10\times \dfrac{10}{11} = \dfrac{1000}{121} \approx \mathbf{8.26}$（最接近理想值 $10$）；
+    - （2）$A_{vs} = \dfrac{1}{2}\times 10\times \dfrac{1}{2} = \mathbf{2.5}$；
+    - （3）$A_{vs} = \dfrac{1}{11}\times 10\times \dfrac{1}{11} \approx \mathbf{0.0826}$（增益损失超 99%！）；
+    - （4）$A_{vs} = \dfrac{10}{11}\times 10\times \dfrac{1}{11} \approx \mathbf{0.826}$。
+
+    > **结论**：电压放大电路必须追求 **$R_i \gg R_{si}$（高输入电阻）** 且 **$R_o \ll R_L$（低输出电阻）**。
+
+??? example "题 1.5.1 & 1.5.4：增益分贝换算与戴维宁端口参数求解"
+    **题目 A（题 1.5.1）**：某放大电路输入端测得正弦电流与电压峰-峰值分别为 $5\,\mu\text{A}$ 和 $5\,\text{mV}$，输出接 $R_L = 2\,\text{k}\Omega$ 负载时输出峰-峰值为 $1\,\text{V}$。求 $A_v, A_i, A_p$ 及各自 dB 值。
+
+    **解答 A**：
+
+    $$
+    A_v = \frac{v_o}{v_i} = \frac{1\,\text{V}}{5\,\text{mV}} = 200 \implies 20\lg 200 \approx \mathbf{46\,\text{dB}}
+    $$
+
+    $$
+    i_o = \frac{v_o}{R_L} = \frac{1\,\text{V}}{2\,\text{k}\Omega} = 500\,\mu\text{A} \implies A_i = \frac{i_o}{i_i} = \frac{500\,\mu\text{A}}{5\,\mu\text{A}} = 100 \implies 20\lg 100 = \mathbf{40\,\text{dB}}
+    $$
+
+    $$
+    A_p = A_v \cdot A_i = 200 \times 100 = 20\,000 \implies 10\lg(2\times 10^4) \approx \mathbf{43\,\text{dB}}
+    $$
+
+    **题目 B（题 1.5.4）**：某放大电路输入电阻 $R_i = 10\,\text{k}\Omega$，用 $i_s = 1\,\mu\text{A}$ 理想电流源驱动，测得输出短路电流 $i_{sc} = 10\,\text{mA}$、输出开路电压 $v_o' = 10\,\text{V}$。求接 $R_L = 4\,\text{k}\Omega$ 负载时的 $A_v, A_i, A_p$（及 dB）。
+
+    **解答 B**：
+
+    1. 输出等效内阻 $R_o = \dfrac{v_o'}{i_{sc}} = \dfrac{10\,\text{V}}{10\,\text{mA}} = 1\,\text{k}\Omega$；输入端电压 $v_i = i_s R_i = 1\,\mu\text{A}\times 10\,\text{k}\Omega = 10\,\text{mV}$；
+    2. 带载输出电压 $v_o = \dfrac{R_L}{R_o + R_L}v_o' = \dfrac{4}{1+4}\times 10\,\text{V} = 8\,\text{V}$，负载电流 $i_o = \dfrac{8\,\text{V}}{4\,\text{k}\Omega} = 2\,\text{mA}$；
+    3. 故 $A_v = \dfrac{8\,\text{V}}{10\,\text{mV}} = 800\;(58\,\text{dB})$，$A_i = \dfrac{2\,\text{mA}}{1\,\mu\text{A}} = 2000\;(66\,\text{dB})$，$A_p = A_v A_i = 1.6\times 10^6\;(62\,\text{dB})$。
+
+??? example "题 1.5.5：三级放大器级联匹配工程设计（经典综合题）"
+    **题目**：现有三种放大电路模块备用：① 高输入电阻型：$R_{i1}=1\,\text{M}\Omega, A_{vo1}=10, R_{o1}=10\,\text{k}\Omega$；② 高增益型：$R_{i2}=10\,\text{k}\Omega, A_{vo2}=100, R_{o2}=1\,\text{k}\Omega$；③ 低输出电阻型：$R_{i3}=10\,\text{k}\Omega, A_{vo3}=1, R_{o3}=20\,\Omega$。信号源开路电压 $V_s = 30\,\text{mV}$（有效值）、内阻 $R_{si} = 0.5\,\text{M}\Omega$，负载 $R_L = 100\,\Omega$。如何级联组合才能在负载上获得不小于 $0.5\,\text{W}$ 的输出功率？
+
+    **解答**：按多级放大器架构原则（图 1-7 下，图解 1.5.5）：**输入级用高阻型①**减少高内阻信号源衰减，**中间级用高增益型②**提供主要放大倍数，**输出级用低阻型③**驱动重负载 $100\,\Omega$。逐级分压计算：
+
+    $$
+    V_{i1} = \frac{R_{i1}}{R_{si}+R_{i1}}V_s = \frac{1}{0.5+1}\times 30\,\text{mV} = 20\,\text{mV}
+    $$
+
+    $$
+    V_{i2} = \frac{R_{i2}}{R_{o1}+R_{i2}}A_{vo1}V_{i1} = \frac{10}{10+10}\times 10\times 20\,\text{mV} = 0.1\,\text{V}
+    $$
+
+    $$
+    V_{i3} = \frac{R_{i3}}{R_{o2}+R_{i3}}A_{vo2}V_{i2} = \frac{10}{1+10}\times 100\times 0.1\,\text{V} = \frac{100}{11}\,\text{V}
+    $$
+
+    $$
+    V_o = \frac{R_L}{R_{o3}+R_L}A_{vo3}V_{i3} = \frac{100}{20+100}\times 1\times \frac{100}{11}\,\text{V} = \frac{1000}{132}\,\text{V} \approx 7.58\,\text{V}
+    $$
+
+    负载输出功率 $P_o = \dfrac{V_o^2}{R_L} = \dfrac{(1000/132)^2}{100} \approx \mathbf{0.574\,\text{W} > 0.5\,\text{W}}$，满足设计要求！
+
+??? example "题 1.5.6：含反馈电流放大电路的输入电阻 $R_i$ 求解"
+    **题目**：如图 1-7（右上，图题 1.5.6），将电流放大电路的输出端直接与输入端相连，求输入电阻 $R_i$。
+
+    **解答**：由节点 KCL，输入电流 $i_i$ 分为流过 $R_1$ 的电流 $i_1 = v_s / R_1$ 与从输出受控源支路流回的电流 $i_2 = \beta i_1$：
+
+    $$
+    i_i = i_1 + i_2 = i_1 + \beta i_1 = (1 + \beta)i_1 = \frac{1 + \beta}{R_1}v_s \implies R_i = \frac{v_s}{i_i} = \mathbf{\frac{R_1}{1 + \beta}}
+    $$
+
+    > **物理意义**：此题正是第 8 章“并联负反馈使输入电阻降低 $(1+\beta)$ 倍”与第 5 章共基极输入电阻 $r_e = r_{be}/(1+\beta)$ 的雏形！
+
+??? example "题 1.5.8：带宽、削波与失真类型综合判别"
+    **题目**：某放大电路通频带 $20\,\text{Hz}\sim 20\,\text{kHz}$，中频增益 $20\lg|A_{vm}| = 40\,\text{dB}$（即 $|A_{vm}| = 100$），最大不失真输出电压范围为 $-3\,\text{V}\sim +3\,\text{V}$。判断以下三种输入下输出是否发生**频率失真**或**非线性失真**：
+    （1）$v_i = 10\sin(4\pi\times 10^3 t)\,\text{mV}$；（2）$v_i = 40\sin(4\pi\times 10^4 t)\,\text{mV}$；（3）$v_i = 10\sin(8\pi\times 10^4 t)\,\text{mV}$。
+
+    **解答**：
+
+    - （1）频率 $f = 2\,\text{kHz} \in [20\,\text{Hz}, 20\,\text{kHz}]$（通带内），$|A_v| = 100$，输出峰值 $V_{om} = 100\times 10\,\text{mV} = 1\,\text{V} < 3\,\text{V}$ $\implies$ **既无非线性失真，也无频率失真**。
+    - （2）频率 $f = 20\,\text{kHz} = f_H$（上限半功率点），此时 $|A_v| = 0.707\times 100 = 70.7$，输出峰值 $V_{om} = 70.7\times 40\,\text{mV} = 2.83\,\text{V} < 3\,\text{V}$ $\implies$ **无非线性失真**；且因输入是**单一正弦波**，**也不出现频率失真**（仅幅度按 $0.707$ 倍衰减！）。
+    - （3）频率 $f = 40\,\text{kHz} > f_H$，幅度进一步衰减远小于 $3\,\text{V}$，且为单一正弦波 $\implies$ **两者均不出现**。
+
 ## 本章核心公式速查
 
 | 名称 | 公式 | 备注 |

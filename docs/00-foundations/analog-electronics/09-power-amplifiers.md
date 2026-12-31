@@ -368,6 +368,87 @@ OTL（Output Transformer-Less，无输出变压器）仅用单电源 $+V_{CC}$ �
 
 ---
 
+## 常见疑难问题解答（辅导书精粹）
+
+<figure class="ed-figure" markdown="span">
+  ![图 9-8 辅导书原图：三级功放最大输出功率四重制约分析（左）与变压器耦合功放最佳负载功率三角形（右）](../../assets/analog/guide/g09-01-pa-qa.png)
+  <figcaption>图 9-8 辅导书原图：三级实用 OCL 功放（左，图 9.2.1）与变压器耦合功放最佳负载功率三角形图解（右，图 9.2.3）</figcaption>
+</figure>
+
+### Q1：实际功放电路的最大输出功率 $P_{om}$ 究竟受哪四个因素联合制约？（图 9-8 左，经典工程核算！）
+设图 9-8（左）OCL 功放采用 $\pm 15\,\text{V}$ 供电、$R_L = 8\,\Omega$，功放管 $T_3, T_4$ 参数为 $P_{CM}=1\,\text{W},\; V_{CES}=2\,\text{V},\; I_{CM}=1\,\text{A},\; V_{(BR)CEO}>30\,\text{V}$，闭环电压增益 $A_{vf} = 1 + R_2/R_1 = 11$。求实际允许的最大不失真输出功率不能只算电源一项，必须**四项逐一校核并取最小值**：
+
+1. **受电源与饱和压降限制**：$V_{om1} = V_{CC} - V_{CES} = 13\,\text{V} \implies P_{om1} = \dfrac{13^2}{2\times 8} \approx 10.6\,\text{W}$；
+2. **受单管最大功耗 $P_{CM}$ 限制**：由 $P_{CM} \ge 0.2 P_{om} \implies P_{om2} = \dfrac{1\,\text{W}}{0.2} = 5\,\text{W}$；
+3. **受集电极最大电流 $I_{CM}$ 限制**：$I_{om} \le I_{CM} = 1\,\text{A} \implies P_{om3} = \dfrac{1}{2}I_{CM}^2 R_L = \dfrac{1}{2}\times 1^2\times 8 = \mathbf{4\,\text{W}}$；
+4. **综合取最严约束**：实际最大允许输出功率仅 **$P_{om} = \min(10.6,\; 5,\; 4) = \mathbf{4\,\text{W}}$**！且此时前级必须能提供有效值 $V_i = \dfrac{\sqrt{R_L P_{om}}}{A_{vf}} = \dfrac{\sqrt{8\times 4}}{11} \approx 0.51\,\text{V}$ 的足够驱动信号！
+
+### Q2：变压器耦合功放如何选取最佳匝比 $n$？（图 9-8 右）
+当负载 $R_L = 16\,\Omega$ 折合到集电极的等效交流负载 $R_L' = n^2 R_L$ 过小（$n=2$）时易发生**截止失真**，过大（$n=6$）时易发生**饱和失真**；只有当**上下两个功率三角形面积相等**（交流负载线同时逼近截止与饱和边界，$R_L' = V_{CEQ}/I_{CQ} = 300\,\Omega \implies n \approx 4.33$）时，才能获得最大不失真输出功率！
+
+## 经典习题与综合例题精解
+
+<figure class="ed-figure" markdown="span">
+  ![图 9-9 辅导书原图：第 9 章经典习题电路（题 9.3.2 双电源 OCL、题 9.4.3 单电源 OTL 故障分析与题 9.4.5 双电源甲乙类 OCL）](../../assets/analog/guide/g09-02-pa-ex.png)
+  <figcaption>图 9-9 辅导书原图：乙类双电源 OCL（左，题 9.3.2）、单电源甲乙类 OTL 故障排查（中，题 9.4.3）与双电源甲乙类 OCL（右，题 9.4.5）</figcaption>
+</figure>
+
+??? example "题 9.3.2 & 9.3.3：双电源互补 OCL 正向校核与按目标功率反求电源电压"
+    **题目 A（题 9.3.2，图 9-9 左）**：$V_{CC} = 12\,\text{V},\; R_L = 16\,\Omega$，忽略 $V_{CES}$。求 $P_{om}$、单管最小允许管耗 $P_{CM}$ 与耐压 $V_{(BR)CEO}$。
+
+    **解答 A**：
+
+    - $P_{om} = \dfrac{V_{CC}^2}{2R_L} = \dfrac{144}{32} = \mathbf{4.5\,\text{W}}$；
+    - $P_{CM} \ge 0.2 P_{om} = \mathbf{0.9\,\text{W}}$；
+    - $V_{(BR)CEO} \ge 2V_{CC} = \mathbf{24\,\text{V}}$。
+
+    **题目 B（题 9.3.3）**：若负载 $R_L = 8\,\Omega$，要求最大输出功率 $P_{om} = 9\,\text{W}$（忽略 $V_{CES}$），反求最小供电电压 $V_{CC}$、$I_{CM}$、电源消耗 $P_V$ 及所需输入电压有效值 $V_i$。
+
+    **解答 B**：
+
+    - $V_{CC} \ge \sqrt{2R_L P_{om}} = \sqrt{2\times 8\times 9} = \mathbf{12\,\text{V}}$；
+    - $I_{CM} \ge \dfrac{V_{CC}}{R_L} = \mathbf{1.5\,\text{A}}$，$V_{(BR)CEO} \ge 24\,\text{V}$，$P_{CM} \ge 0.2\times 9 = \mathbf{1.8\,\text{W}}$；
+    - 电源供给 $P_V = \dfrac{2V_{CC}^2}{\pi R_L} = \dfrac{2\times 144}{\pi\times 8} \approx \mathbf{11.46\,\text{W}}$；射极输出 $A_v\approx 1$，输入有效值 $V_i \approx \dfrac{V_{CC}}{\sqrt{2}} \approx \mathbf{8.49\,\text{V}}$。
+
+??? example "题 9.3.4：非满幅输入时的功率、管耗与效率对比（验证 $V_{om} = 0.637 V_{CC}$ 管耗陷阱！）"
+    **题目**：图 9-9（左）OCL 中 $V_{CC}=20\,\text{V},\; R_L=8\,\Omega$。分别求：（1）输入有效值 $V_i = 10\,\text{V}$；（2）输入幅值 $V_{im} = 20\,\text{V}$ 时的 $P_o, P_V, P_T$ 与 $\eta$。
+
+    **解答**：
+
+    - **工况（1）$V_{om} = \sqrt{2}\times 10 \approx 14.14\,\text{V}$**（接近最恶劣热耗点 $\frac{2}{\pi}\times 20 = 12.73\,\text{V}$！）：
+        - $P_o = \dfrac{10^2}{8} = \mathbf{12.5\,\text{W}}$；$P_V = \dfrac{2\times 20\times 14.14}{\pi\times 8} \approx \mathbf{22.5\,\text{W}}$；
+        - 两管总管耗 **$P_T = P_V - P_o = \mathbf{10.0\,\text{W}}$**（单管 $5\,\text{W}$），效率 $\eta = 12.5/22.5 \approx \mathbf{55.6\%}$。
+    - **工况（2）$V_{om} = 20\,\text{V}$（满幅输出）**：
+        - $P_o = \dfrac{20^2}{2\times 8} = \mathbf{25\,\text{W}}$；$P_V = \dfrac{2\times 20^2}{\pi\times 8} \approx \mathbf{31.83\,\text{W}}$；
+        - 两管总管耗反而**下降至 $P_T = 31.83 - 25 = \mathbf{6.83\,\text{W}}$**（单管 $3.42\,\text{W}$），效率达理论极限 **$\eta = \mathbf{78.5\%}$**！
+
+??? example "题 9.4.3：单电源甲乙类 OTL 功放调试与“偏置二极管开路烧管”经典故障分析（必考！）"
+    **题目**：如图 9-9（中，图题 9.4.3），$V_{CC}=12\,\text{V},\; R_L=8\,\Omega$。（1）静态时 $C_2$ 两端电压应调为多少？调哪个电阻？（2）动态输出出现交越失真应调哪个电阻？（3）若 $R_1 = R_3 = 1.1\,\text{k}\Omega,\; \beta = 40,\; |V_{BE}|=0.7\,\text{V},\; P_{CM}=400\,\text{mW}$，当 **$D_1, D_2$ 或 $R_2$ 中任意一个开路**时会产生什么严重后果？
+
+    **解答**：
+
+    1. 静态中点应调为 **$V_{C2} = \dfrac{1}{2}V_{CC} = \mathbf{6\,\text{V}}$**，通过调节 $R_1$ 或 $R_3$ 实现；
+    2. 出现交越失真说明静态微导通偏置不足，应**适当增大 $R_2$**（增大两管基极间压差）；
+    3. **灾难性烧管故障计算**：一旦 $D_1, D_2$ 或 $R_2$ 任一开路，$T_1$ 与 $T_2$ 基极间失去钳位，两管同时获得极大静态基极电流，产生极大直通静态电流：
+
+        $$
+        I_{BQ} = \frac{V_{CC} - 2|V_{BE}|}{R_1 + R_3} \cdot \frac{1}{\text{...}} \implies P_{T1} = P_{T2} \approx \beta\cdot\frac{V_{CC}-2|V_{BE}|}{R_1+R_3}\cdot\frac{V_{CC}}{2} \approx 40\times \frac{12-1.4}{2.2\,\text{k}\Omega}\times 6\,\text{V} = \mathbf{1156\,\text{mW}} \gg P_{CM}(400\,\text{mW})
+        $$
+
+        **两只功放管会瞬间过热烧毁！**（因此工程中偏置电路严禁出现虚焊开路！）
+
+??? example "题 9.4.5：双电源甲乙类 OCL 功放（带推动级 $T_3$）性能核算"
+    **题目**：如图 9-9（右，图题 9.4.5），$V_{CC}=24\,\text{V},\; R_L=6\,\Omega$，$T_3$ 推动级电压增益 $-16$，末级跟随增益 $1$。当输入正弦有效值 $V_i = 1\,\text{V}$ 时，求 $P_o, P_V, P_T$ 与 $\eta$。
+
+    **解答**：
+
+    - 输出有效值 $V_o = 16\times 1 = 16\,\text{V}$，幅值 $V_{om} = 16\sqrt{2} \approx 22.63\,\text{V} < 24\,\text{V}$（不削波！）；
+    - 输出功率 $P_o = \dfrac{V_o^2}{R_L} = \dfrac{16^2}{6} \approx \mathbf{42.67\,\text{W}}$；
+    - 电源供给 $P_V = \dfrac{2 V_{CC} V_{om}}{\pi R_L} = \dfrac{2\times 24\times 22.63}{\pi\times 6} \approx \mathbf{57.62\,\text{W}}$；
+    - 两管总管耗 $P_T = P_V - P_o \approx \mathbf{14.95\,\text{W}}$（单管 $7.48\,\text{W}$），效率 $\eta = \dfrac{42.67}{57.62} \approx \mathbf{74.1\%}$。
+
+---
+
 ## 本章核心公式速查
 
 | 物理量 | 双电源 OCL（$\pm V_{CC}$） | 单电源 OTL（$+V_{CC}$） | 说明 |

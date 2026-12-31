@@ -12,9 +12,9 @@
 [![GitHub Stars](https://img.shields.io/github/stars/mortal-dragon-king/embedded-development?style=for-the-badge&color=F59E0B&logo=github)](https://github.com/mortal-dragon-king/embedded-development/stargazers)
 [![License](https://img.shields.io/badge/License-MIT_%7C_CC--BY--NC--SA-10B981?style=for-the-badge)](./LICENSE)
 
-[![Completed Chapters](https://img.shields.io/badge/教材精讲-27_章已完结-3B82F6?style=flat-square)](https://mortal-dragon-king.github.io/embedded-development/00-foundations/)
-[![KaTeX Formulas](https://img.shields.io/badge/公式推导-9,180+_KaTeX-8B5CF6?style=flat-square)](https://mortal-dragon-king.github.io/embedded-development/00-foundations/)
-[![HD Figures](https://img.shields.io/badge/高清配图-230+_张原图与矢量图-14B8A6?style=flat-square)](./docs/assets/)
+[![Completed Chapters](https://img.shields.io/badge/教材精讲-28_章已完结-3B82F6?style=flat-square)](https://mortal-dragon-king.github.io/embedded-development/00-foundations/)
+[![KaTeX Formulas](https://img.shields.io/badge/公式推导-10,400+_KaTeX-8B5CF6?style=flat-square)](https://mortal-dragon-king.github.io/embedded-development/00-foundations/)
+[![HD Figures](https://img.shields.io/badge/高清配图-250+_张原图与矢量图-14B8A6?style=flat-square)](./docs/assets/)
 [![Embedded Stack](https://img.shields.io/badge/MCU-51_%7C_STM32_%7C_ESP32_%7C_RTOS-EF4444?style=flat-square)](./docs/02-mcu/)
 [![Last Commit](https://img.shields.io/github/last-commit/mortal-dragon-king/embedded-development?style=flat-square&color=64748B)](https://github.com/mortal-dragon-king/embedded-development/commits/main)
 
@@ -23,7 +23,7 @@
   &nbsp;·&nbsp;
   <a href="https://mortal-dragon-king.github.io/embedded-development/00-foundations/circuit-analysis/">⚡ 电路分析（16 章）</a>
   &nbsp;·&nbsp;
-  <a href="https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/">🎛️ 模拟电子技术（11 章）</a>
+  <a href="https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/">🎛️ 模拟电子技术（12 章+习题）</a>
   &nbsp;·&nbsp;
   <a href="./firmware/">💻 固件源码</a>
   &nbsp;·&nbsp;
@@ -45,7 +45,7 @@
 </div>
 
 - **教材级精讲与严格推导**：不只是结论速记，每章均按经典教材脉络提供**可对照课本通读的逐步公式推导**（支持一键展开/折叠）。
-- **高清电路原图与矢量波形**：230+ 张 300 DPI 去水印高清教材原图、SVG 矢量特性曲线与知识脉络思维导图，全图逐张人工核验。
+- **高清电路原图与矢量波形**：250+ 张 300 DPI 去水印高清教材/辅导书原图、SVG 矢量特性曲线与知识脉络思维导图，全图逐张人工核验。
 - **全栈理工科知识体系**：贯通 **电子信息底层理论（电路 / 模电 / 数电 / 信号）** 与 **嵌入式软硬件工程实践（C / 51 / STM32 / ESP32 / RTOS / 外设总线 / 排错）**。
 - **零门槛搜索与双主题切换**：全站中文瞬时检索、亮色/暗色主题切换、代码块一键复制、GitHub Actions 推送即自动部署。
 
@@ -56,7 +56,7 @@
 | 领域 | 核心专题 | 当前进度 | 成果规模 | 在线直达 |
 | :--- | :--- | :---: | :--- | :---: |
 | **电子与信号基础** | **电路分析**（张小梅《电路分析》第 2 版） | ✅ **已完结** | 16/16 章 · 49 张教材原图 + 思维导图 · 4,753 条公式 | [在线阅读 →](https://mortal-dragon-king.github.io/embedded-development/00-foundations/circuit-analysis/) |
-| **电子与信号基础** | **模拟电子技术**（康华光《模电》第 7 版） | ✅ **已完结** | 11/11 章 · 110+ 张教材原图与矢量图 · 4,427 条公式 | [在线阅读 →](https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/) |
+| **电子与信号基础** | **模拟电子技术**（康华光《模电》第 7 版 + 官方辅导书） | ✅ **已完结** | 12/12 章（含 SPICE 仿真）· 145 张原图 · 疑难 Q&A + 50+ 题精解 · 5,687 条公式 | [在线阅读 →](https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/) |
 | **电子与信号基础** | 数字电子技术 · 信号与线性系统 | 🚧 **规划建设中** | 知识架构与导航已就绪 | [查看板块 →](https://mortal-dragon-king.github.io/embedded-development/00-foundations/) |
 | **嵌入式 C 专题** | 指针、内存布局、位操作、状态机与模块化 | 🚧 **持续更新中** | 框架与笔记模板已就绪 | [查看板块 →](https://mortal-dragon-king.github.io/embedded-development/01-embedded-c/) |
 | **单片机与嵌入式** | 51 系列 · STM32 · ESP32 · RTOS · Embedded Linux | 🚧 **持续更新中** | 5 大平台独立子栏目 | [查看板块 →](https://mortal-dragon-king.github.io/embedded-development/02-mcu/) |
@@ -92,7 +92,7 @@
 </details>
 
 <details>
-<summary><b>🎛️ 《电子技术基础·模拟部分（第 7 版）》全 11 章完整目录（点击展开直达各章）</b></summary>
+<summary><b>🎛️ 《电子技术基础·模拟部分（第 7 版）》全 12 章完整目录（含辅导书疑难解答与经典习题精解）</b></summary>
 <br />
 
 1. [第 1 章 绪论](https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/01-introduction/)
@@ -106,6 +106,7 @@
 9. [第 9 章 功率放大电路](https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/09-power-amplifiers/)
 10. [第 10 章 信号处理与信号产生电路](https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/10-signal-processing-generation/)
 11. [第 11 章 直流稳压电源](https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/11-dc-power-supplies/)
+12. [第 12 章 模拟电路的 SPICE 计算机仿真（PSpice / OrCAD）](https://mortal-dragon-king.github.io/embedded-development/00-foundations/analog-electronics/12-spice-simulation/)
 
 </details>
 

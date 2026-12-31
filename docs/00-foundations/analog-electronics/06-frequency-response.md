@@ -257,7 +257,7 @@ $$
         \lvert A_{vsm} \rvert \cdot f_H = \frac{g_m R_L'}{2\pi (R_{sig} + r_{bb'}) \big[C_{b'e} + (1 + g_m R_L') C_{b'c}\big]}
         $$
 
-    可见单纯增大 $R_L'$ 虽提高增益，却同步加剧密勒效应使 $f_H$ 下降；降低 $R_{sig}$ 与选用低 $r_{bb'}$、低 $C_{b'c}$、高 $f_T$ 器件才能从根本上提升增益带宽积。
+        可见单纯增大 $R_L'$ 虽提高增益，却同步加剧密勒效应使 $f_H$ 下降；降低 $R_{sig}$ 与选用低 $r_{bb'}$、低 $C_{b'c}$、高 $f_T$ 器件才能从根本上提升增益带宽积。
 
 3. **开路时间常数法（OCTC，精确估算多高频电容电路）**：令其余高频电容开路、输入独立源置零，求每个电容 $C_k$ 两端等效电阻 $R_{k0}$，总上限频率近似为：
 
@@ -393,6 +393,108 @@ $$
     3. **混淆 $f_T$ 与 $f_\beta$ 以及 $C_{b'e}$ 的反推公式**：$f_T \approx \beta_0 f_\beta = \dfrac{g_m}{2\pi(C_{b'e}+C_{b'c})}$；计算 $C_{b'e}$ 时应先算 $\dfrac{g_m}{2\pi f_T}$ 再减去 $C_{b'c}$，不可漏减或把 $f_T$ 当成共射放大器的 $f_H$。
     4. **多级放大器带宽收缩公式用反**：级联后带宽**变窄**，因此 $f_{Hn}$ 一定**小于** $f_{H1}$（乘以 $\sqrt{2^{1/n}-1} < 1$），而 $f_{Ln}$ 一定**大于** $f_{L1}$（除以 $\sqrt{2^{1/n}-1}$）。
     5. **反相放大器相频波特图漏加 $-180^\circ$**：共射/共源中频段本身反相（$-180^\circ$），低频区相位从 $-90^\circ$ 变到 $-180^\circ$（单极点），高频区从 $-180^\circ$ 滞后到 $-270^\circ$（单极点）。
+
+---
+
+## 常见疑难问题解答（辅导书精粹）
+
+<figure class="ed-figure" markdown="span">
+  ![图 6-8 辅导书原图：共基极放大电路及其高频简化小信号模型（开路时间常数法示范）](../../assets/analog/guide/g06-01-cb-octc-qa.png)
+  <figcaption>图 6-8 辅导书原图：共基极放大电路（左）与用于时间常数法估算 $f_H$ 的高频简化模型（右，图 6.2.1）</figcaption>
+</figure>
+
+### Q1：放大电路的通频带是否越宽越好？
+**不是！** 通频带过窄会产生频率失真，但过宽会让更多高频带外热噪声和电磁干扰进入系统，严重恶化**信噪比（SNR）**甚至引发寄生振荡。工程上理想的通频带应满足：**$f_L$ 略低于有用信号的最低频率，$f_H$ 略高于有用信号的最高频率**。
+
+### Q2：除密勒定理外，如何用“时间常数法”快速估算多电容电路的上/下限频率？（图 6-8 示范）
+以共基极电路（图 6-8 右）为例：高频简化模型中有两个相互独立的电容 $C_{b'e}$ 与 $C_{b'c}$，直接求各自所在回路的等效电阻（**求某电容电阻时，其余高频极间电容视为开路**）：
+
+- $C_{b'e}$ 所在输入回路：$\tau_1 = (R_{si}\parallel R_e\parallel r_e)C_{b'e} \implies f_{H1} = \dfrac{1}{2\pi(R_{si}\parallel R_e\parallel r_e)C_{b'e}}$；
+- $C_{b'c}$ 所在输出回路：$\tau_2 = R_L' C_{b'c} = (R_c\parallel R_L)C_{b'c} \implies f_{H2} = \dfrac{1}{2\pi(R_c\parallel R_L)C_{b'c}}$；
+- 若两转折频率相差 $4$ 倍以上，**取较小者**直接作为 $f_H$；若二者接近，则由主极点/根和方公式 $\dfrac{1}{f_H} \approx \sqrt{\dfrac{1}{f_{H1}^2} + \dfrac{1}{f_{H2}^2}}$ 或 $\dfrac{1}{f_H} \approx 2\pi(\tau_1 + \tau_2)$ 合成。
+
+## 经典习题与综合例题精解
+
+<figure class="ed-figure" markdown="span">
+  ![图 6-9 辅导书原图：第 6 章经典习题电路（题 6.3.1 低频响应、题 6.4.4 共源高频密勒计算、题 6.5.2 共基高频响应）](../../assets/analog/guide/g06-02-freq-ex.png)
+  <figcaption>图 6-9 辅导书原图：共射低频响应电路（左上，题 6.3.1）、共源高频密勒模型（右上，题 6.4.4）与共基极高频小信号模型（下，题 6.5.2）</figcaption>
+</figure>
+
+??? example "题 6.2.3 & 6.2.4：含电阻分压的一阶单时间常数 RC 低通网络精确分析"
+    **题目**：单时间常数 RC 电路中 $R_1 = 1\,\text{k}\Omega$ 串联在输入端，输出端并联 $R_2 = 10\,\text{k}\Omega$ 与 $C = 3\,\text{nF}$。判断滤波类型，求最大增益 $A_{vm}$ 与转折频率 $f_H$。
+
+    **解答**：
+
+    - 当 $f\to\infty$ 时 $C$ 短路、$v_o=0$；$f=0$ 时 $C$ 开路、$v_o = \dfrac{R_2}{R_1+R_2}v_i$，故为**低通电路**；
+    - 戴维宁等效看电容两端电阻：$R_{eq} = R_1 \parallel R_2 = 1\parallel 10 = \dfrac{10}{11}\,\text{k}\Omega$，传递函数：
+
+        $$
+        \dot{A}_v = \frac{R_2}{R_1 + R_2}\cdot\frac{1}{1 + \mathrm{j}\dfrac{f}{f_H}}, \qquad A_{vm} = \frac{10}{11} \approx \mathbf{0.909}
+        $$
+
+    - 转折频率 **$f_H = \dfrac{1}{2\pi(R_1\parallel R_2)C} = \dfrac{1}{2\pi\times (10/11)\times 10^3\times 3\times 10^{-9}} \approx \mathbf{58.39\,\text{kHz}}$**（切忌漏掉并联 $R_2$ 而误算为 $1/(2\pi R_1 C)$！）。
+
+??? example "题 6.3.1：固定偏置共射放大电路的低频下限频率 $f_L$ 完整计算"
+    **题目**：如图 6-9（左上，图题 6.3.1），$V_{CC}=3\,\text{V},\; R_{si}=0.1\,\text{k}\Omega,\; R_b=153\,\text{k}\Omega,\; R_c=1\,\text{k}\Omega,\; R_L=5\,\text{k}\Omega,\; C_{b1}=1\,\mu\text{F},\; C_{b2}=1.5\,\mu\text{F}$，BJT $\beta=100,\; V_{BEQ}=0.7\,\text{V}$。求中频源增益 $A_{vsm}$ 与下限频率 $f_L$。
+
+    **解答**：
+
+    1. **静态与中频**：$I_{CQ} = 100\times \dfrac{3 - 0.7}{153} = 1.5\,\text{mA}$，$r_{be} = 200 + 101\times \dfrac{26}{1.5} \approx 1.95\,\text{k}\Omega$；$R_i = R_b\parallel r_{be} \approx 1.93\,\text{k}\Omega$，$R_L' = 1\parallel 5 = 0.833\,\text{k}\Omega$，故 $A_{vsm} = \dfrac{R_i}{R_{si}+R_i}\cdot\left(-\dfrac{\beta R_L'}{r_{be}}\right) \approx \mathbf{-40.6}$；
+    2. **短路时间常数法求两个低频极点**：
+        - 输入耦合电容 $C_{b1}$：$R_{eq1} = R_{si} + (R_b\parallel r_{be}) = 0.1 + 1.93 = 2.03\,\text{k}\Omega \implies f_{L1} = \dfrac{1}{2\pi\times 2.03\times 10^3\times 1\times 10^{-6}} \approx \mathbf{78.4\,\text{Hz}}$；
+        - 输出耦合电容 $C_{b2}$：$R_{eq2} = R_c + R_L = 1 + 5 = 6\,\text{k}\Omega \implies f_{L2} = \dfrac{1}{2\pi\times 6\times 10^3\times 1.5\times 10^{-6}} \approx \mathbf{17.7\,\text{Hz}}$；
+    3. 因 $f_{L1} > 4 f_{L2}$，由 $f_{L1}$ 主导，合成下限频率 **$f_L \approx \sqrt{f_{L1}^2 + f_{L2}^2} = \sqrt{78.4^2 + 17.7^2} \approx \mathbf{80.4\,\text{Hz}}$**。
+
+??? example "题 6.4.4：MOSFET 共源极放大电路高频密勒电容与 $f_H$ 估算"
+    **题目**：如图 6-9（右上，图题 6.4.4），$R_{si}=1\,\text{k}\Omega,\; R_{g1}=15\,\text{k}\Omega,\; R_{g2}=10\,\text{k}\Omega,\; R_d=4\,\text{k}\Omega$，$g_m=0.8\,\text{mS},\; \lambda=0,\; C_{gs}=1\,\text{pF},\; C_{gd}=0.5\,\text{pF}$。估算中频源增益 $A_{vsm}$ 与上限频率 $f_H$。
+
+    **解答**：
+
+    1. 栅极输入等效电阻（将信号源向栅极做戴维宁等效，如图解 6.4.4）：
+
+        $$
+        R_{si}' = R_{si} \parallel R_{g1} \parallel R_{g2} = 1 \parallel 15 \parallel 10 \approx \mathbf{0.857\,\text{k}\Omega}
+        $$
+
+    2. 密勒等效总输入电容（核心公式 $C = C_{gs} + (1 + g_m R_d)C_{gd}$）：
+
+        $$
+        C = 1 + (1 + 0.8\times 4)\times 0.5 = 1 + 4.2\times 0.5 = \mathbf{3.1\,\text{pF}}
+        $$
+
+    3. 上限截止频率与中频源增益：
+
+        $$
+        f_H = \frac{1}{2\pi R_{si}' C} = \frac{1}{2\pi\times 0.857\times 10^3\times 3.1\times 10^{-12}} \approx \mathbf{59.94\,\text{MHz}}
+        $$
+
+        $$
+        A_{vsm} = -g_m R_d \cdot \frac{R_{g1}\parallel R_{g2}}{R_{si} + (R_{g1}\parallel R_{g2})} = -0.8\times 4 \times \frac{6}{1 + 6} \approx \mathbf{-2.74}
+        $$
+
+??? example "题 6.5.2：共基极（CB）高频响应双极点 $f_{H1}, f_{H2}$ 完整求解（体现 CB 宽带优势）"
+    **题目**：如图 6-9（下，图题 6.5.2），共基极交流通路参数 $R_{si}=1\,\text{k}\Omega,\; R_c=2\,\text{k}\Omega,\; R_L=2.5\,\text{k}\Omega$，BJT $\beta_0=80,\; r_{bb'}=50\,\Omega,\; r_e=26\,\Omega,\; f_T=300\,\text{MHz},\; C_{b'c}=4\,\text{pF}$。求上限截止频率 $f_H$。
+
+    **解答**：
+
+    1. 由特征频率 $f_T$ 反推 $C_{b'e}$：$C_{b'e} \approx \dfrac{g_m}{2\pi f_T} \approx \dfrac{1}{2\pi r_e f_T} = \dfrac{1}{2\pi\times 26\times 300\times 10^6} \approx \mathbf{20.41\,\text{pF}}$；
+    2. 交流负载 $R_L' = R_c \parallel R_L = 2\parallel 2.5 \approx 1.11\,\text{k}\Omega$；
+    3. 分别计算输入回路与输出回路转折频率（因共基极无密勒电容倍增！）：
+
+        $$
+        f_{H1} = \frac{1}{2\pi(R_{si}\parallel r_e)C_{b'e}} = \frac{1}{2\pi\times (1000\parallel 26)\times 20.41\times 10^{-12}} \approx \mathbf{307.87\,\text{MHz}}
+        $$
+
+        $$
+        f_{H2} = \frac{1}{2\pi R_L' C_{b'c}} = \frac{1}{2\pi\times 1.11\times 10^3\times 4\times 10^{-12}} \approx \mathbf{35.86\,\text{MHz}}
+        $$
+
+    4. 因 $f_{H1} \gg f_{H2}$，总上限频率由输出极点主导，**$f_H \approx f_{H2} = \mathbf{35.86\,\text{MHz}}$**（远高于同参数共射极放大器的数 MHz 带宽！）。
+
+??? example "题 6.4.7 洞察：增大负载 $R_L$ 对增益、带宽及增益带宽积 $GBW$ 的影响"
+    **题目**：单级共射电路将交流负载 $R_L$ 增大 10 倍后，中频源增益 $|A_{vsm}|$ 从 $109.1$ 增至 $154.54$（增长 $1.42$ 倍），但密勒电容从 $586.8\,\text{pF}$ 增至 $788.4\,\text{pF}$，导致 $f_H$ 从 $2.01\,\text{MHz}$ 降至 $1.49\,\text{MHz}$（降至 $0.74$ 倍）。
+
+    **核心结论**：增大负载电阻 $R_L$ 会同步放大密勒电容 $(1+g_m R_L')C_{b'c}$，呈现出经典的 **“增益提高、带宽收窄，但增益带宽积 $|A_{vsm}|\cdot f_H \approx 220\,\text{MHz}$ 基本守恒”** 规律！
 
 ---
 

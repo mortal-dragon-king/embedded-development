@@ -256,8 +256,10 @@ $$
     $$
 
     由上式可见，要使 $I_{EQ}$（进而 $I_{CQ}$）基本不受温度引起的 $\beta$ 变化与 $V_{BEQ}$ 变化影响，必须同时满足两个定量条件：
+
     - **条件 ①** $R_b \ll (1 + \beta)R_e$（等价于流过分压电阻的电流 $I_1 \gg I_{BQ}$，工程取 $I_1 = (5\text{--}10)I_{BQ}$），此时 $V_{BQ} \approx V_{BB}$ 恒定，且 $\dfrac{R_b}{1+\beta}$ 可忽略；
     - **条件 ②** $V_{BQ} \gg V_{BEQ}$（工程取 $V_{BQ} = 3\text{--}5\,\mathrm{V}$），从而消除 $V_{BEQ}$ 温漂影响。
+
     满足上述两条件后即可简化估算：
 
     $$
@@ -507,6 +509,128 @@ $$
   ![图 5-15 达林顿（CC-CC）放大电路及四种复合管接法全图](../../assets/analog/ch05/c05-15-darlington-4types.png)
   <figcaption>图 5-15 共集-共集（CC-CC）达林顿放大电路（上）及同型/异型四种复合管等效接法（下）</figcaption>
 </figure>
+
+---
+
+## 常见疑难问题解答（辅导书精粹）
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-16 辅导书原图：判断 BJT 电路有无放大作用的正确示例（上）与两种电容短路反例（下）](../../assets/analog/guide/g05-01-bjt-qa.png)
+  <figcaption>图 5-16 辅导书原图：NPN/PNP 共射极正常放大电路（上，图 5.2.1）与输入/输出被电容短路的无放大作用反例（下，图 5.2.2）</figcaption>
+</figure>
+
+### Q1：如何“三步秒判”一个 BJT 电路究竟有没有交流放大作用？
+1. **看直流电源极性与管型是否匹配（图 5-16 上）**：NPN 管配 $+V_{CC}$、PNP 管配 $-V_{CC}$（或发射极接高电位），保证**发射结正偏、集电结反偏**。
+2. **看静态工作点 $Q$ 是否合适**：偏置电阻与电源配合须使三极管在整个信号周期内稳定处于放大区（既不截止也不饱和）。
+3. **看交流信号通道是否畅通（图 5-16 下反例）**：图 5.2.2a 中 $C_1$ 将输入信号 $v_i$ 直接对交流地（$-V_{CC}$）短路，发射结得不到信号电压；图 5.2.2b 中 $C_2$ 将集电极对交流地短路，输出 $v_o = 0$，二者均无放大作用！
+
+### Q2：为何盲目增大 $R_c$ 或选用超高 $\beta$ 管并不能有效提高共射极电压增益 $|A_v|$？
+由 $A_v = -\dfrac{\beta(R_c \parallel R_L)}{r_{be}}$ 与 $r_{be} = 200\,\Omega + (1+\beta)\dfrac{26\,\text{mV}}{I_{EQ}(\text{mA})}$：
+
+- **增大 $R_c$**：一方面增大输出电阻 $R_o \approx R_c$（带载能力变差），且当 $R_c \gg R_L$ 时 $R_c \parallel R_L \approx R_L$ 几乎不再增长；另一方面 $V_{CEQ} = V_{CC} - I_{CQ}R_c$ 急剧下降，极易引发**饱和失真**。
+- **盲目增大 $\beta$**：当 $(1+\beta)\dfrac{26\,\text{mV}}{I_{EQ}} \gg 200\,\Omega$ 时，$r_{be}$ 与 $\beta$ 同步近似线性增大，分子分母中的 $\beta$ **几乎完全约掉**：
+
+    $$
+    A_v = -\frac{\beta(R_c \parallel R_L)}{r_{be}} \approx -\frac{\beta(R_c \parallel R_L)}{\beta \cdot \dfrac{26\,\text{mV}}{I_{EQ}}} = -\frac{I_{EQ}(R_c \parallel R_L)}{26\,\text{mV}} = -g_m(R_c \parallel R_L)
+    $$
+
+    因此，**工程上提高 $|A_v|$ 最有效的途径是适度增大静态电流 $I_{EQ}$**（直接增大跨导 $g_m$、减小 $r_{be}$），而非盲目追求超高 $\beta$！
+
+### Q3：如何一眼辨别 FET / BJT 放大电路的三种组态？
+按**交流信号输入电极与输出电极**唯一判定（剩余第三个电极即为交流公共端）：
+
+| 组态 | FET（输入 / 输出） | BJT（输入 / 输出） | 核心特征速记 |
+| :---: | :---: | :---: | :--- |
+| **共源 / 共射** | $g$ 入 / $d$ 出 | $b$ 入 / $c$ 出 | 反相高电压增益、综合放大主力 |
+| **共漏 / 共集** | $g$ 入 / $s$ 出 | $b$ 入 / $e$ 出 | 同相电压跟随（$A_v\approx 1$）、高 $R_i$ 低 $R_o$ |
+| **共栅 / 共基** | $s$ 入 / $d$ 出 | $e$ 入 / $c$ 出 | 同相电流跟随（$A_i\approx 1$）、低 $R_i$ 极佳高频 |
+
+## 经典习题与综合例题精解
+
+<figure class="ed-figure" markdown="span">
+  ![图 5-17 辅导书原图：第 5 章经典习题电路（题 5.4.6 双电源部分旁路、题 5.5.3 分相器、题 5.5.6 一路三态与题 5.7.3 CC-CB 组合电路）](../../assets/analog/guide/g05-02-bjt-ex.png)
+  <figcaption>图 5-17 辅导书原图：双电源部分旁路共射（左上，题 5.4.6）、分相器双端输出（右上，题 5.5.3）、一电路三组态（左下，题 5.5.6）与 CC-CB 直耦组合放大（右下，题 5.7.3）</figcaption>
+</figure>
+
+??? example "题 5.4.6：双电源部分旁路射极偏置共射放大电路完整计算（高频压轴）"
+    **题目**：如图 5-17（左上，图题 5.4.6），$V_{CC}=+15\,\text{V},\; -V_{EE}=-15\,\text{V},\; R_b=100\,\text{k}\Omega,\; R_c=R_L=10\,\text{k}\Omega,\; R_{e1}=160\,\Omega,\; R_{e2}=10\,\text{k}\Omega$，硅管 $\beta = 100,\; V_{BEQ}=0.7\,\text{V}$。求 $Q$ 点与 $A_v, R_i, R_o$。
+
+    **解答**：
+
+    1. **直流通路**（电容开路，发射极总电阻 $R_e = R_{e1} + R_{e2} = 10.16\,\text{k}\Omega$）：
+
+        $$
+        I_{BQ} = \frac{V_{EE} - V_{BEQ}}{R_b + (1+\beta)(R_{e1}+R_{e2})} = \frac{15 - 0.7}{100 + 101\times 10.16}\,\text{mA} \approx 12.7\,\mu\text{A}
+        $$
+
+        $$
+        I_{CQ} = \beta I_{BQ} \approx \mathbf{1.27\,\text{mA}}, \qquad V_{CEQ} = (15 - (-15)) - I_{CQ}(R_c + R_{e1} + R_{e2}) \approx 30 - 1.27\times 20.16 = \mathbf{4.4\,\text{V}}
+        $$
+
+    2. **交流小信号分析**（$C_e$ 将 $R_{e2}$ 交流旁路，仅保留 $R_{e1} = 160\,\Omega$ 负反馈！）：
+        - $r_{be} = 200 + 101\times \dfrac{26}{1.27} \approx 2.27\,\text{k}\Omega$；
+        - 电压增益 $A_v = -\dfrac{\beta(R_c \parallel R_L)}{r_{be} + (1+\beta)R_{e1}} = -\dfrac{100\times 5}{2.27 + 101\times 0.16} \approx \mathbf{-27.13}$；
+        - 输入电阻 $R_i = R_b \parallel [r_{be} + (1+\beta)R_{e1}] = 100 \parallel 18.43 \approx \mathbf{15.56\,\text{k}\Omega}$；输出电阻 $R_o \approx R_c = \mathbf{10\,\text{k}\Omega}$。
+
+??? example "题 5.5.3：倒相器（分相器）双端输出同时求共射与共集动态指标"
+    **题目**：如图 5-17（右上，图题 5.5.3），$V_{CC}=10\,\text{V},\; R_{b1}=20\,\text{k}\Omega,\; R_{b2}=15\,\text{k}\Omega,\; R_c=R_e=2\,\text{k}\Omega,\; R_{si}=2\,\text{k}\Omega,\; \beta=100$。求 $Q$ 点、$R_i$、两路源电压增益 $A_{vs1}=v_{o1}/v_s, A_{vs2}=v_{o2}/v_s$ 及输出电阻 $R_{o1}, R_{o2}$。
+
+    **解答**：
+
+    1. **静态**：$V_{BQ} \approx \dfrac{15}{20+15}\times 10 \approx 4.3\,\text{V}$，$I_{EQ} \approx I_{CQ} = \dfrac{4.3-0.7}{2} = \mathbf{1.8\,\text{mA}}$，$V_{CEQ} = 10 - 1.8\times (2+2) = \mathbf{2.8\,\text{V}}$；
+    2. **动态参数**：$r_{be} = 200 + 101\times \dfrac{26}{1.8} \approx 1.66\,\text{k}\Omega$，$R_i = R_{b1}\parallel R_{b2}\parallel [r_{be} + (1+\beta)R_e] = 8.57\parallel 203.7 \approx \mathbf{8.2\,\text{k}\Omega}$；
+    3. **双路输出增益（集电极反相、发射极同相，幅值近相等！）**：
+
+        $$
+        A_{vs1} = \frac{-\beta R_c}{r_{be} + (1+\beta)R_e}\cdot\frac{R_i}{R_{si}+R_i} = \frac{-200}{203.7}\times \frac{8.2}{10.2} \approx \mathbf{-0.79}
+        $$
+
+        $$
+        A_{vs2} = \frac{(1+\beta)R_e}{r_{be} + (1+\beta)R_e}\cdot\frac{R_i}{R_{si}+R_i} = \frac{202}{203.7}\times \frac{8.2}{10.2} \approx \mathbf{+0.80}
+        $$
+
+    4. **双路输出电阻**：$R_{o1} \approx R_c = \mathbf{2\,\text{k}\Omega}$；$R_{o2} = R_e \parallel \dfrac{r_{be} + (R_{b1}\parallel R_{b2}\parallel R_{si})}{1+\beta} = 2000\parallel \dfrac{1660 + 1620}{101} \approx \mathbf{32\,\Omega}$。
+
+??? example "题 5.5.6：一电路随接法变身 CE / CB / CC 三大组态（考研神题！）"
+    **题目**：如图 5-17（左下，图题 5.5.6），恒流源偏置 $I_E = 1\,\text{mA},\; \beta=100,\; V_{BEQ}=0.7\,\text{V},\; R=10\,\text{k}\Omega,\; R_c=8\,\text{k}\Omega$。（1）求各极静态电位及 $r_{be}$；（2）若 $Z$ 接地、$X$ 接信号源（$R_{si}=10\,\text{k}\Omega$）、$Y$ 接 $R_L=10\,\text{k}\Omega$，求 $A_{vs}$；（3）若 $X$ 接地、$Z$ 接信号源（$R_{si}=200\,\Omega$）、$Y$ 接 $R_L=10\,\text{k}\Omega$，求 $A_{vs}$；（4）若 $Y$ 接地、$X$ 接信号源（$R_{si}=100\,\Omega$）、$Z$ 接 $R_L=1\,\text{k}\Omega$，求 $A_{vs}$。
+
+    **解答**：
+
+    1. **静态（恒流源锁死 $I_E = 1\,\text{mA}$）**：$V_{BQ} = -I_{BQ}R = -\dfrac{1\,\text{mA}}{101}\times 10\,\text{k}\Omega \approx -0.1\,\text{V}$，$V_{EQ} = -0.8\,\text{V}$，$V_{CQ} = 10 - 1\times 8 = 2\,\text{V}$；$r_{be} = 200 + 101\times 26 = \mathbf{2.83\,\text{k}\Omega}$。
+    2. **$Z$ 接地（共射 CE）**：$R_i = R\parallel r_{be} = 10\parallel 2.83 = 2.21\,\text{k}\Omega$，$R_L' = 8\parallel 10 = 4.44\,\text{k}\Omega$：
+
+        $$
+        A_{vs} = -\frac{\beta R_L'}{r_{be}}\cdot\frac{R_i}{R_{si}+R_i} = -\frac{100\times 4.44}{2.83}\times\frac{2.21}{12.21} \approx \mathbf{-28.4}
+        $$
+
+    3. **$X$ 接地（共基 CB）**：$R_i = \dfrac{r_{be}}{1+\beta} = 28\,\Omega$：
+
+        $$
+        A_{vs} = +\frac{\beta R_L'}{r_{be}}\cdot\frac{R_i}{R_{si}+R_i} = \frac{100\times 4.44}{2.83}\times\frac{28}{228} \approx \mathbf{+19.3}
+        $$
+
+    4. **$Y$ 接地（共集 CC）**：$R_i = R\parallel [r_{be}+(1+\beta)R_L] = 10\parallel 103.8 \approx 9.12\,\text{k}\Omega$：
+
+        $$
+        A_{vs} = \frac{(1+\beta)R_L}{r_{be}+(1+\beta)R_L}\cdot\frac{R_i}{R_{si}+R_i} = \frac{101}{103.8}\times\frac{9.12}{9.22} \approx \mathbf{+0.96}
+        $$
+
+??? example "题 5.7.3：直接耦合共集-共基（CC-CB）组合放大电路（差分原型）"
+    **题目**：如图 5-17（右下，图题 5.7.3），两管对称 $\beta_1=\beta_2=50,\; V_{BEQ}=0.7\,\text{V}$，电源 $\pm 6\,\text{V}$，$R_c=2.2\,\text{k}\Omega,\; R_e=2\,\text{k}\Omega$。判断组态并求静态工作点与 $A_v, R_i, R_o$。
+
+    **解答**：
+
+    1. **组态判别（图解 5.7.3）**：$T_1$ 集电极接 $+6\,\text{V}$（交流地）、基极入发射极出 $\Rightarrow$ **共集（CC）**；$T_2$ 基极接地、发射极入集电极出 $\Rightarrow$ **共基（CB）**！这正是第 7 章单端输入单端输出差分放大电路的本质结构！
+    2. **静态**：$V_{EQ} = -0.7\,\text{V}$，$I_{Re} = \dfrac{-0.7 - (-6)}{2\,\text{k}\Omega} = 2.65\,\text{mA}$，两管平分电流 $I_{CQ1} = I_{CQ2} \approx \mathbf{1.33\,\text{mA}}$，$V_{CEQ1} = 6 - (-0.7) = 6.7\,\text{V}$，$V_{CEQ2} = 6 - 1.33\times 2.2 - (-0.7) \approx 3.8\,\text{V}$。
+    3. **动态**：$r_{be1} = r_{be2} = 200 + 51\times \dfrac{26}{1.33} \approx 1.2\,\text{k}\Omega$；$T_2$ 的共基输入电阻 $R_{i2} = \dfrac{r_{be2}}{1+\beta_2}$ 作为 $T_1$ 的射极负载（与 $R_e$ 并联后约等于 $R_{i2}$）：
+
+        $$
+        R_i = r_{be1} + (1+\beta_1)\left(R_e \parallel \frac{r_{be2}}{1+\beta_2}\right) \approx r_{be1} + r_{be2} = \mathbf{2.4\,\text{k}\Omega}
+        $$
+
+        $$
+        A_{v1} \approx \frac{r_{be2}}{r_{be1}+r_{be2}} = 0.5, \qquad A_{v2} = \frac{\beta_2 R_c}{r_{be2}} \approx 92 \implies A_v = A_{v1}A_{v2} \approx \mathbf{+46}, \qquad R_o \approx R_c = \mathbf{2.2\,\text{k}\Omega}
+        $$
 
 ---
 

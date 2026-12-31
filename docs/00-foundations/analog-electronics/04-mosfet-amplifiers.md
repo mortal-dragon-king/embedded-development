@@ -625,6 +625,113 @@ $$
 
 ---
 
+## 常见疑难问题解答（辅导书精粹）
+
+<figure class="ed-figure" markdown="span">
+  ![图 4-22 辅导书原图：增强型 NMOS 与 PMOS 共源极放大电路工作区判别标准电路](../../assets/analog/guide/g04-01-mos-qa.png)
+  <figcaption>图 4-22 辅导书原图：增强型 NMOS（左，图 4.2.1）与增强型 PMOS（右，图 4.2.2）分压偏置共源放大电路</figcaption>
+</figure>
+
+### Q1：如何严格且不出错地判别 MOSFET 的工作区（饱和 / 可变电阻 / 截止）？
+在放大电路中，MOSFET **必须工作在饱和区（恒流区）**；在数字开关电路中则交替工作在截止区与可变电阻区。标准三步判别法（“先假设饱和，再反验 $V_{DS}$”）：
+
+1. **以增强型 NMOS（图 4-22 左）为例**：已知 $R_{g1}=30\,\text{k}\Omega, R_{g2}=20\,\text{k}\Omega, R_d=20\,\text{k}\Omega, V_{DD}=5\,\text{V}, V_{TN}=1\,\text{V}, K_n=0.1\,\text{mA/V}^2$：
+    - 算栅源电压：$V_{GS} = \dfrac{20}{30+20}\times 5 = 2\,\text{V} > V_{TN}$（肯定未截止）；
+    - **先假设工作在饱和区**：$I_D = K_n(V_{GS}-V_{TN})^2 = 0.1\times (2-1)^2 = 0.1\,\text{mA}$，进而算漏源电压 $V_{DS} = V_{DD} - I_D R_d = 5 - 0.1\times 20 = 3\,\text{V}$；
+    - **反验饱和条件**：因 $V_{DS} = 3\,\text{V} > V_{GS} - V_{TN} = 1\,\text{V}$，假设成立（确实在饱和区）！若算出 $V_{DS} < V_{GS} - V_{TN}$，则说明管子进入可变电阻区，必须改用可变电阻区方程重新求解。
+2. **增强型 PMOS（图 4-22 右）特别注意符号方向**：源极接 $+V_{DD}$，$V_{GS} = V_G - V_{DD} < 0$，$V_{TP} < 0$；导通需 $V_{GS} < V_{TP}$（即 $|V_{GS}| > |V_{TP}|$），进入饱和区须满足 **$V_{DS} \le V_{GS} - V_{TP}$**（即 $|V_{DS}| \ge |V_{GS} - V_{TP}|$）。
+
+## 经典习题与综合例题精解
+
+<figure class="ed-figure" markdown="span">
+  ![图 4-23 辅导书原图：第 4 章经典习题电路（题 4.2.1 放大判别、题 4.4.1 共源模型、图解 4.8.4 六类 FET 特性、题 4.8.8/4.8.9）](../../assets/analog/guide/g04-02-mos-ex.png)
+  <figcaption>图 4-23 辅导书原图：五种电路放大判别（上，题 4.2.1）、带 $R_s$ 共源小信号模型（中左，题 4.4.1）、六类 FET 转移特性四象限总图（中右，图解 4.8.4）、自举源极输出器与 FET 恒流源内阻证明（下，题 4.8.8 & 4.8.9）</figcaption>
+</figure>
+
+??? example "题 4.2.1 & 4.2.2：MOSFET 放大电路“能否正常放大”逐一诊断 + 端点电压判工作区"
+    **题目 A（题 4.2.1，图 4-23 上）**：判断 (a)–(e) 五个 MOSFET 电路能否实现正常交流放大，不能则说明原因。
+
+    **解答 A**：
+
+    - **(a) 不能**：输入端隔直电容 $C_{b1}$ 把直流偏置电源 $V_{GG}$ 隔断在栅极之外，增强型 NMOS 静态 $V_{GS}=0 < V_{TN}$ 处于截止区！
+    - **(b) 能**：P 沟道增强型 MOSFET，源极接 $+V_{DD}$，$R_1, R_2$ 分压使 $V_G < V_{DD}$（即 $V_{GS}<0$），漏极经 $R_d$ 接地（$V_{DS}<0$），交直流均畅通。
+    - **(c) 不能**：N 沟道增强型 MOSFET 栅极无直流偏置通路（悬空），无法建立静态工作点。
+    - **(d) 能**：N 沟道增强型，$V_{GG}$ 直接提供正向栅偏压，且交流信号 $v_i$ 与 $V_{GG}$ 串联直接施加于栅-源间，可正常放大。
+    - **(e) 不能**：N 沟道增强型管栅极经 $R_g$ 接地，静态 $V_{GS}=0 < V_{TN}$，无开启电压而截止（若换为耗尽型 NMOS 或 JFET 才可在 $V_{GS}=0$ 工作！）。
+
+    **题目 B（题 4.2.2）**：已知各 MOSFET 端点电压，速判工作区：（1）$V_{DS}=3, V_{GS}=2, V_{TN}=1$；（2）$V_{DS}=1, V_{GS}=2, V_{TN}=1$；（3）$V_{DS}=3, V_{GS}=1, V_{TN}=1.5$；（4）耗尽型 NMOS：$V_{DS}=3, V_{GS}=-1, V_{PN}=-2$；（5）PMOS：$V_{DS}=-3, V_{GS}=-2, V_{TP}=-1$。
+
+    **解答 B**：（1）$V_{DS}=3 > 2-1=1 \Rightarrow$ **饱和区**；（2）$V_{DS}=1 = 2-1 \Rightarrow$ **预夹断临界点**；（3）$V_{GS}=1 < 1.5 \Rightarrow$ **截止区**；（4）耗尽型 $V_{GS}=-1 > V_{PN}=-2$ 且 $V_{DS}=3 > -1-(-2)=1 \Rightarrow$ **饱和区**；（5）PMOS $|V_{GS}|=2 > 1$ 且 $|V_{DS}|=3 > 2-1=1 \Rightarrow$ **饱和区**。
+
+??? example "题 4.4.1：带源极电阻 $R_s$ 的共源放大电路完整小信号分析"
+    **题目**：如图 4-23（中左，图题 4.4.1），已知 $R_d = 10\,\text{k}\Omega,\; R_{si} = R_s = 0.5\,\text{k}\Omega,\; R_{g1}=165\,\text{k}\Omega,\; R_{g2}=35\,\text{k}\Omega,\; V_{TN}=0.8\,\text{V},\; K_n=1\,\text{mA/V}^2,\; r_{ds}=\infty$，测得 $V_{GSQ}=1.5\,\text{V}$。求 $A_v, A_{vs}, R_i, R_o$。
+
+    **解答**：
+
+    1. 算跨导：$g_m = 2K_n(V_{GSQ}-V_{TN}) = 2\times 1\times (1.5 - 0.8) = \mathbf{1.4\,\text{mS}}$；
+    2. 画小信号模型（图题 4.4.1b）：输入电阻 $R_i = R_{g1}\parallel R_{g2} = 165\parallel 35 \approx \mathbf{28.9\,\text{k}\Omega}$；输出电阻 $R_o = R_d = \mathbf{10\,\text{k}\Omega}$；
+    3. 电压增益（注意 $R_s$ 无旁路电容形成电流串联负反馈）：
+
+        $$
+        A_v = \frac{v_o}{v_i} = \frac{-g_m R_d}{1 + g_m R_s} = \frac{-1.4\times 10}{1 + 1.4\times 0.5} = \frac{-14}{1.7} \approx \mathbf{-8.24}
+        $$
+
+    4. 源电压增益：$A_{vs} = \dfrac{R_i}{R_{si} + R_i}A_v = \dfrac{28.9}{0.5 + 28.9}\times (-8.24) \approx \mathbf{-8.10}$。
+
+??? example "题 4.5.1：源极跟随器（CD）静态工作点二次方程“剔除伪根”与动态参数"
+    **题目**：分压偏置 NMOS 源极跟随器中，$V_{DD}=12\,\text{V},\; R_{g1}=150\,\text{k}\Omega,\; R_{g2}=450\,\text{k}\Omega$（分压得 $V_G = 9\,\text{V}$），$R_s = 1\,\text{k}\Omega,\; K_n=2\,\text{mA/V}^2,\; V_{TN}=1.5\,\text{V},\; r_{ds}\to\infty$。求静态工作点 $Q$ 与 $A_v, R_i, R_o$。
+
+    **解答**：
+
+    1. **联立直流方程**：$V_{GSQ} = V_G - I_{DQ}R_s = 9 - I_{DQ}$（单位：$\text{V},\,\text{mA}$），代入饱和方程 $I_{DQ} = 2(9 - I_{DQ} - 1.5)^2$：
+
+        $$
+        2I_{DQ}^2 - 31 I_{DQ} + 112.5 = 0 \implies I_{DQ} = \frac{31 \pm \sqrt{961 - 900}}{4} \approx \frac{31 \pm 7.8}{4}
+        $$
+
+        得两根 $9.7\,\text{mA}$ 与 $5.8\,\text{mA}$。**检验物理合法性**：若 $I_{DQ}=9.7\,\text{mA}$，则 $V_{GSQ} = 9 - 9.7 = -0.7\,\text{V} < V_{TN}$（管子早已截止，必为伪根！）；取 **$I_{DQ} = 5.8\,\text{mA}$**，此时 $V_{GSQ} = 3.2\,\text{V} > 1.5\,\text{V}$，$V_{DSQ} = 12 - 5.8 = 6.2\,\text{V} > 3.2 - 1.5$（饱和区成立！）。
+
+    2. **动态指标**：$g_m = 2\times 2\times (3.2 - 1.5) = 6.8\,\text{mS}$，$R_i = 150\parallel 450 = 112.5\,\text{k}\Omega$：
+
+        $$
+        A_v = \frac{g_m R_s}{1 + g_m R_s} = \frac{6.8\times 1}{1 + 6.8\times 1} \approx \mathbf{0.872}, \qquad R_o = R_s \parallel \frac{1}{g_m} = 1000 \parallel 147 \approx \mathbf{128\,\Omega}
+        $$
+
+??? example "题 4.8.8：高输入电阻自举（分压隔离）JFET 源极输出器"
+    **题目**：如图 4-23（左下，图题 4.8.8），已知工作点互导 $g_m = 0.9\,\text{mS}$，$R_{g1}=300\,\text{k}\Omega,\; R_{g2}=100\,\text{k}\Omega,\; R_{g3}=2\,\text{M}\Omega,\; R_s=12\,\text{k}\Omega$。求 $A_v, R_i, R_o$。
+
+    **解答**：利用栅极高阻电阻 $R_{g3}=2\,\text{M}\Omega$ 将分压点与交流输入端隔离（直流时 $I_G=0$ 不影响偏置，交流时 $R_{g3}$ 直接与 $R_{g1}\parallel R_{g2}$ 串联抬高输入电阻！）：
+
+    $$
+    A_v = \frac{g_m R_s}{1 + g_m R_s} = \frac{0.9\times 12}{1 + 0.9\times 12} \approx \mathbf{0.92}
+    $$
+
+    $$
+    R_i = R_{g3} + (R_{g1}\parallel R_{g2}) = 2000 + 75 = \mathbf{2.075\,\text{M}\Omega}, \qquad R_o = R_s \parallel \frac{1}{g_m} = \frac{1}{\frac{1}{12} + 0.9} \approx \mathbf{1.02\,\text{k}\Omega}
+    $$
+
+??? example "题 4.8.9：FET 恒流源输出电阻 $r_{AB} = R_s + (1 + g_m R_s)r_{ds}$ 严格证明（必考证明题）"
+    **题目**：如图 4-23（右下，图题 4.8.9），栅极接固定参考点 $B$、源极串反馈电阻 $R_s$，已知管子参数 $g_m, r_{ds}$ 且 $\mu = g_m r_{ds}$。试证明从 $A, B$ 两端看入的小信号等效电阻 $r_{AB} = R_s + (1 + g_m R_s)r_{ds}$。
+
+    **解答**：画出图解 4.8.9 所示的戴维宁形式小信号等效电路（受控电压源 $\mu\dot{V}_{gs}$ 与 $r_{ds}$ 串联），在 $A, B$ 间外加测试电压 $\dot{V}_T$、流出电流 $\dot{I}_T$：
+
+    1. 源极电压 $\dot{V}_s = \dot{I}_T R_s$，而栅极直连 $B$ 点（$\dot{V}_g = 0$），故栅源微变电压 **$\dot{V}_{gs} = \dot{V}_g - \dot{V}_s = -\dot{I}_T R_s$**；
+    2. 对输出回路列 KVL（注意受控源极性上负下正，即 $\dot{V}_T = \dot{I}_T r_{ds} - \mu\dot{V}_{gs} + \dot{I}_T R_s$）：
+
+        $$
+        \dot{V}_T = \dot{I}_T r_{ds} - \mu(-\dot{I}_T R_s) + \dot{I}_T R_s = \dot{I}_T\bigl[r_{ds} + (1 + \mu)R_s\bigr]
+        $$
+
+    3. 代入 $\mu = g_m r_{ds}$ 整理立得：
+
+        $$
+        r_{AB} = \frac{\dot{V}_T}{\dot{I}_T} = R_s + (1 + g_m R_s)r_{ds} \qquad \text{（证毕！）}
+        $$
+
+    > **工程洞察**：源极串联 $R_s$ 使恒流源内阻暴增约 $(1 + g_m R_s)$ 倍，这正是第 7 章威尔逊/带射极电阻微电流源提高输出电阻的核心原理！
+
+---
+
 ## 本章核心公式速查
 
 | 物理量 / 指标 | 核心公式 | 适用条件 / 备注 |

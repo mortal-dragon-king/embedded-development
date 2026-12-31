@@ -159,7 +159,7 @@
         v_o = -\frac{R_2}{R_1} v_i - \frac{R_4}{R_1}\left(1 + \frac{R_2}{R_3}\right) v_i \implies A_{vf} = \frac{v_o}{v_i} = -\frac{R_2 + R_4 + \dfrac{R_2 R_4}{R_3}}{R_1} = -\frac{R_2}{R_1}\left(1 + \frac{R_4}{R_2} + \frac{R_4}{R_3}\right)
         $$
 
-    *(数值体会：取 $R_1=100\,\text{k}\Omega$，若直接反相实现 $A_v = -100$ 需 $R_f = 10\,\text{M}\Omega$；采用 T 型网络仅需 $R_2 = R_4 = 100\,\text{k}\Omega,\; R_3 \approx 1.02\,\text{k}\Omega$ 即可实现同样的高增益！)*
+        *(数值体会：取 $R_1=100\,\text{k}\Omega$，若直接反相实现 $A_v = -100$ 需 $R_f = 10\,\text{M}\Omega$；采用 T 型网络仅需 $R_2 = R_4 = 100\,\text{k}\Omega,\; R_3 \approx 1.02\,\text{k}\Omega$ 即可实现同样的高增益！)*
 
 **同相与反相比例放大电路核心对比（武理 PPT 2.3 小结）**：
 
@@ -308,6 +308,116 @@
     - **忽略输出饱和限幅**：由理想公式算出的 $\lvert v_o\rvert$ 若超过 $\lvert V_{OM}\rvert$，实际输出将被削顶在 $\pm V_{OM}$，此时负反馈失效，虚短不再成立。
     - **忘记平衡电阻或错算其阻值**：为消除输入偏置电流 $I_{IB}$ 引起的直流误差，同相端与反相端对地直流等效电阻应相等（如基本反相/同相放大中 $R' = R_1 \parallel R_f$），但平衡电阻仅影响直流偏置精度，在理想运放交流增益计算中因 $i_+ = 0$ 不产生压降。
     - **积分电路漏写初始值 $v_o(0)$ 与负号**：理想反相积分在输入正电压时输出向**负方向**线性下降，切勿漏掉负号及 $t=0$ 时刻电容初始电压。
+
+## 常见疑难问题解答（辅导书精粹）
+
+<figure class="ed-figure" markdown="span">
+  ![图 2-6 辅导书原图：双运放同相串联差分放大电路、平衡电阻接法与实际电压跟随器小信号等效电路](../../assets/analog/guide/g02-01-opamp-qa.png)
+  <figcaption>图 2-6 辅导书原图：例 2.2.1 双运放高阻差分电路（左上）、图 2.2.3 平衡电阻接法（右上）与例 2.2.3 实际电压跟随器模型（下）</figcaption>
+</figure>
+
+### Q1：深度负反馈如何动态建立“虚短”与“虚断”？
+以同相放大电路为例，设初始状态 $v_i=0, v_o=0$。输入 $v_i$ 施加至同相端 $v_p$ 后，净输入 $v_{id} = v_p - v_n$ 增大 $\to$ 输出 $v_o$ 急剧升高 $\to$ 经分压电阻反馈至反相端的 $v_n = \dfrac{R_1}{R_1+R_2}v_o$ 同步升高 $\to$ 牵制净输入 $v_{id} = v_p - v_n$ 回落，最终稳定在动态平衡点：
+
+$$
+v_p - v_n = \frac{v_o}{A_{vo}} \approx 0 \quad (\text{虚短}), \qquad i_+ = i_- = \frac{v_p - v_n}{r_i} \approx 0 \quad (\text{虚断})
+$$
+
+### Q2：为什么同相端（或反相端）要接平衡电阻 $R_p = R_1 \parallel R_2$，它会影响增益吗？
+- **作用**：实际运放两输入端存在静态偏置电流 $I_{IB}$（详见第 7 章）。接平衡电阻使反相端与同相端对地**直流等效电阻相等**（如图 2-6 右上：$R_p = R_1 \parallel R_2$），从而使两偏置电流产生的附加直流压降相互抵消。
+- **对增益与输入电阻的影响**：在理想运放分析中，因虚断 $i_+ = 0$，流过 $R_p$ 的信号电流为零，故 **$R_p$ 对电压增益、输入/输出电阻等动态指标均无任何影响**。
+
+### Q3：双运放同相串联差分放大电路（例 2.2.1）如何用叠加法推导？
+如图 2-6（左上），$v_{i1}, v_{i2}$ 均从同相端输入（**输入电阻极高**），且增益可通过单电阻 $R_p$ 调节。利用虚短（$v_{N1} = v_{i1},\; v_{N2} = v_{i2}$）与叠加原理分步求解：
+
+1. 对 $A_1$：令 $v_{i2}=0$ 时 $R_p$ 右端虚地与左 $R_2$ 并联，得 $v_{o1}' = \left(1 + \dfrac{R_1}{R_2\parallel R_p}\right)v_{i1}$；令 $v_{i1}=0$ 时 $v_{i2}$ 经 $R_p$ 反相放大，得 $v_{o1}'' = -\dfrac{R_1}{R_p}v_{i2}$；叠加得 $v_{o1} = \left(1 + \dfrac{R_1}{R_2\parallel R_p}\right)v_{i1} - \dfrac{R_1}{R_p}v_{i2}$。
+2. 对 $A_2$：同理叠加 $v_{i2}, v_{i1}, v_{o1}$ 三路贡献，化简立得与三运放仪放类似的优美结果：
+
+    $$
+    v_o = \left(1 + \frac{R_2}{R_1} + \frac{2R_2}{R_p}\right)(v_{i2} - v_{i1})
+    $$
+
+### Q4：实际有限开环增益运放构成的电压跟随器，其真实 $A_v, R_i, R_o$ 究竟多大？（例 2.2.3）
+如图 2-6（下），设 $A_{vo} = 10^5,\; r_i = 100\,\text{k}\Omega,\; r_o = 100\,\Omega,\; R_{si} = 1\,\text{k}\Omega,\; R_L = 10\,\text{k}\Omega$，输出 $V_o = 10\,\text{V}$：
+
+1. $I_L = V_o/R_L = 1\,\text{mA}$，由输出回路 $A_{vo}V_i = V_o + I_o r_o \approx 10 + 10^{-3}\times 100 = 10.1\,\text{V} \implies V_i = 10.1\times 10^{-5}\,\text{V}$；
+2. 输入电流 $I_i = V_i/r_i = 1.01\times 10^{-9}\,\text{A}$，源电压 $V_s = V_o + I_i(R_{si}+r_i) = 10.0001\,\text{V}$；
+3. 故精确指标为 **$A_v = V_o/V_s = 0.999\,99$**、**$R_i \approx V_o/I_i \approx 10^{10}\,\Omega \gg r_i$**、**$R_o = \dfrac{A_{vo}V_i - V_o}{I_L\cdot A_{vo}} \approx \dfrac{r_o}{A_{vo}} = 10^{-3}\,\Omega$**（工程上可作极佳阻抗变换缓冲器）。
+
+## 经典习题与综合例题精解
+
+<figure class="ed-figure" markdown="span">
+  ![图 2-7 辅导书原图：第 2 章经典习题电路（题 2.4.6、2.4.11、2.4.12 与 2.4.15 比例-积分电路）](../../assets/analog/guide/g02-02-opamp-ex.png)
+  <figcaption>图 2-7 辅导书原图：四路反相加法器设计（题 2.4.6）、差分+积分级联（题 2.4.11）、差分积分器（题 2.4.12）与比例-积分电路（题 2.4.15）</figcaption>
+</figure>
+
+??? example "题 2.3.3：含负载运放电路的节点电位与输出电流 $i_o$ 求解（易漏考法）"
+    **题目**：某同相放大电路中 $v_i = 6\,\text{V}$ 经分压 $R_1 = 6\,\text{k}\Omega$（接输入）、$R_2 = 12\,\text{k}\Omega$（接地）送入同相端；反馈网络为 $R_3 = 10\,\text{k}\Omega$（接地）、$R_4 = 10\,\text{k}\Omega$（接输出），输出接负载 $R_L = 5\,\text{k}\Omega$。求 $v_o$ 与运放输出电流 $i_o$。
+
+    **解答**：
+
+    1. 同相端分压（注意 $i_p = 0$）：$v_p = \dfrac{12}{6+12}\times 6\,\text{V} = 4\,\text{V}$（若 $R_1=12\,\text{k}\Omega, R_2=6\,\text{k}\Omega$ 则 $v_p = 2\,\text{V}$）；按教材图题 2.3.3a（$R_1=12\,\text{k}\Omega, R_2=6\,\text{k}\Omega$）：$v_p = v_n = \dfrac{6}{12+6}\times 6 = 2\,\text{V}$；
+    2. 输出电压 $v_o = \left(1 + \dfrac{R_4}{R_3}\right)v_p = \left(1 + \dfrac{10}{10}\right)\times 2 = \mathbf{4\,\text{V}}$；
+    3. 反馈支路电流（流离输出端进入反相分压网）：$i_f = \dfrac{v_o - v_n}{R_4} = \dfrac{4 - 2}{10\,\text{k}\Omega} = 0.2\,\text{mA}$；
+    4. 负载电流 $i_L = \dfrac{v_o}{R_L} = \dfrac{4\,\text{V}}{5\,\text{k}\Omega} = 0.8\,\text{mA}$；
+    5. 由输出节点 KCL，运放输出端提供的总电流 **$i_o = i_L + i_f = 0.8 + 0.2 = \mathbf{1\,\text{mA}}$**（切记运放输出电流不是 $0$，且需同时供给负载与反馈支路！）。
+
+??? example "题 2.4.6：受最大阻值约束的多路反相加法器工程设计"
+    **题目**：设计一反相加法器，实现 $v_o = -(7v_{i1} + 14v_{i2} + 3.5v_{i3} + 10v_{i4})$，要求电路中允许使用的最大电阻不超过 $280\,\text{k}\Omega$，求各支路电阻。
+
+    **解答**：由反相求和公式 $v_o = -\left(\dfrac{R_5}{R_1}v_{i1} + \dfrac{R_5}{R_2}v_{i2} + \dfrac{R_5}{R_3}v_{i3} + \dfrac{R_5}{R_4}v_{i4}\right)$，因所有系数均大于 $1$，最大电阻必为反馈电阻 $R_5$！取上限 **$R_5 = 280\,\text{k}\Omega$**，立得各输入电阻（图 2-7 左上）：
+
+    $$
+    R_1 = \frac{280}{7} = 40\,\text{k}\Omega,\quad R_2 = \frac{280}{14} = 20\,\text{k}\Omega,\quad R_3 = \frac{280}{3.5} = 80\,\text{k}\Omega,\quad R_4 = \frac{280}{10} = 28\,\text{k}\Omega
+    $$
+
+??? example "题 2.4.11：两级级联电路（差分放大 + 反相求和积分）"
+    **题目**：如图 2-7（右上，图题 2.4.11），$A_1, A_2$ 均为理想运放，电容初始电压 $v_C(0)=0$。（1）写出 $v_o$ 与 $v_{I1}, v_{I2}, v_{I3}$ 的关系；（2）当 $R_1=R_2=R_3=R_4=R_5=R_6=R$ 时化简表达式。
+
+    **解答**：
+
+    1. 第一级 $A_1$ 为单运放减法器（利用 $R_o=0$ 隔离后级）：
+
+        $$
+        v_{O1} = \left(\frac{R_3}{R_2 + R_3}\right)\left(1 + \frac{R_4}{R_1}\right)v_{I2} - \frac{R_4}{R_1}v_{I1}
+        $$
+
+    2. 第二级 $A_2$ 为两路输入反相积分器（虚地 $v_{N2}=0$）：
+
+        $$
+        v_o(t) = -\frac{1}{C}\int_0^t \left(\frac{v_{O1}}{R_5} + \frac{v_{I3}}{R_6}\right)\mathrm{d}t
+        $$
+
+    3. 当所有电阻均为 $R$ 时，$v_{O1} = v_{I2} - v_{I1}$，代入得 **$v_o(t) = -\dfrac{1}{RC}\displaystyle\int_0^t (v_{I2} - v_{I1} + v_{I3})\,\mathrm{d}t$**。
+
+??? example "题 2.4.12：单运放差分积分器严格推导（考研高频）"
+    **题目**：如图 2-7（左下，图题 2.4.12），设 $v_C(0)=0$，$C_1 = C_2 = C,\; R_1 = R_2 = R$。分别用叠加法推导 $v_o$ 与 $v_{I1}, v_{I2}$ 的关系。
+
+    **解答**：
+
+    1. 令 $v_{I2} = 0$：同相端接地（$v_P = 0$），退化为标准反相积分器：$v_o'(t) = -\dfrac{1}{RC}\displaystyle\int_0^t v_{I1}\,\mathrm{d}t$；
+    2. 令 $v_{I1} = 0$：用复频域 $s$ 域求解最不易错！同相端 RC 低通分压 $V_P(s) = \dfrac{1/(sC)}{R + 1/(sC)}V_{I2}(s) = \dfrac{1}{1+sRC}V_{I2}(s)$；由虚短 $V_N(s) = V_P(s)$ 与同相放大比 $1 + \dfrac{Z_f}{Z_1} = 1 + \dfrac{1/(sC)}{R} = \dfrac{1+sRC}{sRC}$：
+
+        $$
+        V_O''(s) = \left(\frac{1+sRC}{sRC}\right)\cdot\frac{1}{1+sRC}V_{I2}(s) = \frac{1}{sRC}V_{I2}(s) \implies v_o''(t) = +\frac{1}{RC}\int_0^t v_{I2}\,\mathrm{d}t
+        $$
+
+    3. 叠加得 **$v_o(t) = \dfrac{1}{RC}\displaystyle\int_0^t \bigl(v_{I2}(t) - v_{I1}(t)\bigr)\,\mathrm{d}t$**——即完美的**单运放差分（差动）积分电路**！
+
+??? example "题 2.4.15：比例-积分（PI）电路在方波激励下的精确波形推导（压轴经典）"
+    **题目**：如图 2-7（右下，图题 2.4.15），反馈支路为 $R_2$ 与 $C$ 串联，初始 $v_C(0) = 0$，输入方波 $v_I(t)$ 在 $[0, t_1)$ 为 $-5\,\text{V}$，在 $[t_1, t_2)$ 为 $+5\,\text{V}$。求分段输出电压 $v_o(t)$ 及跳变特征。
+
+    **解答**：由虚地 $v_- = 0$ 与虚断 $i_f = i_1 = v_I / R_1$，输出电压等于电容压降与 $R_2$ 压降反号叠加：
+
+    $$
+    v_o(t) = -i_f R_2 - \frac{1}{C}\int_0^t i_f(\tau)\,\mathrm{d}\tau = -\frac{R_2}{R_1}v_I(t) - \frac{1}{R_1 C}\int_0^t v_I(\tau)\,\mathrm{d}\tau
+    $$
+
+    可见它是**反相比例项 + 反相积分项**（工业 PID 控制器的 PI 环节！）：
+
+    - **$t = 0_+$ 瞬间**：电容电压不能突变，比例项立即产生向上阶跃跳变 $v_o(0_+) = -\dfrac{R_2}{R_1}(-5) = +\dfrac{5R_2}{R_1}$；
+    - **$0 < t < t_1$**：在阶跃基础上按斜率 $+\dfrac{5}{R_1 C}$ 线性上升，到 $t_1^-$ 达到 $v_o(t_1^-) = \left(\dfrac{R_2}{R_1} + \dfrac{t_1}{R_1 C}\right)\cdot 5$；
+    - **$t = t_1$ 跳变瞬间**：$v_I$ 从 $-5\,\text{V}$ 跳变至 $+5\,\text{V}$（$\Delta v_I = +10\,\text{V}$），电容电压不变，比例项导致 $v_o$ **瞬间向下垂直跳变** $\Delta v_o = -\dfrac{10R_2}{R_1}$，随后在 $[t_1, t_2)$ 内按斜率 $-\dfrac{5}{R_1 C}$ 线性下降！
 
 ## 本章核心公式速查
 

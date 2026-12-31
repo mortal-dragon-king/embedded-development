@@ -425,6 +425,99 @@ $$
 
 ---
 
+## 常见疑难问题解答（辅导书精粹）
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-13 辅导书原图：BJT 共基极输出特性、微电流源温度补偿原理与三级直接耦合集成放大电路](../../assets/analog/guide/g07-01-ic-qa.png)
+  <figcaption>图 7-13 辅导书原图：BJT 放大区判据（左，图 7.2.1）、微电流源温补结构（中，图 7.2.2）与三级直耦集成放大电路（右，图 7.2.3）</figcaption>
+</figure>
+
+### Q1：如何保证电流源三极管始终在放大区？怎样提高输出电阻 $r_o$ 与电流稳定性？
+1. **为何 $V_{CB}=0$ 时 BJT 仍在放大区（图 7-13 左）**：由共基极输出特性可知，集电结内建电场在 $V_{CB} > -0.4\,\text{V}$ 时仍能有效收集载流子，因此镜像电流源基准管 $T_1$ 的集-基短接（$V_{CB1}=0,\; V_{CE1}=0.7\,\text{V}$）完全稳定工作在放大区；MOS 镜像源基准管 $V_{DS1}=V_{GS1} > V_{GS1}-V_{TN}$ 同理恒处于饱和区。
+2. **提高输出电阻 $r_o$**：对 MOS，$r_o = \dfrac{1}{\lambda I_O}$；要提高 $r_o$ 须减小 $I_O$ 或增大沟道长度 $L$（减小 $\lambda$），或采用 **Cascode（串级）电流源**将输出电阻放大约 $g_m r_{ds}$ 倍。
+3. **提高温度稳定性（图 7-13 中）**：由于集成对管 $T_1, T_2$ 制作在同一硅片上、温度特性一致，且 $T_2$ 发射极串入 $R_{e2}$ 形成直流电流负反馈，温度升高时 $T_1, T_2$ 相互补偿，使 $I_O$ 极其稳定。
+
+### Q2：三级直接耦合模拟集成电路如何分析静态工作点？（“从输出倒推输入”绝招！图 7-13 右）
+在图 7-13（右）三级直耦放大器中（差分 $T_1, T_2$ + PNP 共射 $T_3$ + NPN 共集 $T_4$），各级静态紧密耦合无法独立算，**必须根据输出零电位要求（$v_i=0$ 时 $v_O=0$）由输出级逐级倒推至输入级**（$\beta=50,\; |V_{BE}|=0.6\,\text{V}$）：
+
+1. **输出级 $T_4$**：由 $v_O=0 \implies I_{E4} = \dfrac{0 - (-15)}{3\,\text{k}\Omega} = 5\,\text{mA} \implies I_{B4} = \dfrac{I_{E4}}{1+\beta} \approx 0.1\,\text{mA}$，且 $V_{B4} = 0 + 0.6 = +0.6\,\text{V}$；
+2. **中间级 $T_3$**：$I_{Rc3} = \dfrac{0.6 - (-15)}{20\,\text{k}\Omega} = 0.78\,\text{mA} \implies I_{C3} = I_{Rc3} + I_{B4} = 0.88\,\text{mA} \implies I_{B3} = \dfrac{0.88}{50} \approx 0.018\,\text{mA}$；
+3. **输入差分级 $T_1, T_2$**：$I_{C2} = \dfrac{100\,\mu\text{A}}{2} = 0.05\,\text{mA}$，流过 $R_{c2}$ 的电流为 $I_{C2} + I_{B3} = 0.068\,\text{mA}$；由 $T_3$ 发射结压降 $V_{EB3} = 0.6\,\text{V}$（题给 $-V_{BE3}=0.3\,\text{V}$ 时 $R_{c2} = \dfrac{0.3}{0.068} \approx 4.41\,\text{k}\Omega$），即一次性反解出调零电阻 $R_{c2}$！
+
+### Q3：读懂复杂模拟集成电路（如 LM741）的“三步读图法”
+1. **定用途**：从名称和架构抓目标指标（如高增益、高 $K_{CMR}$、低零漂）；
+2. **找通路、化整为零**：顺信号流拆出**偏置电路（各种电流源）→ 输入级（差分）→ 中间级（高增益共射+有源负载）→ 输出级（甲乙类互补对称）**；
+3. **化简偏置**：将全部恒流源偏置支路替换为理想电流源符号，主信号通路瞬间清晰可见！
+
+## 经典习题与综合例题精解
+
+<figure class="ed-figure" markdown="span">
+  ![图 7-14 辅导书原图：第 7 章经典习题电路（题 7.1.2 多路电流源、题 7.1.3 串级电流源、题 7.2.3 MOS 差分对与题 7.4.2 有源负载 CMOS 差分）](../../assets/analog/guide/g07-02-ic-ex.png)
+  <figcaption>图 7-14 辅导书原图：多路比例 NMOS 电流源（左上，题 7.1.2）、Cascode 串级电流源（右上，题 7.1.3）、NMOS 差分对（左下，题 7.2.3）与有源负载 CMOS 差分放大电路（右下，题 7.4.2）</figcaption>
+</figure>
+
+??? example "题 7.1.2：多路输出 MOSFET 比例电流源基准电流与总输出计算"
+    **题目**：如图 7-14（左上，图题 7.1.2），$V_{DD}=+5\,\text{V},\; -V_{SS}=-5\,\text{V}$，5 只 NMOS 管 $V_{TN}=2\,\text{V},\; \lambda=0$，其中 $K_{n2}=K_{n3}=K_{n4}=K_{n5}=0.25\,\text{mA/V}^2$，$K_{n1}=0.10\,\text{mA/V}^2$。求基准电流 $I_{\text{REF}}$ 及并联输出总电流 $I$。
+
+    **解答**：
+
+    1. 由 $T_1, T_2$ 串联有 $I_{D1} = I_{D2}$，即 $0.10(V_{GS1}-2)^2 = 0.25(V_{GS2}-2)^2 \implies V_{GS2} = 0.632 V_{GS1} + 0.736$；
+    2. 又两管跨接总压降 $V_{GS1} + V_{GS2} = V_{DD} - (-V_{SS}) = 10\,\text{V}$，联立解得 $V_{GS1} = 5.676\,\text{V},\; V_{GS2} = 4.324\,\text{V}$；
+    3. 基准电流 $I_{\text{REF}} = K_{n1}(V_{GS1}-2)^2 = 0.10\times (3.676)^2 \approx \mathbf{1.35\,\text{mA}}$；
+    4. 因 $T_3, T_4, T_5$ 与 $T_2$ 共栅且参数完全相同，总输出电流 **$I = I_{D3} + I_{D4} + I_{D5} = 3 I_{\text{REF}} = \mathbf{4.05\,\text{mA}}$**。
+
+??? example "题 7.1.3：Cascode（串级）MOS 电流源最小顺从电压与超高输出电阻计算"
+    **题目**：如图 7-14（右上，图题 7.1.3），$\mu_n C_{ox}=160\,\mu\text{A/V}^2,\; V_{TN}=0.6\,\text{V},\; \lambda=0.05\,\text{V}^{-1}$，$L=1\,\mu\text{m},\; W_1=W_3=4\,\mu\text{m},\; W_2=W_4=40\,\mu\text{m}$，$I_{\text{REF}}=20\,\mu\text{A}$。求输出电流 $I_O$、最小允许输出电压 $V_{O\min}$ 及输出电阻 $R_o$。
+
+    **解答**：
+
+    1. **比例电流**：$\dfrac{I_{D2}}{I_{D1}} = \dfrac{(W/L)_2}{(W/L)_1} = \dfrac{40}{4} = 10 \implies I_O = I_{D4} = I_{D2} = \mathbf{200\,\mu\text{A}}$；
+    2. **过驱动电压与最小顺从电压**：由 $I_{D1} = \dfrac{1}{2}\mu_n C_{ox}\left(\dfrac{W}{L}\right)_1 V_{OV}^2 \implies 20 = \dfrac{1}{2}\times 160\times 4\times V_{OV}^2 \implies V_{OV} = 0.25\,\text{V}$，故 $V_{GS} = 0.6 + 0.25 = 0.85\,\text{V}$。确保 $T_2, T_4$ 均在饱和区需 $V_{O\min} = V_{GS2} + V_{OV4} = 0.85 + 0.25 = \mathbf{1.10\,\text{V}}$（相比简单镜像增加了约 $V_{TN}$ 的压降开销）；
+    3. **超高输出电阻**：$r_{ds2} = r_{ds4} = \dfrac{1}{\lambda I_O} = \dfrac{1}{0.05\times 0.2\,\text{mA}} = 100\,\text{k}\Omega$，$g_{m4} = \dfrac{2I_O}{V_{OV}} = 1.6\,\text{mS}$：
+
+        $$
+        R_o \approx r_{ds2} + (1 + g_{m4}r_{ds4})r_{ds2} \approx g_{m4}r_{ds4}r_{ds2} = 1.6\times 10^{-3}\times (10^5)^2 = \mathbf{16\,\text{M}\Omega}
+        $$
+
+??? example "题 7.2.3：NMOS 源极耦合差分放大器单端输出 $A_{vd2}, A_{vc2}, K_{\text{CMR}}$ 完整计算"
+    **题目**：如图 7-14（左下，图题 7.2.3），$V_{DD}=+5\,\text{V},\; -V_{SS}=-5\,\text{V},\; I_O=0.2\,\text{mA}$，尾恒流源内阻 $r_o = 100\,\text{k}\Omega$，$R_{d1}=R_{d2}=R_d=10\,\text{k}\Omega$，$K_n'(W/L) = 3\,\text{mA/V}^2$（即 $K_n = 1.5\,\text{mA/V}^2$），忽略 $r_{ds}$。求单端输出 $v_{O2}$ 的 $A_{vd2}, A_{vc2}$ 及 $K_{\text{CMR}}$。
+
+    **解答**：
+
+    1. **静态与跨导**：每管 $I_{D1}=I_{D2}=I_O/2=0.1\,\text{mA}$，过驱动电压 $V_{GSQ}-V_{TN} = \sqrt{\dfrac{0.1}{1.5}} \approx 0.258\,\text{V}$，故 $g_m = 2K_n(V_{GSQ}-V_{TN}) \approx \mathbf{0.775\,\text{mS}}$；
+    2. **单端差模增益**（注意单端输出取半，且 $v_{O2}$ 与 $v_{id}=v_{i1}-v_{i2}$ 同相）：
+
+        $$
+        A_{vd2} = +\frac{1}{2}g_m R_d = +\frac{1}{2}\times 0.775\times 10 \approx \mathbf{+3.88}
+        $$
+
+    3. **共模增益与共模抑制比**（共模半边电路尾内阻翻倍为 $2r_o = 200\,\text{k}\Omega$！）：
+
+        $$
+        A_{vc2} = -\frac{g_m R_d}{1 + 2 g_m r_o} = -\frac{0.775\times 10}{1 + 2\times 0.775\times 100} \approx \mathbf{-0.0497}
+        $$
+
+        $$
+        K_{\text{CMR}} = \left|\frac{A_{vd2}}{A_{vc2}}\right| = \frac{3.88}{0.0497} \approx \mathbf{78} \quad (20\lg 78 \approx \mathbf{37.8\,\text{dB}})
+        $$
+
+??? example "题 7.4.2：带电流镜有源负载的 CMOS 差分放大电路（不减半单端高增益！）"
+    **题目**：如图 7-14（右下，图题 7.4.2），$\pm 5\,\text{V}$ 供电，$K_{n5}=K_{n6}=K_{n7}=K_{n8}=10\,\mu\text{A/V}^2$，$V_{TN1\sim 8}=2.33\,\text{V}$，$K_{n1}=K_{n2}=K_{p3}=K_{p4}=45\,\mu\text{A/V}^2$，$\lambda=0.05\,\text{V}^{-1}$。求基准电流 $I_{\text{REF}}$ 及差模增益 $A_{vd2}$。
+
+    **解答**：
+
+    1. **三管串联基准偏置**：$T_5, T_6, T_7$ 完全对称平分 $10\,\text{V}$ 电源，故 $V_{GS7} = 10/3 = 3.33\,\text{V}$，基准电流 $I_{\text{REF}} = I_O = 10\times (3.33 - 2.33)^2 = \mathbf{10\,\mu\text{A}}$，差分对每管 $I_{D1} = I_{D2} = \mathbf{5\,\mu\text{A}}$；
+    2. **跨导与有源负载输出电阻**：$g_{m1} = 2\sqrt{K_{n1}I_{D1}} = 2\sqrt{45\times 5} = \mathbf{30\,\mu\text{S}}$；$r_{ds2} = r_{ds4} = \dfrac{1}{\lambda I_{D2}} = \dfrac{1}{0.05\times 5\,\mu\text{A}} = 4\,\text{M}\Omega \implies r_{ds2}\parallel r_{ds4} = \mathbf{2\,\text{M}\Omega}$；
+    3. **单端输出差模电压增益**（电流镜将 $i_{d1}$ 翻折到 $v_{O2}$ 节点与 $i_{d2}$ 同向相加，**增益不除以 2**！）：
+
+        $$
+        A_{vd2} = g_{m1}(r_{ds2} \parallel r_{ds4}) = 30\,\mu\text{S} \times 2\,\text{M}\Omega = \mathbf{60}
+        $$
+
+        当输入差模 $v_{id} = 10\,\mu\text{V}$ 时，输出 $v_{O2} = 60\times 10\,\mu\text{V} = 600\,\mu\text{V}$！
+
+---
+
 ## 本章核心公式速查
 
 | 主题 | 核心公式 | 说明 |
